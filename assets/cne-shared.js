@@ -35,6 +35,16 @@
     });
   });
 
+  /* ---------- Find Us (home): on small screens the map sits above the list, so
+     bring it into view when a location is picked ---------- */
+  var findList = document.getElementById('findList'), findMap = document.querySelector('.find-map');
+  if(findList && findMap){
+    findList.addEventListener('click', function(e){
+      if(!e.target.closest('.loc-chip') || !window.matchMedia('(max-width:840px)').matches) return;
+      setTimeout(function(){ findMap.scrollIntoView({behavior:'smooth', block:'center'}); }, 120);
+    });
+  }
+
   /* ---------- 2 · Modal helper ---------- */
   function makeModal(cardClass, label){
     var m = document.createElement('div');
