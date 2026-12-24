@@ -3,7 +3,7 @@
 beIN CONNECT, beIN BOX OFFICE, CNE showrooms, beIN/OSN dealers, beIN decoders & tuning,
 subscriptions and CNE Business. Run from the repo root:  python3 tools/build_services_page.py
 """
-import sys, pathlib
+import sys, pathlib, json, datetime, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_offer_pages import ROOT, OLD, HOTLINE, WA, ico, e, btn, sec_head, section, card, note, shell, set_meta
 
@@ -90,12 +90,59 @@ def connect():
         + '<h3 class="op-h3"><i>' + ico('info') + '</i>Good to know</h3>'
         + f'<div class="sv-terms" style="margin-top:0">{t}</div>', alt=True)
 
+BO = json.loads((ROOT / 'tools' / 'data' / 'boxoffice.json').read_text(encoding='utf-8'))   # tools/parse_boxoffice.py
+
+def _d(iso): d = datetime.date.fromisoformat(iso); return f'{d.day} {d:%b}'
+
+def movies():
+    now = [m for m in BO['movies'] if m['status'] == 'now']
+    if not now: return ''
+    cards = []
+    for m in now:
+        start = datetime.date.fromisoformat(m['start']); end = start + datetime.timedelta(days=6)
+        meta = ' · '.join(x for x in [', '.join(m.get('genres', [])), m.get('rating', ''), m.get('duration', '')] if x)
+        logo = 'offers/pages/box-office-1.webp' if m['channel'].endswith('1') else 'offers/pages/box-office-2.webp'
+        wa = 'https://wa.me/' + WA + '?text=' + urllib.parse.quote(f'Hello CNE, I would like to order "{m["title"]}" on beIN {m["channel"]}. My smartcard number is: ')
+        credits = (f'<li><span>Director</span>{e(m["director"])}</li>' if m.get('director') else '') + (f'<li><span>Starring</span>{e(", ".join(m["stars"]))}</li>' if m.get('stars') else '')
+        cards.append(
+            f'<article class="bo-movie" data-start="{m["start"]}" data-end="{end.isoformat()}">'
+            f'<figure class="bo-poster"><img src="{m["poster"]}" alt="{e(m["title"])} poster" width="600" height="886" loading="lazy" decoding="async"></figure>'
+            f'<div class="bo-info"><div class="bo-top"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy"><span class="bo-now">Showing now</span></div>'
+            f'<h3>{e(m["title"])}</h3><p class="bo-meta">{e(meta)}</p><p class="bo-about">{e(m.get("about", ""))}</p>'
+            f'<ul class="bo-credits">{credits}</ul>'
+            f'<p class="bo-dates">{ico("calendar")}<span>{_d(m["start"])} – {_d(end.isoformat())} {end.year} · 222 EGP</span></p>'
+            f'<div class="op-cta">{btn("Order on 16162", "tel:16162", "red", "phone")}{btn("Order on WhatsApp", wa, "line", "chat")}</div></div></article>')
+    soon = sorted({m['start'] for m in BO['movies'] if m['status'] == 'soon'})
+    nxt = (f'<p class="bo-next">{ico("clock")}<span>New movies start on <b>Thursday {_d(soon[0])}</b> — the titles are announced on the day.</span></p>' if soon else '')
+    upd = datetime.date.fromisoformat(BO['updated'])
+    return (f'<div class="bo-list" id="movies"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("film")}</i>Showing now on BOX OFFICE</h3>'
+            f'<span class="bo-upd">Movie list as of {upd.day} {upd:%B %Y}</span></div>'
+            f'<div class="bo-grid">{"".join(cards)}</div>{nxt}'
+            f'<p class="bo-stale" id="boStale" hidden>{ico("info")}<span>This week’s movies may have changed. Call 16162 or message us on WhatsApp for the current titles.</span></p></div>')
+
+BO_TERMS = [('card', 'Pay at CNE branches, distributors, by credit card, or by bank transfer (AAIB · CIB).'),
+            ('gift', 'Monthly free movie vouchers expire at the end of your subscription billing month.'),
+            ('clock', 'A movie stays available until the end of the next day — except Wednesday orders, which end the same day because the movies change on Thursday.'),
+            ('chat', 'You can also activate a movie on WhatsApp at 01050555150 or through CNE’s social media pages.')]
+
 def box_office():
+    t = ''.join(f'<div class="sv-term"><span class="op-ico">{ico(i)}</span><p>{e(x)}</p></div>' for i, x in BO_TERMS)
     return section(f'<div class="sv-band ab-anchor" id="box-office"><div><span class="eyebrow">{NUM["box-office"]} · beIN BOX OFFICE</span>'
         '<h2>The latest movies, <span>at home.</span></h2>'
         '<p>Two BOX OFFICE channels with a new movie on each every week. Order a movie through customer service on 16162 or on WhatsApp, and pay at branches, distributors, by card or bank transfer.</p>'
-        '<div class="op-cta">' + btn('How it works', 'offer-box-office.html', 'red', 'arrow') + btn('This month’s movies', OLD + '/payperview.aspx', 'line', 'film') + '</div></div>'
-        '<div class="sv-band-stats"><div><b>222</b><span>EGP per movie</span></div><div><b>2</b><span>BOX OFFICE channels</span></div><div><b>Thu</b><span>New movies every week</span></div></div></div>')
+        '<div class="op-cta">' + btn('How it works', 'offer-box-office.html', 'red', 'arrow') + btn('This week’s movies', '#movies', 'line', 'film') + '</div></div>'
+        '<div class="sv-band-stats"><div><b>222</b><span>EGP per movie</span></div><div><b>2</b><span>BOX OFFICE channels</span></div><div><b>Thu</b><span>New movies every week</span></div></div></div>'
+        + movies()
+        + '<h3 class="op-h3"><i>' + ico('info') + '</i>Good to know</h3>'
+        + f'<div class="sv-terms" style="margin-top:0">{t}</div>')
+
+BO_JS = """<script>
+(function(){ /* flag the list once this week's movies are over (Cairo date) */
+  var d = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo'}).format(new Date());
+  var c = document.querySelectorAll('.bo-movie'), old = c.length && [].every.call(c, function(m){ return d > m.dataset.end; });
+  if(old){ document.getElementById('boStale').hidden = false; c.forEach(function(m){ var n = m.querySelector('.bo-now'); if(n){ n.textContent = 'Last shown'; n.classList.add('off'); } }); }
+})();
+</script>"""
 
 def showrooms():
     rooms = [('Maadi Branch', '3, 262 Street, Gazayer Square, Maadi, Cairo', 'https://maps.app.goo.gl/EHrkRTnviYzFE7o86'),
@@ -167,7 +214,7 @@ def build():
     head_html = set_meta(head_html, 'Services — Cable Network Egypt',
                          'CNE services: subscribe and renew, beIN CONNECT, beIN BOX OFFICE, showrooms and dealers, decoder tuning and frequencies, and CNE Business for venues.')
     body = hero() + subscribe() + connect() + box_office() + showrooms() + tuning() + business() + help_strip()
-    foot = foot.replace('</body>', JS + '\n</body>', 1)
+    foot = foot.replace('</body>', JS + '\n' + BO_JS + '\n</body>', 1)
     return head_html + '<main id="top">\n' + body + '\n</main>' + foot
 
 if __name__ == '__main__':

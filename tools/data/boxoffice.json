@@ -1,0 +1,60 @@
+{
+ "source": "https://www.cne-eg.com/payperview.aspx",
+ "updated": "2026-12-24",
+ "movies": [
+  {
+   "status": "now",
+   "channel": "BOX OFFICE 1",
+   "title": "Spider-Man Brand New Day",
+   "start": "2026-12-24",
+   "about": "A forgotten Peter Parker lives alone as a full-time Spider-Man until mounting pressure triggers a dangerous change and a powerful new enemy emerges.",
+   "director": "Destin Daniel Cretton",
+   "stars": [
+    "Tom Holland",
+    "Zendaya",
+    "Mark Ruffalo"
+   ],
+   "genres": [
+    "Action",
+    "Adventure"
+   ],
+   "rating": "PG-13",
+   "duration": "2h 25m",
+   "released": "July 27, 2026",
+   "poster": "services/boxoffice/bo1-spider-man-brand-new-day.webp"
+  },
+  {
+   "status": "soon",
+   "channel": "BOX OFFICE 1",
+   "title": "",
+   "start": "2026-12-31"
+  },
+  {
+   "status": "now",
+   "channel": "BOX OFFICE 2",
+   "title": "Mutiny",
+   "start": "2026-12-24",
+   "about": "After his billionaire industrialist boss is murdered in front of him, Cole Reed is set up to take the fall for the crime -- leaving him on the run as he works to uncover an international conspiracy.",
+   "director": "Jean-François Richet",
+   "stars": [
+    "Jason Statham",
+    "Chaneil Kular",
+    "Ramon Tikaram"
+   ],
+   "genres": [
+    "Action",
+    "Thriller"
+   ],
+   "rating": "R",
+   "duration": "1h 35m",
+   "released": "August 21, 2026",
+   "poster": "services/boxoffice/bo2-mutiny.webp"
+  },
+  {
+   "status": "soon",
+   "channel": "BOX OFFICE 2",
+   "title": "",
+   "start": "2026-12-31"
+  }
+ ]
+}

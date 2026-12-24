@@ -277,7 +277,7 @@ page(slug='box-office', img='box-office', tag='beIN BOX OFFICE', short='The late
   title='Cinema hits,', red='at home.',
   lead='beIN BOX OFFICE brings the latest global movies to your screen on two channels, with a new film on each channel every week.',
   desc='beIN BOX OFFICE through CNE: 222 EGP per movie on BOX OFFICE 1 and 2, new movies every Thursday. How to order, pay and watch.',
-  cta=[('See this month’s movies', OLD + '/payperview.aspx', 'red', 'film'), ('Order on WhatsApp', f'https://wa.me/{WA}', 'line', 'chat')],
+  cta=[('See this week’s movies', 'services.html#movies', 'red', 'film'), ('Order on WhatsApp', f'https://wa.me/{WA}', 'line', 'chat')],
   facts=[('Price per movie', '222 EGP', True), ('Channels', 'BOX OFFICE 1 & 2', False), ('New movies', 'Every Thursday', False), ('Order', HOTLINE, False)],
   body=lambda: ''.join([
     section('<div class="op-logos" style="margin-bottom:28px"><img src="offers/pages/box-office-1.webp" alt="beIN BOX OFFICE 1" width="250" height="50" loading="lazy"><img src="offers/pages/box-office-2.webp" alt="beIN BOX OFFICE 2" width="250" height="50" loading="lazy"></div>'
@@ -290,7 +290,7 @@ page(slug='box-office', img='box-office', tag='beIN BOX OFFICE', short='The late
                card('calendar', 'New every Thursday', 'A new movie on each channel every week, changing every Thursday.'),
                card('clock', 'How long you can watch', 'A movie stays available until the end of the next day — except Wednesday requests, which expire the same day for the weekly update.')]), alt=True),
     section(sec_head('This month', 'What’s', 'See the monthly movie schedule.', 'showing.')
-      + '<div class="op-cta">' + btn('Click here to watch', OLD + '/payperview.aspx', 'red', 'film') + '</div>'),
+      + '<div class="op-cta">' + btn('See this week’s movies', 'services.html#movies', 'red', 'film') + '</div>'),
   ]))
 
 # 7 ── Order online
