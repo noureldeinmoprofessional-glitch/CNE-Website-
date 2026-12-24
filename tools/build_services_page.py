@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Build services.html. Content from the cne-eg.com "Services" menu:
+beIN CONNECT, beIN BOX OFFICE, CNE showrooms, beIN/OSN dealers, beIN decoders & tuning,
+subscriptions and CNE Business. Run from the repo root:  python3 tools/build_services_page.py
+"""
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_offer_pages import ROOT, OLD, HOTLINE, WA, ico, e, btn, sec_head, section, card, note, shell, set_meta
+
+SAT = 'Nilesat or Es’hailsat'
+# tuning steps per decoder (from /partners/bein/tuning/); the satellite step reads "Nilesat" or "Es'hailsat"
+STEPS_MENU = ['Press <b>Menu</b> on your remote control.', 'Select <b>Settings</b>.', 'Scroll down to <b>Installation</b> and press OK.',
+              'Select <b>beIN Installation</b> and press OK.', 'Enter the password <b>0000</b>.', 'Select <b>Universal</b> and press OK.',
+              f'Make sure the selected satellite is <b>{SAT}</b>.', 'Scroll down to <b>Start Scan</b>.', 'When the scan finishes, select <b>Watch TV Now</b> and press OK.']
+STEPS_1000 = ['Press the <b>beIN</b> button on your remote control.', 'Select <b>Settings</b>.', 'Scroll down to <b>Installation</b> and press OK.',
+              'Enter the password <b>0000</b>.', 'Scroll down to <b>Search Channels</b>.', f'Make sure the selected satellite is <b>{SAT}</b>.',
+              'Scroll down to <b>Transponder</b> and press OK.', 'Select <b>User Define</b> and press OK.', 'Add the frequency manually (see the frequency table below).']
+STEPS_HOME = ['Press <b>Home</b>, then <b>Channel Setting</b> → <b>Search Channel</b>.', 'Enter the PIN code <b>0000</b>.', f'Choose the satellite: <b>{SAT}</b>.',
+              'Under the satellite name, press <b>Transponder</b>.', 'Choose <b>User Define</b>, fill in the frequency data and press OK.',
+              'Press the <b>(+)</b> button on the remote and open <b>Search Option</b>.', 'Set <b>Network search: OFF</b>, <b>Scrambled type: All</b>, <b>Channel type: All</b>, then press OK.',
+              'Choose <b>Search</b>, then select <b>Save</b>.']
+DECODERS = [('beIN 4K Box', 'bein-4k-box', '/uploads/PDF/Sagemcom 4K Decoder ne.pdf', STEPS_MENU),
+            ('beIN 1000s', 'bein-1000s', '/uploads/PDF/beIN 1000s Decoder.pdf', STEPS_1000),
+            ('Humax HD Mini', 'humax-hd-mini', '/uploads/PDF/Humax HD Mini Decoder.pdf', STEPS_MENU),
+            ('beIN C1', 'bein-c1', '/uploads/PDF/Humax C1 Decoder.pdf', STEPS_HOME),
+            ('Humax 3030', 'humax-3030', '/uploads/PDF/Humax 3030 Decoder.pdf', STEPS_MENU),
+            ('Humax 4030', 'humax-4030', '/uploads/PDF/Humax 4030 Decoder.pdf', STEPS_HOME)]
+FREQ = {
+ 'Nilesat': [('11013', 'Horizontal', '2/3', 'beIN SPORTS 1, beIN SPORTS 2, beIN SPORTS 3, beIN SPORTS MAX 2, beIN SPORTS MAX 3, beIN SPORTS XTRA 5, beIN SPORTS XTRA 7'),
+             ('11054', 'Horizontal', '2/3', 'beIN SPORTS 4, beIN SPORTS 6, beIN SPORTS 8, beIN SPORTS, beIN SPORTS MAX 5, beIN SPORTS XTRA 3, beIN SPORTS XTRA 8'),
+             ('12604', 'Horizontal', '2/3', 'beIN SPORTS XTRA 1, beIN SPORTS MAX 1, 4K, beIN SPORTS MAX 4, beIN SPORTS XTRA 6, beIN SPORTS XTRA 9'),
+             ('12245', 'Vertical', '2/3', 'beIN SPORTS 5, beIN SPORTS 7, beIN SPORTS XTRA 2, beIN News, beIN SPORTS MAX 6, beIN SPORTS 9, beIN SPORTS XTRA 4'),
+             ('11919', 'Horizontal', '3/4', 'AlKass 1, AlKass 2, AlKass 3, AlKass 4')],
+ 'Es’hailsat': [('10810', 'Horizontal', '2/3', 'beIN SPORTS 1, beIN SPORTS 2, beIN SPORTS 3, beIN SPORTS 5, beIN SPORTS XTRA 1'),
+                ('10810', 'Vertical', '2/3', 'beIN SPORTS 8, beIN News, beIN SPORTS MAX 1, beIN SPORTS MAX 6, beIN SPORTS XTRA 3, beIN SPORTS XTRA 4, beIN SPORTS XTRA 9'),
+                ('10850', 'Vertical', '2/3', 'beIN SPORTS 7, beIN SPORTS 1 EN, beIN SPORTS 2 FR, beIN SPORTS MAX 2, beIN SPORTS 9, beIN SPORTS XTRA 7'),
+                ('10850', 'Horizontal', '2/3', 'beIN SPORTS XTRA 2, beIN SPORTS, beIN SPORTS MAX 3, beIN SPORTS MAX 4, beIN SPORTS MAX 5, beIN SPORTS XTRA 5, beIN SPORTS XTRA 6, beIN SPORTS XTRA 8'),
+                ('10890', 'Horizontal', '2/3', 'beIN MOVIES 2, beIN MOVIES 4, Nat Geographic, Nat Geographic WILD, BBC Earth, Food Network HD'),
+                ('11310', 'Horizontal', '2/3', 'beIN DRAMA 1, 4K, beIN BOX OFFICE 1'),
+                ('11350', 'Vertical', '2/3', 'beIN MOVIES 3, Star Action, Star Movies, Star World HD, Baby TV, Disney Channel, Disney Junior'),
+                ('11390', 'Vertical', '2/3', 'beIN SPORTS 4, beIN SPORTS 6, beIN SPORTS 2 EN, beIN SPORTS 1 FR, beIN SERIES 2, beIN BOX OFFICE 2'),
+                ('11390', 'Horizontal', '2/3', 'beIN MOVIES 1, beIN SERIES 1, HGTV, beJunior, Jeem, Baraem, Bloomberg'),
+                ('11430', 'Vertical', '2/3', 'beIN GOURMET, Cartoonito, Cartoon Network HD, Cartoon Network Arabia, CNN HD, Discovery Channel'),
+                ('10770', 'Horizontal', '3/4', 'AlKass 5, AlKass 6, AlKass 7, AlKass 8'),
+                ('10770', 'Vertical', '3/4', 'AlKass 1, AlKass 4'),
+                ('12245', 'Vertical', '3/4', 'AlKass 1, AlKass 2, AlKass 3, AlKass 4')]}
+
+SERVICES = [('subscribe', 'refresh', 'Subscribe & renew', 'New, renew or manage'),
+            ('connect', 'mobile', 'beIN CONNECT', 'Watch on your devices'),
+            ('box-office', 'film', 'BOX OFFICE', 'New movies at home'),
+            ('showrooms', 'store', 'Showrooms & dealers', 'Help near you'),
+            ('tuning', 'tv', 'Decoders & tuning', 'Set up your receiver'),
+            ('business', 'briefcase', 'CNE Business', 'For venues & companies')]
+NUM = {s[0]: f'{i:02d}' for i, s in enumerate(SERVICES, 1)}
+
+def head(sid, eyebrow, title, sub='', red=''):
+    return sec_head(NUM[sid] + ' · ' + eyebrow, title, sub, red)
+
+def hero():
+    tiles = ''.join(f'<a class="sv-tile" href="#{i}"><span class="op-ico">{ico(c)}</span><b>{e(t)}</b><small>{e(d)}</small><span class="go">Go {ico("download")}</span></a>'
+                    for i, c, t, d in SERVICES)
+    return (f'<section class="ab-hero"><div class="wrap">'
+            f'<nav class="op-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><b aria-current="page">Services</b></nav>'
+            f'<div class="ab-hero-grid"><div><span class="eyebrow">CNE services</span>'
+            f'<h1 class="ab-title">Everything you need, <span>from sign-up to screen.</span></h1>'
+            f'<p class="ab-lead">Subscribe or renew in minutes, stream on your phone with beIN CONNECT, rent the latest movies, get help at a showroom, tune your receiver, or set up TV for your business — all with CNE.</p>'
+            f'<div class="op-cta">{btn("New subscription", "offer-order-online.html", "red", "cart")}{btn("Call 16162", "tel:16162", "line", "phone")}</div></div>'
+            f'<figure class="ab-visual"><img src="services/showroom-hero.webp" alt="A CNE agent helping a customer choose a receiver in a showroom" width="1800" height="1012" fetchpriority="high">'
+            f'<div class="ab-badge"><i>{ico("store")}</i><span><b>2 showrooms</b><small>Open daily, 9 AM – 9 PM</small></span></div></figure></div>'
+            f'<div class="sv-index">{tiles}</div></div></section>')
+
+def subscribe():
+    return section('<div class="ab-anchor" id="subscribe">' + head('subscribe', 'Subscriptions', 'Subscribe,', 'Start watching, keep watching, or manage your account online.', 'renew, manage.')
+        + '<div class="sv-trio">'
+        + card('cart', 'New subscription', 'Order your receiver and package online and have it delivered in 2–5 days.', 'offer-order-online.html', 'Order online', hot=True)
+        + card('refresh', 'Renew your subscription', 'Renew online, in the CNE app, with your smart card number, by bank transfer or at a branch.', 'offer-bein-subscription.html', 'All renewal options')
+        + card('user', 'Manage subscription', 'Log in to see your subscription details and manage your account.', 'https://sbs.cne-eg.com/login.aspx', 'Log in')
+        + '</div>'
+        + '<div class="op-cta" style="margin-top:22px">' + btn('Compare packages', 'index.html#packages', 'line', 'list') + btn('Pay in installments with valU', 'offer-valu.html', 'line', 'card') + '</div></div>')
+
+def connect():
+    terms = [('tv', 'Available with a satellite subscription.'), ('mobile', 'Works on smartphones, tablets, laptops and computers.'),
+             ('shield', 'A verification code is sent to your phone, email and decoder to complete registration.'), ('globe', 'Registration is available only through the CNE website.'),
+             ('trophy', 'Content follows your main subscription — not add-on event packages.'), ('user', 'Watch on one device at a time.'),
+             ('zap', 'Quality depends on your internet speed, data quota and provider.'), ('calendar', 'Registered devices can’t be removed until the end of the current calendar month.')]
+    t = ''.join(f'<div class="sv-term"><span class="op-ico">{ico(i)}</span><p>{e(s)}</p></div>' for i, s in terms)
+    return section('<div class="ab-split ab-anchor" id="connect"><div>' + head('connect', 'beIN CONNECT', 'Your subscription,', 'Stream your beIN channels on your phone, tablet or laptop — free with your satellite subscription.', 'on every screen.')
+        + '<div class="op-cta" style="margin-top:4px">' + btn('Register for CONNECT', OLD + '/connectsubscribe.aspx', 'red', 'arrow') + '</div></div>'
+        + '<figure class="ab-media"><img src="services/connect-devices.webp" alt="A man watching football on a tablet, with a phone and laptop beside him" width="1200" height="900" loading="lazy"></figure></div>'
+        + '<h3 class="op-h3"><i>' + ico('info') + '</i>Good to know</h3>'
+        + f'<div class="sv-terms" style="margin-top:0">{t}</div>', alt=True)
+
+def box_office():
+    return section(f'<div class="sv-band ab-anchor" id="box-office"><div><span class="eyebrow">{NUM["box-office"]} · beIN BOX OFFICE</span>'
+        '<h2>The latest movies, <span>at home.</span></h2>'
+        '<p>Two BOX OFFICE channels with a new movie on each every week. Order a movie through customer service on 16162 or on WhatsApp, and pay at branches, distributors, by card or bank transfer.</p>'
+        '<div class="op-cta">' + btn('How it works', 'offer-box-office.html', 'red', 'arrow') + btn('This month’s movies', OLD + '/payperview.aspx', 'line', 'film') + '</div></div>'
+        '<div class="sv-band-stats"><div><b>222</b><span>EGP per movie</span></div><div><b>2</b><span>BOX OFFICE channels</span></div><div><b>Thu</b><span>New movies every week</span></div></div></div>')
+
+def showrooms():
+    rooms = [('Maadi Branch', '3, 262 Street, Gazayer Square, Maadi, Cairo', 'https://maps.app.goo.gl/EHrkRTnviYzFE7o86'),
+             ('Mohandessin Branch', '1 Gamet El Dowl El Arabia, Mohandessin, Giza', 'https://maps.app.goo.gl/Nwf6AxfnaMzprsrD6')]
+    r = ''.join(f'<article class="sv-room"><span class="lbl">CNE showroom</span><h3>{e(n)}</h3><ul>'
+                f'<li>{ico("pin")}<span>{e(a)}</span></li><li>{ico("clock")}<span>Daily from 9:00 AM to 9:00 PM</span></li>'
+                f'<li>{ico("mail")}<a href="mailto:info@cne-eg.com">info@cne-eg.com</a></li><li>{ico("phone")}<a href="tel:16162">16162</a></li></ul>'
+                f'<div class="acts">{btn("Get directions", m, "red", "pin")}</div></article>' for n, a, m in rooms)
+    dealers = ('<div class="sv-dealers"><div><h3>Authorized beIN and OSN dealers</h3>'
+               '<p>Subscribe, renew and get your receiver at authorized dealers across 24 governorates — from Cairo and Alexandria to Aswan and the Red Sea.</p></div>'
+               '<div class="op-cta">' + btn('beIN dealers', OLD + '/dealers/bein.aspx', 'line', 'list') + btn('OSN dealers', OLD + '/dealers/osn.aspx', 'line', 'list')
+               + f'<button class="op-btn red" type="button" data-open-locator>Find the nearest showroom {ico("pin")}</button></div></div>')
+    return section('<div class="ab-anchor" id="showrooms">' + head('showrooms', 'Showrooms & dealers', 'Help,', 'Visit a CNE showroom for instant activation, payments, receivers and support.', 'near you.')
+        + f'<div class="sv-rooms">{r}</div>{dealers}</div>')
+
+def tuning():
+    decs = ''.join(f'<article class="sv-dec"><img src="services/decoder-{s}.webp" alt="{e(n)} receiver" width="480" height="300" loading="lazy">'
+                   f'<div class="body"><h3>{e(n)}</h3><details><summary>Tuning steps {ico("arrow")}</summary><ol>{"".join(f"<li><span>{x}</span></li>" for x in steps)}</ol>'
+                   f'<p class="note">Choose the satellite your dish points to: Nilesat or Es’hailsat.</p></details>'
+                   f'<a class="op-link" href="{e(OLD + m)}" target="_blank" rel="noopener">User manual (PDF) {ico("download")}</a></div></article>'
+                   for n, s, m, steps in DECODERS)
+    tabs, panels = '', ''
+    for k, (sat, rows) in enumerate(FREQ.items()):
+        sid = 'freq-' + ('nilesat' if k == 0 else 'eshailsat')
+        tabs += f'<button type="button" role="tab" id="t-{sid}" aria-controls="{sid}" aria-selected="{"true" if k == 0 else "false"}">{e(sat)}</button>'
+        body = ''.join(f'<tr><td>{f}</td><td>{p}</td><td>27500</td><td>{fec}</td><td>DVB-S2 · 8PSK</td><td class="ch">{e(ch)}</td></tr>' for f, p, fec, ch in rows)
+        panels += (f'<div class="sv-freq" id="{sid}" role="tabpanel" aria-labelledby="t-{sid}"{"" if k == 0 else " hidden"}><div class="op-table-wrap"><table class="op-table">'
+                   f'<thead><tr><th>Frequency (MHz)</th><th>Polarization</th><th>Symbol rate</th><th>FEC</th><th>Transmission</th><th class="ch">Channels</th></tr></thead>'
+                   f'<tbody>{body}</tbody></table></div></div>')
+    return section('<div class="ab-anchor" id="tuning">' + head('tuning', 'Decoders & tuning', 'Set up your', 'Find your receiver for step-by-step tuning and its user manual, then use the frequency table if you need to add channels manually.', 'receiver.')
+        + f'<div class="sv-decoders">{decs}</div>'
+        + '<h3 class="op-h3"><i>' + ico('tv') + '</i>beIN frequencies</h3>'
+        + f'<div class="sv-tabs" role="tablist" aria-label="Satellite">{tabs}</div>{panels}'
+        + '<div style="margin-top:18px">' + note('Still no signal?', ' Call 16162 or message us on <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">WhatsApp</a> and our team will walk you through it.', 'phone') + '</div>', alt=True)
+
+def business():
+    types = [('briefcase', 'Offices, retail & small business'), ('star', 'Hotels & hospitals'), ('coffee', 'Cafés & restaurants'),
+             ('store', 'Central buildings & compounds'), ('users', 'Other businesses')]
+    t = ''.join(f'<div><span class="op-ico">{ico(i)}</span>{e(s)}</div>' for i, s in types)
+    return section('<div class="ab-split flip ab-anchor" id="business"><div>' + head('business', 'CNE Business', 'TV for your', 'Show beIN and OSN legally at your venue or company. Tell us about your business and we’ll contact you within 48 hours with a quotation.', 'business.')
+        + f'<div class="sv-types">{t}</div>'
+        + '<div class="op-cta">' + btn('Request a quotation', OLD + '/business/', 'red', 'arrow') + btn('See beIN venues', 'offer-bein-in-cafes.html', 'line', 'coffee') + '</div>'
+        + '<div class="op-logos" style="margin-top:22px"><img src="partners/bein-sports.svg" alt="beIN SPORTS" width="140" height="56"><img src="partners/osn.svg" alt="OSN" width="100" height="56"></div></div>'
+        + '<figure class="ab-media"><img src="services/business-cafe.webp" alt="Friends cheering at a football match on a big screen in a Cairo café" width="1200" height="900" loading="lazy"></figure></div>')
+
+def help_strip():
+    items = [card('info', 'FAQs', 'Quick answers about subscriptions, payments and tuning.', 'faq.html', 'Read FAQs'),
+             card('phone', 'beIN hotline', 'Customer service for beIN subscribers.', 'tel:16162', 'Call', big='16162'),
+             card('phone', 'OSN hotline', 'Customer service for OSN subscribers.', 'tel:0238276666', 'Call', big='02 3827 6666'),
+             card('mobile', 'CNE app', 'Renew and manage your subscription on <a href="https://play.google.com/store/apps/details?id=com.cablenetworkegypt" target="_blank" rel="noopener">Android</a> or <a href="https://apps.apple.com/us/app/cne/id1474524957" target="_blank" rel="noopener">iOS</a>.')]
+    return section(sec_head('Need a hand?', 'We’re here', 'Talk to us the way that suits you.', 'to help.') + f'<div class="sv-help">{"".join(items)}</div>', alt=True)
+
+JS = '''<script>
+(function(){
+  document.querySelectorAll('.sv-tabs').forEach(function(tl){
+    var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});});});
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-open-locator]'); if(!b) return;
+    var f=document.querySelector('.lf-fab'); if(f) f.click(); else location.href='index.html#find';
+  });
+})();
+</script>'''
+
+def build():
+    head_html, foot = shell(['offer.css', 'about.css', 'services.css'])
+    head_html = set_meta(head_html, 'Services — Cable Network Egypt',
+                         'CNE services: subscribe and renew, beIN CONNECT, beIN BOX OFFICE, showrooms and dealers, decoder tuning and frequencies, and CNE Business for venues.')
+    body = hero() + subscribe() + connect() + box_office() + showrooms() + tuning() + business() + help_strip()
+    foot = foot.replace('</body>', JS + '\n</body>', 1)
+    return head_html + '<main id="top">\n' + body + '\n</main>' + foot
+
+if __name__ == '__main__':
+    (ROOT / 'services.html').write_text(build(), encoding='utf-8')
+    print('wrote services.html')
