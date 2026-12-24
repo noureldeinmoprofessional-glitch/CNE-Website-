@@ -281,7 +281,7 @@
         <button type="button" class="btn btn-red cmp-go" id="cmpGo">Compare</button>
       </div>
     </div>
-    <p class="pk-note rv">beIN prices exclude VAT with a 12-month contract; OSN prices include VAT. Package contents and pricing are subject to change — confirm current rates with the hotline or your nearest showroom.</p>
+    <p class="pk-note rv">All package prices exclude VAT; beIN packages come with a 12-month contract. Package contents and pricing are subject to change — confirm current rates with the hotline or your nearest showroom.</p>
     <div class="rv" style="margin-top:22px;display:flex;justify-content:center"><a href="packages.html" class="btn btn-red mag">Compare all packages</a></div>
   </div>
 </section>
@@ -577,11 +577,11 @@ var DATA = {
      items:['Every match live and exclusive','beIN SPORTS MAX 1–4 with expert studios','7 January – 5 February 2027']}
   ],
   osn: [
-    {name:'EL-KUL', ch:'46 channels', price:'840', unit:'/ month · VAT incl.', hot:true, tag:'Best of OSN', href:'package-osn-el-kul.html', term:'VAT included', c:{sport:'Sports channels',uhd:'—',app:'OSN+ app',box:'—',movies:'✓',kids:'✓',arabic:'Add Alfa for 90 EGP'},
+    {name:'EL-KUL', ch:'46 channels', price:'840', unit:'/ month · excl. VAT', hot:true, tag:'Best of OSN', href:'package-osn-el-kul.html', term:'Excl. VAT', c:{sport:'Sports channels',uhd:'—',app:'OSN+ app',box:'—',movies:'✓',kids:'✓',arabic:'Add Alfa for 90 EGP'},
      items:['Latest cinema releases and OSN Originals','Kids, factual, lifestyle and sports channels','Watch anywhere with the OSN+ app']},
-    {name:'ALFA', ch:'8 channels', price:'157.32', unit:'/ month · VAT incl.', href:'package-osn-alfa.html', term:'VAT included', c:{sport:'—',uhd:'—',app:'—',box:'—',movies:'Arabic cinema & drama',kids:'✓',arabic:'✓'},
+    {name:'ALFA', ch:'8 channels', price:'157.32', unit:'/ month · excl. VAT', href:'package-osn-alfa.html', term:'Excl. VAT', c:{sport:'—',uhd:'—',app:'—',box:'—',movies:'Arabic cinema & drama',kids:'✓',arabic:'✓'},
      items:['8 premium Arabic channels','Drama, cinema and music for the whole family','Add it to EL-KUL for just 90 EGP']},
-    {name:'PINOY PLUS EXTRA', ch:'45 channels', price:'451.27', unit:'/ month · VAT incl.', href:'package-osn-pinoy.html', term:'VAT included', c:{sport:'PBA LIVE',uhd:'—',app:'—',box:'—',movies:'✓',kids:'✓',arabic:'—'},
+    {name:'PINOY PLUS EXTRA', ch:'45 channels', price:'451.27', unit:'/ month · excl. VAT', href:'package-osn-pinoy.html', term:'Excl. VAT', c:{sport:'PBA LIVE',uhd:'—',app:'—',box:'—',movies:'✓',kids:'✓',arabic:'—'},
      items:['Up to 12 Filipino channels, including PBA LIVE','TFC, GMA, Kapatid TV5 and more','Plus movies, kids and entertainment']}
   ],
   sawa: 'contact'
@@ -683,7 +683,7 @@ renderPk('bein', false);
     modal.card.innerHTML = '<button type="button" class="cne-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
       + '<span class="eyebrow">Compare</span><h3 class="cmp-t">Side by side</h3>'
       + '<div class="cmp-scroll"><table class="cmp-table" data-cols="'+ps.length+'"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'
-      + '<p class="cmp-note">beIN prices exclude VAT; OSN prices include VAT. Prices and channels are subject to change.</p>'
+      + '<p class="cmp-note">All prices exclude VAT. Prices and channels are subject to change.</p>'
       + '<div class="cmp-acts"><a class="btn btn-red" href="offer-order-online.html">Order online</a><a class="btn btn-ghost" href="packages.html#compare">All packages</a></div>';
     modal.open();
   });

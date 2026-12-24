@@ -24,11 +24,11 @@ CARDS = [
   ['Every TotalEnergies CAF AFCON 2027 match live', 'beIN SPORTS MAX 1–4', '19 June – 17 July 2027']),
  ('afc-asian-cup-saudi-arabia-2027', 'bein', 'event', 'sport event', '1,500', 'EGP / event', 'Active subscribers · 1,700 EGP for new · excl. VAT',
   ['Every AFC Asian Cup 2027 match, live and exclusive', 'beIN SPORTS MAX 1–4 with expert studios', '7 January – 5 February 2027']),
- ('el-kul-premium', 'osn', 'monthly', 'movies family sport', '840', 'EGP / month', 'VAT included',
+ ('el-kul-premium', 'osn', 'monthly', 'movies family sport', '840', 'EGP / month', 'Excl. VAT',
   ['Latest cinema releases and OSN Originals', 'Kids, factual, lifestyle and sports channels', 'Watch anywhere with the OSN+ app']),
- ('alfa-package', 'osn', 'monthly', 'arabic budget family', '157.32', 'EGP / month', 'VAT included',
+ ('alfa-package', 'osn', 'monthly', 'arabic budget family', '157.32', 'EGP / month', 'Excl. VAT',
   ['8 premium Arabic channels', 'Drama, cinema and music for the whole family', 'Add it to EL-KUL for just 90 EGP']),
- ('osn-pinoy-plus-extra', 'osn', 'monthly', 'movies family', '451.27', 'EGP / month', 'VAT included',
+ ('osn-pinoy-plus-extra', 'osn', 'monthly', 'movies family', '451.27', 'EGP / month', 'Excl. VAT',
   ['Up to 12 Filipino channels, including PBA LIVE', 'TFC, GMA, Kapatid TV5 and more', 'Plus movies, kids and entertainment']),
 ]
 LINK = {'afcon': 'offer-afcon-2027.html'}
@@ -109,7 +109,7 @@ def extras():
     return section(sec_head('Extras', 'Get more from', 'Add-ons and services that come with or add to your package.', 'your package.') + f'<div class="pp-notes four">{"".join(items)}</div>', alt=True)
 
 def notes():
-    items = [card('info', 'Prices & contracts', 'beIN prices are monthly, exclude VAT and come with a 12-month contract. OSN prices include VAT, with 6- or 12-month contracts.'),
+    items = [card('info', 'Prices & contracts', 'beIN prices are monthly, exclude VAT and come with a 12-month contract. OSN prices also exclude VAT, with 6- or 12-month contracts.'),
              card('tv', 'Receivers', 'beIN packages use the beIN 4K Box (5,340 EGP incl. VAT, plus smartcard). OSN packages use the OSN HD or OSN Plus HD box.', 'services.html#tuning', 'Decoders & tuning'),
              card('card', 'Ways to pay', 'Pay online, in the CNE app, at branches and dealers, at Fawry outlets, by bank transfer — or in installments with valU.', 'offer-valu.html', 'Pay with valU')]
     sawa = ('<div class="pp-sawa" style="margin-top:18px"><img src="partners/sawa.svg" alt="SAWA" width="130" height="44"><div><h3>Looking for SAWA?</h3>'
