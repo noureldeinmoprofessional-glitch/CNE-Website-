@@ -22,7 +22,7 @@
 .nav-dd:hover .nav-dd-btn::after,.nav-dd.open .nav-dd-btn::after,.nav-dd-btn.on::after{transform:scaleX(1);transform-origin:left}
 .nav-dd:hover .nav-dd-btn svg,.nav-dd.open .nav-dd-btn svg{transform:rotate(180deg)}
 .nav-dd-menu{
-  position:absolute;top:100%;left:50%;width:320px;padding-top:12px;z-index:5;
+  position:absolute;top:100%;left:50%;width:360px;padding-top:12px;z-index:5;
   opacity:0;visibility:hidden;transform:translate(-50%,8px);
   transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s .35s;
 }
@@ -291,3 +291,11 @@ body.menu-on .lf-fab,html.cne-modal-open .lf-fab{opacity:0;visibility:hidden}
 .lf-near + .lf-geo:empty + .lf-step{margin-top:14px}
 .lf-actions .lf-copy[href]{text-decoration:none}
 .lf-all{display:inline-block;margin-top:16px;font-size:.82rem;font-weight:800;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+
+/* Our Partners menu: partner logos instead of icons */
+.dd-logo{flex:none;width:88px;height:44px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.dd-logo img{display:block;height:auto;max-height:29px}
+.nav-dd-menu a:hover .dd-logo,.nav-dd-menu a.on .dd-logo{border-color:var(--line2)}
+#drawer .dr-logos a{display:inline-flex;align-items:center;gap:10px}
+#drawer .dr-logos img{display:block;height:auto}
+[data-theme="dark"] #drawer .dr-logos a{background:#fff;color:#111}

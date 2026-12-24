@@ -584,12 +584,12 @@ body.menu-on #drawer{clip-path:circle(150% at 100% 0)}
 .ent-logos{display:flex;align-items:center;gap:22px;margin-top:28px}
 .ent-logo{width:auto;display:block}
 .ent-logo-osn{height:40px}
-.ent-logo-sawa{height:24px;filter:brightness(0) invert(1)} /* multicolour wordmark -> pure white */
+.ent-logo-bein{height:26px}
 .ent-logo-div{width:1px;height:30px;background:rgba(255,255,255,.24);flex:none}
 @media (max-width:600px){
   .ent-logos{gap:16px;margin-top:22px}
   .ent-logo-osn{height:32px}
-  .ent-logo-sawa{height:20px}
+  .ent-logo-bein{height:21px}
   .ent-logo-div{height:24px}
 }
 
