@@ -170,7 +170,7 @@
     function show(p, extra){
       Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false'); });
       nameEl.textContent = (p.kind === 'showroom' ? 'CNE ' : '') + p.name;
-      metaEl.textContent = (extra ? extra + ' · ' : '') + p.address + (p.hours ? ' · ' + p.hours : '') + (p.kind === 'dealer' ? ' · ' + p.brands.join(' & ') + ' dealer' : '');
+      metaEl.textContent = (extra ? extra + ' · ' : '') + p.address + (p.hours ? ' · ' + p.hours : '') + (p.kind === 'dealer' ? ' · ' + 'موزع {brands}'.replace('{brands}', p.brands.join(' & ')) : '');
       go.href = p.dir;
       map.src = embedUrl(p.q);
       var ph = p.phones && p.phones[0];
@@ -306,7 +306,7 @@
   window.cneMakeModal = makeModal;
   var sBtn = document.getElementById('searchBtn');
   if(sBtn){
-    var SUGGEST = ['الباقات','ULTIMATE','دوري أبطال أوروبا','تجديد','valU','BOX OFFICE','الفروع','OSN'];
+    var SUGGEST = ['الباقات','قمة','دوري أبطال أوروبا','تجديد','valU','BOX OFFICE','الفروع','OSN'];
     var sm = makeModal('srch-card', 'ابحث في CNE');
     sm.el.classList.add('srch-modal');
     sm.card.innerHTML = '<button type="button" class="cne-x" data-close aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
@@ -319,9 +319,9 @@
     function load(cb){
       if(window.CNE_SEARCH){ cb(); return; }
       if(loaded) return; loaded = true;
-      var sc = document.createElement('script'); sc.src = '../assets/search-index.js'; sc.onload = cb; document.head.appendChild(sc);
+      var sc = document.createElement('script'); sc.src = 'assets/search-index.js'; sc.onload = cb; document.head.appendChild(sc);
     }
-    function norm(x){ return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function norm(x){ return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }   /* Arabic: ignore diacritics and hamza / ta marbuta / alef maqsura spellings */
     function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function mark(text, terms){
       var out = esc(text);

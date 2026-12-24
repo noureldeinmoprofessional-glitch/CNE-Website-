@@ -156,7 +156,7 @@ def is_rel(v): return bool(v) and not re.match(r'^(?:[a-z][a-z0-9+.-]*:|#|/|\?|\
 def fix_path(v, pages):
     """Rewrite a relative URL of an English page for use inside ar/."""
     if not is_rel(v): return v
-    if re.split(r'[?#]', v, maxsplit=1)[0] in JS_TRANSLATE or re.split(r'[?#]', v, maxsplit=1)[0] in CSS_RTL: return v   # ar/assets/ copy
+    if re.split(r'[?#]', v, maxsplit=1)[0] in JS_TRANSLATE + ('assets/search-index.js',) or re.split(r'[?#]', v, maxsplit=1)[0] in CSS_RTL: return v   # ar/assets/ copy
     first = re.split(r'[/?#]', v, maxsplit=1)[0]
     if first.endswith('.html'):
         return v if first in pages else '../' + v
@@ -172,8 +172,9 @@ def fix_css_urls(s, pages):
 def code_like(s):
     s = norm(s)
     if not needs(s) or s in IGNORE: return True
+    if norm(s) in D: return False   # a known text, even if it looks like an identifier ("Al-Quba")
     if re.fullmatch(r'[\w.#:\[\]=\-*>~+ ,()"\'^$|]+', s) and ' ' not in s.strip() and not re.match(r'^[A-Z][a-z]+[:.!?…]?$', s): return True
-    if re.match(r'^(?:https?:|mailto:|tel:|data:|\.|#|/)', s) or re.search(r'\.(?:html|svg|png|jpe?g|webp|js|css|json|ics)\b', s): return True
+    if re.match(r'^(?:https?:|mailto:|tel:|data:|\.|#|/(?! ))', s) or re.search(r'\.(?:html|svg|png|jpe?g|webp|js|css|json|ics)\b', s): return True
     if re.fullmatch(r'[a-z][\w-]*(?: [a-z][\w-]*)*', s) and not re.search(r'\b(?:the|and|or|to|of|in|on|for|a|an|is|are|your|with|no|not|all|more|see|our)\b', s): return True
     if re.search(r'[{};=]|=>|\bfunction\b|\$\{', re.sub(r'\{\w+\}', '', s)): return True   # {n}-style placeholders are text templates
     return False
@@ -202,6 +203,7 @@ def tr_text_or_html(v, miss, pages):
 def tr_script(code, miss, pages):
     def sub(m):
         lit = m.group(0); q = lit[0]; body = lit[1:-1]
+        if re.search(r'["\'](?:q|dir|href|map)["\']\s*:\s*$', code[max(0, m.start() - 12):m.start()]): return lit   # map queries and links stay as they are
         raw = body.replace('\\' + q, q)
         new = tr_text_or_html(raw, miss, pages)
         if new == raw: return lit
@@ -325,6 +327,8 @@ def main():
         'window.CNE_T=function(s){var k=String(s).replace(/\\s+/g," ").trim();return Object.prototype.hasOwnProperty.call(CNE_I18N,k)?CNE_I18N[k]:s;};\n'
         'window.CNE_HREF=function(h){if(!h||/^(?:[a-z][a-z0-9+.-]*:|#|\\/|\\.\\.\\/)/i.test(h))return h;var f=h.split(/[?#]/)[0];'
         'if(/\\.html$/.test(f))return CNE_AR_PAGES.indexOf(f)>-1?h:"../"+h;return "../"+h;};\n', encoding='utf-8')
+    sys.path.insert(0, str(ROOT / 'tools')); import build_search_index
+    print('Arabic search index:', build_search_index.build(AR, 'ar'), 'entries')
     total = {k for m in missing.values() for k in m}
     print(f'Arabic pages: {len(pages)}/{len(english)} published · {len(total)} distinct texts still untranslated')
     for n, m in sorted(missing.items(), key=lambda x: len(x[1])):

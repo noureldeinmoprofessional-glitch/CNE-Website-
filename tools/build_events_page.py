@@ -73,13 +73,18 @@ JS = r'''<script src="assets/matches.js"></script>
   }
   function addDays(iso, n){ var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function kick(m){ var a = m.date.split('-'), t = (m.time || '00:00').split(':'); return Date.UTC(+a[0], +a[1] - 1, +a[2], +t[0], +t[1]) / 60000; }
+  /* text templates: {x} placeholders keep the word order translatable (the Arabic build translates the templates) */
+  function L(s, v){ for(var k in v) s = s.split('{' + k + '}').join(v[k]); return s; }
+  function nMatches(n){ return L(n === 1 ? '{n} match' : '{n} matches', {n:n}); }
+  var LOC = document.documentElement.lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
   function dayName(iso, i){
     var d = new Date(iso + 'T12:00:00Z');
-    return { top: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-GB', {weekday:'short', timeZone:'UTC'}),
-             bot: d.toLocaleDateString('en-GB', {day:'numeric', month:'short', timeZone:'UTC'}),
-             long: d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) };
+    return { top: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString(LOC, {weekday:'short', timeZone:'UTC'}),
+             bot: d.toLocaleDateString(LOC, {day:'numeric', month:'short', timeZone:'UTC'}),
+             long: d.toLocaleDateString(LOC, {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) };
   }
 
+  var TT = window.CNE_T || function(x){ return x; }, VS = TT('vs');   /* team / tournament names are looked up in the Arabic dictionary at runtime */
   var now = cairoNow(), today = now.date;
   var DATES = []; for(var i = 0; i < DAYS_AHEAD; i++) DATES.push(addDays(today, i));
 
@@ -118,8 +123,8 @@ JS = r'''<script src="assets/matches.js"></script>
     if(d >= LIVE_MIN) return { c:'ft', t:'Ended' };
     if(d >= 0) return { c:'live', t:'Live' };
     var left = -d;
-    if(left < 60) return { c:'soon', t:'In ' + left + ' min' };
-    if(left < 12 * 60) return { c:'soon', t:'In ' + Math.floor(left / 60) + 'h ' + ('0' + left % 60).slice(-2) + 'm' };
+    if(left < 60) return { c:'soon', t:L('In {n} min', {n:left}) };
+    if(left < 12 * 60) return { c:'soon', t:L('In {h}h {m}m', {h:Math.floor(left / 60), m:('0' + left % 60).slice(-2)}) };
     return null;
   }
   function crest(name){
@@ -133,11 +138,11 @@ JS = r'''<script src="assets/matches.js"></script>
     return '<article class="mx-row' + (s ? ' is-' + s.c : '') + '">'
       + '<div class="mx-when"><b>' + esc(m.time) + '</b>' + (showDate ? '<small>' + esc(dayName(m.date, di).top + ' · ' + dayName(m.date, di).bot) + '</small>' : '')
       + (s ? '<span class="mx-st mx-st-' + s.c + '">' + (s.c === 'live' ? '<i></i>' : '') + s.t + '</span>' : '') + '</div>'
-      + '<div class="mx-teams"><span class="mx-team">' + crest(m.home) + '<b>' + esc(m.home) + '</b></span><span class="mx-vs">vs</span><span class="mx-team mx-away"><b>' + esc(m.away) + '</b>' + crest(m.away) + '</span></div>'
-      + '<div class="mx-meta">' + (showDate || st.tour ? '' : '') + (m.stage ? '<span class="mx-stage">' + esc(m.stage) + '</span>' : '')
+      + '<div class="mx-teams"><span class="mx-team">' + crest(m.home) + '<b>' + esc(TT(m.home)) + '</b></span><span class="mx-vs">' + VS + '</span><span class="mx-team mx-away"><b>' + esc(TT(m.away)) + '</b>' + crest(m.away) + '</span></div>'
+      + '<div class="mx-meta">' + (showDate || st.tour ? '' : '') + (m.stage ? '<span class="mx-stage">' + esc(TT(m.stage)) + '</span>' : '')
       + '<span class="mx-ch">' + ITV + esc(m.channel || 'beIN SPORTS') + '</span>'
       + (m.commentator ? '<span class="mx-com">' + IMIC + esc(m.commentator) + '</span>' : '') + '</div>'
-      + (s && s.c === 'ft' ? '<span class="mx-cal-x"></span>' : '<button type="button" class="mx-cal" data-id="' + m._id + '" aria-label="Add ' + esc(m.home + ' vs ' + m.away) + ' to your calendar">' + ICAL + '<span>Add to calendar</span></button>')
+      + (s && s.c === 'ft' ? '<span class="mx-cal-x"></span>' : '<button type="button" class="mx-cal" data-id="' + m._id + '" aria-label="' + L('Add {match} to your calendar', {match:esc(TT(m.home) + ' – ' + TT(m.away))}) + '">' + ICAL + '<span>Add to calendar</span></button>')
       + '</article>';
   }
 
@@ -145,7 +150,7 @@ JS = r'''<script src="assets/matches.js"></script>
     $('mxDays').innerHTML = DATES.map(function(d, i){
       var n = ALL.filter(function(m){ return m.date === d; }).length, nm = dayName(d, i), on = d === st.day && !st.q;
       return '<button type="button" role="tab" class="mx-day' + (on ? ' on' : '') + (n ? '' : ' none') + '" aria-selected="' + on + '" data-d="' + d + '">'
-        + '<span>' + nm.top + '</span><b>' + nm.bot + '</b><em>' + (n ? n + (n === 1 ? ' match' : ' matches') : 'No matches') + '</em></button>';
+        + '<span>' + nm.top + '</span><b>' + nm.bot + '</b><em>' + (n ? nMatches(n) : 'No matches') + '</em></button>';
     }).join('');
   }
   function renderTours(list){
@@ -153,8 +158,8 @@ JS = r'''<script src="assets/matches.js"></script>
     var keys = Object.keys(t).sort(function(a, b){ return t[b] - t[a] || a.localeCompare(b); });
     if(st.tour && !t[st.tour]) st.tour = '';
     $('mxTours').hidden = keys.length < 2;
-    $('mxTours').innerHTML = '<button type="button" class="mx-tour' + (st.tour ? '' : ' on') + '" data-t="" aria-pressed="' + !st.tour + '">All tournaments <i>' + list.length + '</i></button>'
-      + keys.map(function(k){ var on = k === st.tour; return '<button type="button" class="mx-tour' + (on ? ' on' : '') + '" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + esc(k) + ' <i>' + t[k] + '</i></button>'; }).join('');
+    $('mxTours').innerHTML = '<button type="button" class="mx-tour' + (st.tour ? '' : ' on') + '" data-t="" aria-pressed="' + !st.tour + '">' + 'All tournaments' + ' <i>' + list.length + '</i></button>'
+      + keys.map(function(k){ var on = k === st.tour; return '<button type="button" class="mx-tour' + (on ? ' on' : '') + '" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + esc(TT(k)) + ' <i>' + t[k] + '</i></button>'; }).join('');
   }
   function renderNext(){
     var nx = ALL.filter(function(m){ return now.min - m._k < LIVE_MIN; })[0], el = $('mxNext');
@@ -162,8 +167,8 @@ JS = r'''<script src="assets/matches.js"></script>
     var s = status(nx), di = DATES.indexOf(nx.date), nm = dayName(nx.date, di);
     el.hidden = false;
     el.innerHTML = '<span class="mx-next-k">' + (s && s.c === 'live' ? '<i></i>Live now' : 'Next up') + '</span>'
-      + '<b class="mx-next-m">' + esc(nx.home) + ' <em>vs</em> ' + esc(nx.away) + '</b>'
-      + '<span class="mx-next-i">' + esc(nx.tournament) + ' · ' + esc(nm.top) + ' ' + esc(nx.time) + ' · ' + esc(nx.channel || 'beIN SPORTS') + (s && s.c === 'soon' ? ' · ' + s.t.toLowerCase() : '') + '</span>'
+      + '<b class="mx-next-m">' + esc(TT(nx.home)) + ' <em>' + VS + '</em> ' + esc(TT(nx.away)) + '</b>'
+      + '<span class="mx-next-i">' + esc(TT(nx.tournament)) + ' · ' + esc(nm.top) + ' ' + esc(nx.time) + ' · ' + esc(nx.channel || 'beIN SPORTS') + (s && s.c === 'soon' ? ' · ' + s.t : '') + '</span>'
       + (s && s.c === 'live' ? '' : '<button type="button" class="mx-cal mx-cal-w" data-id="' + nx._id + '">' + ICAL + '<span>Add to calendar</span></button>');
   }
   function facts(){
@@ -178,7 +183,7 @@ JS = r'''<script src="assets/matches.js"></script>
     renderDays(); renderNext(); facts();
     var q = st.q.toLowerCase(), list;
     if(q){
-      list = ALL.filter(function(m){ return (m.home + ' ' + m.away + ' ' + m.tournament + ' ' + (m.channel || '')).toLowerCase().indexOf(q) > -1; });
+      list = ALL.filter(function(m){ return (m.home + ' ' + m.away + ' ' + m.tournament + ' ' + TT(m.home) + ' ' + TT(m.away) + ' ' + TT(m.tournament) + ' ' + (m.channel || '')).toLowerCase().indexOf(q) > -1; });
       renderTours(list);
     } else {
       list = ALL.filter(function(m){ return m.date === st.day; });
@@ -195,19 +200,19 @@ JS = r'''<script src="assets/matches.js"></script>
       var order = []; shown.forEach(function(m){ if(order.indexOf(m.tournament) < 0) order.push(m.tournament); });
       order.forEach(function(t){
         var g = shown.filter(function(m){ return m.tournament === t; });
-        html += '<section class="mx-group"><h3 class="mx-gh"><span>' + esc(t) + '</span><i>' + g.length + '</i></h3>' + g.map(function(m){ return row(m, false); }).join('') + '</section>';
+        html += '<section class="mx-group"><h3 class="mx-gh"><span>' + esc(TT(t)) + '</span><i>' + g.length + '</i></h3>' + g.map(function(m){ return row(m, false); }).join('') + '</section>';
       });
     }
     $('mxList').innerHTML = html;
     var di = DATES.indexOf(st.day), nm = dayName(st.day, di);
-    $('mxCount').textContent = q ? (shown.length ? shown.length + (shown.length === 1 ? ' match' : ' matches') + ' this week for “' + st.q + '”' : '')
-      : (shown.length ? shown.length + (shown.length === 1 ? ' match' : ' matches') + ' · ' + nm.long : '');
+    $('mxCount').textContent = q ? (shown.length ? L('{matches} this week for “{q}”', {matches:nMatches(shown.length), q:st.q}) : '')
+      : (shown.length ? nMatches(shown.length) + ' · ' + nm.long : '');
     var empty = !shown.length; $('mxEmpty').hidden = !empty;
     if(empty){
       var later = ALL.filter(function(m){ return m.date > st.day; })[0], cta = '';
-      if(q){ $('mxEmptyT').textContent = 'No matches found'; $('mxEmptyP').textContent = 'Nothing this week matches “' + st.q + '”. Check the spelling, or browse by day.'; cta = '<button type="button" class="op-btn line" data-clear>Clear search</button>'; }
+      if(q){ $('mxEmptyT').textContent = 'No matches found'; $('mxEmptyP').textContent = L('Nothing this week matches “{q}”. Check the spelling, or browse by day.', {q:st.q}); cta = '<button type="button" class="op-btn line" data-clear>Clear search</button>'; }
       else if(!ALL.length){ $('mxEmptyT').textContent = 'The match schedule is on its way'; $('mxEmptyP').textContent = 'This week’s fixtures haven’t been added yet. In the meantime, your receiver’s TV guide shows every match on beIN SPORTS, or call 16162.'; cta = '<a class="op-btn red" href="packages.html#g-bein">beIN packages</a><a class="op-btn line" href="tel:16162">Call 16162</a>'; }
-      else { $('mxEmptyT').textContent = 'No matches ' + (di === 0 ? 'today' : di === 1 ? 'tomorrow' : 'on ' + nm.long); $('mxEmptyP').textContent = later ? 'The next matches are on ' + dayName(later.date, DATES.indexOf(later.date)).long + '.' : 'There are no more matches scheduled this week.'; cta = later ? '<button type="button" class="op-btn red" data-go="' + later.date + '">See ' + esc(dayName(later.date, DATES.indexOf(later.date)).top) + '’s matches</button>' : ''; }
+      else { $('mxEmptyT').textContent = di === 0 ? 'No matches today' : di === 1 ? 'No matches tomorrow' : L('No matches on {day}', {day:nm.long}); $('mxEmptyP').textContent = later ? L('The next matches are on {day}.', {day:dayName(later.date, DATES.indexOf(later.date)).long}) : 'There are no more matches scheduled this week.'; cta = later ? '<button type="button" class="op-btn red" data-go="' + later.date + '">' + L('See {day}’s matches', {day:esc(dayName(later.date, DATES.indexOf(later.date)).top)}) + '</button>' : ''; }
       $('mxEmptyCta').innerHTML = cta;
     }
   }
@@ -221,7 +226,7 @@ JS = r'''<script src="assets/matches.js"></script>
       'UID:' + s + '-' + (m.home + m.away).replace(/\W/g, '') + '@cne-eg.com','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=Africa/Cairo:' + s, 'DTEND;TZID=Africa/Cairo:' + end,
       'SUMMARY:' + esc2(m.home + ' vs ' + m.away + ' (' + (m.channel || 'beIN SPORTS') + ')'),
-      'DESCRIPTION:' + esc2(m.tournament + (m.stage ? ' · ' + m.stage : '') + ' — live on ' + (m.channel || 'beIN SPORTS') + '.'),
+      'DESCRIPTION:' + esc2(L('{tournament} — live on {channel}.', {tournament:m.tournament + (m.stage ? ' · ' + m.stage : ''), channel:m.channel || 'beIN SPORTS'})),
       'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Kick-off in 15 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:'text/calendar'}));
     a.download = (m.home + '-vs-' + m.away).replace(/[^\w-]+/g, '-').toLowerCase() + '.ics';

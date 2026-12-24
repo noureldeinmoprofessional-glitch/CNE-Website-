@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cne-shared.css">
 <link rel="stylesheet" href="assets/responsive.css">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ar" href="ar/index.html">
 </head>
 <body data-bf-popup>
 
@@ -60,7 +62,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a class="theme-btn lang-btn" href="ar/index.html" data-lang-sw hreflang="ar" lang="ar" aria-label="العربية" hidden>ع</a>
+      <a class="theme-btn lang-btn" href="ar/index.html" data-lang-sw hreflang="ar" lang="ar" aria-label="العربية">ع</a>
       <button class="theme-btn srch-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme" aria-pressed="false">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -85,7 +87,7 @@
   <div class="dr-sub dr-logos"><a href="partner-bein.html"><img src="partners/bein-sports.svg" alt="" width="84" height="15">beIN</a><a href="partner-osn.html"><img src="partners/osn.svg" alt="" width="34" height="22">OSN</a></div>
   <div class="dr-label">Ask CNE</div>
   <div class="dr-sub"><a href="faq.html">FAQs</a><a href="events.html">Events</a><a href="articles.html">Articles</a></div>
-  <a class="dr-lang" href="ar/index.html" data-lang-sw hreflang="ar" lang="ar" hidden>العربية</a>
+  <a class="dr-lang" href="ar/index.html" data-lang-sw hreflang="ar" lang="ar">العربية</a>
   <div class="dr-foot">
     beIN 16162 &nbsp;·&nbsp; OSN 02 3827 6666<br>SAWA 02 3827 5530
   </div>
@@ -511,6 +513,7 @@
 (function(){
 "use strict";
 var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HDIR = document.documentElement.dir === 'rtl' ? 1 : -1;   /* horizontal tracks run the other way in Arabic */
 var HAS_GSAP = typeof gsap !== 'undefined';
 if(HAS_GSAP){ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin); }
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -575,8 +578,8 @@ var DATA = {
 function cardHTML(p){
   var li = p.items.map(function(i){ return '<li>'+CHECK+'<span>'+i+'</span></li>'; }).join('');
   var price = p.price === '0'
-      ? '<b>FREE</b>'
-      : '<em>EGP</em><b>'+p.price+'</b>';
+      ? '<b>' + 'FREE' + '</b>'
+      : '<em>' + 'EGP' + '</em><b>'+p.price+'</b>';
   return '<article class="pk'+(p.hot?' pk-hot':'')+'">'
     + (p.tag ? '<span class="flag-t">'+p.tag+'</span>' : '')
     + '<span class="brand">'+(p.brand||'')+'</span>'
@@ -648,7 +651,7 @@ renderPk('bein', false);
     nEl.textContent = CMP.length;
     chips.innerHTML = CMP.map(function(n){ return '<button type="button" class="cmp-chip" data-name="'+esc(n)+'" aria-label="Remove '+esc(n)+'">'+esc(ALL[n].brand+' '+n)+'<i aria-hidden="true">×</i></button>'; }).join('');
     go.disabled = CMP.length < 2;
-    go.textContent = CMP.length < 2 ? 'Pick one more' : 'Compare ' + CMP.length;
+    go.textContent = CMP.length < 2 ? 'Pick one more' : 'Compare {n}'.replace('{n}', CMP.length);
   }
   function toggle(n){ var i = CMP.indexOf(n); if(i > -1) CMP.splice(i, 1); else if(CMP.length < 3) CMP.push(n); sync(); }
   grid.addEventListener('click', function(e){ var b = e.target.closest('.pk-cmp'); if(b) toggle(b.dataset.name); });
@@ -660,7 +663,7 @@ renderPk('bein', false);
     if(!modal || CMP.length < 2) return;
     var ps = CMP.map(function(n){ return ALL[n]; });
     var head = '<tr><th scope="col"><span class="sr-only">Feature</span></th>' + ps.map(function(p){
-      return '<th scope="col"><span class="cmp-b">'+p.brand+'</span><b>'+esc(p.name)+'</b><a href="'+p.href+'">View package →</a></th>'; }).join('') + '</tr>';
+      return '<th scope="col"><span class="cmp-b">'+p.brand+'</span><b>'+esc(p.name)+'</b><a href="'+p.href+'">' + 'View package →' + '</a></th>'; }).join('') + '</tr>';
     var body = ROWS.filter(function(r){ return ps.some(function(p){ var v = r[1](p); return v && v !== '—'; }); }).map(function(r){
       return '<tr><th scope="row">'+r[0]+'</th>' + ps.map(function(p){ var v = r[1](p) || '—';
         return '<td class="'+(v === '✓' ? 'y' : v === '—' ? 'no' : '')+'">'+(v === '✓' ? '<span aria-label="Included">✓</span>' : v === '—' ? '<span aria-label="Not included">—</span>' : esc(v))+'</td>'; }).join('') + '</tr>';
@@ -680,7 +683,7 @@ var tabs = document.getElementById('tabs');
 var glide = tabs.querySelector('.glide');
 function moveGlide(btn, anim){
   var r = btn.getBoundingClientRect(), pr = tabs.getBoundingClientRect();
-  var to = {width:r.width, x:r.left - pr.left - 5};
+  var to = {width:r.width, x: HDIR > 0 ? r.right - pr.right + 5 : r.left - pr.left - 5};   /* the pill sits at the right edge in Arabic */
   if(HAS_GSAP && anim && !REDUCED) gsap.to(glide, Object.assign({duration:.5, ease:'power3.out'}, to));
   else { glide.style.width = to.width+'px'; glide.style.transform = 'translateX('+to.x+'px)'; }
 }
@@ -852,7 +855,7 @@ var MATCHES = [
       ? '<span class="mc-status live"><span class="live-dot"></span>Live</span>'
       : '<span class="mc-status upcoming">Upcoming</span>';
     var time = m.status === 'live'
-      ? '<div class="mc-time is-live"><b>LIVE</b><span>'+esc(m.live||'')+'</span></div>'
+      ? '<div class="mc-time is-live"><b>' + 'LIVE' + '</b><span>'+esc(m.live||'')+'</span></div>'
       : '<div class="mc-time"><b>'+esc(m.time)+'</b><span>'+esc(m.day)+'</span></div>';
     return '<article class="match-card" tabindex="0" role="button" aria-label="'+esc(h.name+' vs '+a.name)+'">'
       + '<div class="mc-top">'+status
@@ -1185,7 +1188,7 @@ document.querySelectorAll('.cnt').forEach(function(el){
    ===================================================== */
 if(HAS_GSAP && !REDUCED){
   var half = marq.scrollWidth/2;
-  var mtw = gsap.to(marq, {x:-half, duration:34, ease:'none', repeat:-1,
+  var mtw = gsap.to(marq, {x:HDIR * half, duration:34, ease:'none', repeat:-1,
     modifiers:{ x: function(x){ return (parseFloat(x) % half) + 'px'; } }});
   ScrollTrigger.create({
     trigger:'.marq-sec', start:'top bottom', end:'bottom top',
@@ -1205,7 +1208,7 @@ if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
     scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
     start: 'center center',
     end: function(){ return '+=' + (track.scrollWidth - window.innerWidth + 120); },
-    animation: gsap.to(track, {x: function(){ return -(track.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
+    animation: gsap.to(track, {x: function(){ return HDIR * (track.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
     onUpdate: function(self){ gsap.set(bar, {scaleX: self.progress}); }
   });
 } else {
@@ -1225,7 +1228,7 @@ if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
       scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
       start: 'center center',
       end: function(){ return '+=' + (offTrack.scrollWidth - window.innerWidth + 120); },
-      animation: gsap.to(offTrack, {x: function(){ return -(offTrack.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
+      animation: gsap.to(offTrack, {x: function(){ return HDIR * (offTrack.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
       onUpdate: function(self){ if(offBar) gsap.set(offBar, {scaleX: self.progress}); }
     });
   }
@@ -1350,7 +1353,7 @@ if(HAS_GSAP && !REDUCED && window.matchMedia('(hover:hover)').matches){
     var chips = r.locations.map(function(l){
       return '<button type="button" class="loc-chip" data-q="'+esc(l.q)+'" data-dir="'+esc(l.dir)+'">'+esc(l.name)+(l.sub ? ' <small>· '+esc(l.sub)+'</small>' : '')+'</button>';
     }).join('');
-    var count = r.locations.length + (ri === 0 ? ' showroom' : ' dealer') + (r.locations.length===1?'':'s');
+    var n1 = r.locations.length === 1, count = (ri === 0 ? (n1 ? '{n} showroom' : '{n} showrooms') : (n1 ? '{n} dealer' : '{n} dealers')).replace('{n}', r.locations.length);
     return ''
       + '<div class="gov-group" data-ri="'+ri+'">'
       +   '<button type="button" class="gov-head" aria-expanded="false" aria-controls="findpanel-'+ri+'">'
@@ -1528,7 +1531,7 @@ window.addEventListener('load', function(){ if(HAS_GSAP) ScrollTrigger.refresh()
   var canvas = document.getElementById('cneGlobe');
   if(!canvas) return;
   var createGlobe;
-  try { createGlobe = (await import('./assets/cobe.js')).default; }
+  try { createGlobe = (await import(new URL((document.documentElement.lang === 'ar' ? '../' : '') + 'assets/cobe.js', location.href).href)).default; }
   catch(e){ return; }   /* module failed → skip; layout stays intact */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phi = 0, width = 0, interacting = null, movement = 0, r = 0, globe = null;

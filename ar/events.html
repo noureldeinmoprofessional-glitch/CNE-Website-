@@ -23,8 +23,6 @@
 <link href="assets/offer.css" rel="stylesheet"/>
 <link href="assets/events.css" rel="stylesheet"/>
 <link href="assets/responsive.css" rel="stylesheet"/>
-<link href="events.html" hreflang="en" rel="alternate"/>
-<link href="ar/events.html" hreflang="ar" rel="alternate"/>
 <link href="../events.html" hreflang="en" rel="alternate"/><link href="events.html" hreflang="ar" rel="alternate"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="../assets/rtl.css" rel="stylesheet"/><script src="../assets/i18n-ar.js"></script></head>
 <body class="page">
 <!-- ============ HEADER (top bar + nav) ============ -->
@@ -33,7 +31,7 @@
 <div aria-label="أحدث المقالات" class="tb-ticker" id="tbTicker"><!-- titles injected by JS --></div>
 </div>
 <div class="wrap nav-in">
-<a aria-label="الشركة المصرية للقنوات الفضائية — الرئيسية" class="brand-logo" href="../index.html">
+<a aria-label="الشركة المصرية للقنوات الفضائية — الرئيسية" class="brand-logo" href="index.html">
 <img alt="الشركة المصرية للقنوات الفضائية" class="logo-on-light" height="155" src="../assets/cne-logo-dark.svg" width="283"/>
 <img alt="الشركة المصرية للقنوات الفضائية" class="logo-on-dark" height="155" src="../assets/cne-logo-light.svg" width="283"/>
 </a>
@@ -67,8 +65,8 @@
 <svg class="i-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
 <svg class="i-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.6M12 19.4V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.6M19.4 12H22M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
 </button>
-<a class="btn btn-ghost nav-btn" href="../index.html#contact">تجديد</a>
-<a class="btn btn-red nav-btn" href="../index.html#packages">اشترك</a>
+<a class="btn btn-ghost nav-btn" href="index.html#contact">تجديد</a>
+<a class="btn btn-red nav-btn" href="index.html#packages">اشترك</a>
 <button aria-expanded="false" aria-label="القائمة" class="burger" id="burger"><span></span><span></span></button>
 </div>
 </div>
@@ -97,7 +95,7 @@
 <div class="ph-card pv">
 <div aria-hidden="true" class="ph-media" style="background-image:url('../events/afc-asian-cup.webp')"></div>
 <div class="ph-copy">
-<nav aria-label="مسار التنقل" class="crumbs"><a href="../index.html">الرئيسية</a><span>/</span><span>اسأل CNE</span><span>/</span><b aria-current="page">المباريات</b></nav>
+<nav aria-label="مسار التنقل" class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>اسأل CNE</span><span>/</span><b aria-current="page">المباريات</b></nav>
 <h1 class="ph-title">مباريات اليوم<span>على beIN.</span></h1>
 <p class="ph-lead">مواعيد وقنوات مباريات beIN SPORTS هذا الأسبوع. اختر اليوم، وتابع بطولتك، وأضف المباريات إلى تقويمك. جميع المواعيد بتوقيت القاهرة.</p>
 <div aria-live="polite" class="ph-facts" id="mxFacts"><span><b id="mxFM">–</b> مباريات اليوم</span><span><b id="mxFT">–</b> بطولات</span><span><b id="mxFC">–</b> قنوات</span></div>
@@ -131,7 +129,7 @@
 <div>
 <h5>استكشف</h5>
 <ul>
-<li><a href="about.html">عن CNE</a></li><li><a href="../index.html#packages">الباقات</a></li>
+<li><a href="about.html">عن CNE</a></li><li><a href="index.html#packages">الباقات</a></li>
 <li><a href="offers.html">العروض</a></li><li><a href="articles.html">المقالات</a></li><li><a href="news.html">الأخبار</a></li>
 <li><a href="services.html">الخدمات</a></li><li><a href="find-us.html">فروعنا</a></li>
 </ul>
@@ -193,18 +191,18 @@
              long: d.toLocaleDateString(LOC, {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) };
   }
 
-  var TT = window.CNE_T || function(x){ return x; }, VS = TT('vs');   /* team / tournament names are looked up in the Arabic dictionary at runtime */
+  var TT = window.CNE_T || function(x){ return x; }, VS = TT('ضد');   /* team / tournament names are looked up in the Arabic dictionary at runtime */
   var now = cairoNow(), today = now.date;
   var DATES = []; for(var i = 0; i < DAYS_AHEAD; i++) DATES.push(addDays(today, i));
 
   /* ---- sample fixtures for ?demo=1 (preview only) ---- */
   function sample(){
     var T = [
-      ['دوري أبطال أوروبا', 'مرحلة الدوري', [['ريال مدريد','مانشستر سيتي'],['بايرن ميونخ','إنتر'],['آرسنال','برشلونة'],['PSG','ليفربول']], ['beIN SPORTS 1','beIN SPORTS 2','beIN SPORTS 3']],
+      ['دوري أبطال أوروبا', 'مرحلة الدوري', [['ريال مدريد','مانشستر سيتي'],['بايرن ميونخ','إنتر'],['آرسنال','برشلونة'],['باريس سان جيرمان','ليفربول']], ['beIN SPORTS 1','beIN SPORTS 2','beIN SPORTS 3']],
       ['الدوري الإنجليزي الممتاز', 'الجولة 19', [['ليفربول','تشيلسي'],['مانشستر يونايتد','توتنهام'],['نيوكاسل','أستون فيلا'],['آرسنال','برايتون']], ['beIN SPORTS 1','beIN SPORTS 2']],
-      ['LaLiga', 'الجولة 18', [['برشلونة','إشبيلية'],['أتلتيكو مدريد','ريال سوسيداد'],['ريال مدريد','فالنسيا']], ['beIN SPORTS 3','beIN SPORTS 4']],
+      ['الدوري الإسباني', 'الجولة 18', [['برشلونة','إشبيلية'],['أتلتيكو مدريد','ريال سوسيداد'],['ريال مدريد','فالنسيا']], ['beIN SPORTS 3','beIN SPORTS 4']],
       ['الدوري الإيطالي', 'الجولة 17', [['يوفنتوس','ميلان'],['نابولي','روما'],['إنتر','لاتسيو']], ['beIN SPORTS 5','beIN SPORTS 6']],
-      ['الدوري الفرنسي', 'الجولة 16', [['PSG','مارسيليا'],['ليون','موناكو']], ['beIN SPORTS 7']]
+      ['الدوري الفرنسي', 'الجولة 16', [['باريس سان جيرمان','مارسيليا'],['ليون','موناكو']], ['beIN SPORTS 7']]
     ];
     var times = ['15:00','17:30','19:00','20:00','22:00'], out = [], n = 0;
     DATES.forEach(function(d, di){
@@ -320,7 +318,7 @@
     if(empty){
       var later = ALL.filter(function(m){ return m.date > st.day; })[0], cta = '';
       if(q){ $('mxEmptyT').textContent = 'لا توجد مباريات'; $('mxEmptyP').textContent = L('لا توجد مباريات هذا الأسبوع تطابق «{q}». تأكد من الكتابة، أو تصفح حسب اليوم.', {q:st.q}); cta = '<button type="button" class="op-btn line" data-clear>مسح البحث</button>'; }
-      else if(!ALL.length){ $('mxEmptyT').textContent = 'جدول المباريات في الطريق'; $('mxEmptyP').textContent = 'لم تتم إضافة مباريات هذا الأسبوع بعد. حتى ذلك الحين، يعرض دليل البرامج في جهاز الاستقبال كل مباريات beIN SPORTS، أو اتصل على 16162.'; cta = '<a class="op-btn red" href="packages.html#g-bein">beIN packages</a><a class="op-btn line" href="tel:16162">اتصل على 16162</a>'; }
+      else if(!ALL.length){ $('mxEmptyT').textContent = 'جدول المباريات في الطريق'; $('mxEmptyP').textContent = 'لم تتم إضافة مباريات هذا الأسبوع بعد. حتى ذلك الحين، يعرض دليل البرامج في جهاز الاستقبال كل مباريات beIN SPORTS، أو اتصل على 16162.'; cta = '<a class="op-btn red" href="packages.html#g-bein">باقات beIN</a><a class="op-btn line" href="tel:16162">اتصل على 16162</a>'; }
       else { $('mxEmptyT').textContent = di === 0 ? 'لا توجد مباريات اليوم' : di === 1 ? 'لا توجد مباريات غدًا' : L('لا توجد مباريات يوم {day}', {day:nm.long}); $('mxEmptyP').textContent = later ? L('المباريات القادمة يوم {day}.', {day:dayName(later.date, DATES.indexOf(later.date)).long}) : 'لا توجد مباريات أخرى هذا الأسبوع.'; cta = later ? '<button type="button" class="op-btn red" data-go="' + later.date + '">' + L('مباريات {day}', {day:esc(dayName(later.date, DATES.indexOf(later.date)).top)}) + '</button>' : ''; }
       $('mxEmptyCta').innerHTML = cta;
     }
@@ -334,7 +332,7 @@
     var body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CNE//Match schedule//EN','BEGIN:VEVENT',
       'UID:' + s + '-' + (m.home + m.away).replace(/\W/g, '') + '@cne-eg.com','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=Africa/Cairo:' + s, 'DTEND;TZID=Africa/Cairo:' + end,
-      'SUMMARY:' + esc2(m.home + ' vs ' + m.away + ' (' + (m.channel || 'beIN SPORTS') + ')'),
+      'SUMMARY:' + esc2(m.home + ' ضد ' + m.away + ' (' + (m.channel || 'beIN SPORTS') + ')'),
       'DESCRIPTION:' + esc2(L('{tournament} — مباشرة على {channel}.', {tournament:m.tournament + (m.stage ? ' · ' + m.stage : ''), channel:m.channel || 'beIN SPORTS'})),
       'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:تبدأ المباراة بعد 15 دقيقة','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:'text/calendar'}));
