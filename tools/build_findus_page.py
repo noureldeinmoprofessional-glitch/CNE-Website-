@@ -45,7 +45,7 @@ def showrooms():
 def item(d):
     br = ''.join(f'<span class="fu-br {b.lower()}">{b}</span>' for b in d['brands'])
     ph = ''.join(f'<a href="tel:{tel(p)}">{fmt(p)}</a>' for p in d['phones'][:3])
-    more = f'<span class="fu-more">+{len(d["phones"]) - 3} more</span>' if len(d['phones']) > 3 else ''
+    more = f'<span class="fu-more">+{len(d["phones"]) - 3}</span>' if len(d['phones']) > 3 else ''
     phones = f'<div class="fu-ph">{ico("phone")}<div>{ph}{more}</div></div>' if d['phones'] else '<div class="fu-ph none">Call the beIN hotline 16162 for details</div>'
     ll = f' data-lat="{d["ll"][0]}" data-lng="{d["ll"][1]}"' if d.get('ll') else ''
     hay = ' '.join([d['name'], d['area'], d['address'], ' '.join(d['phones'])]).lower()
@@ -62,7 +62,7 @@ def dealers():
              f'<div class="fu-seg" role="group" aria-label="Platform"><button type="button" data-b="all" aria-pressed="true">All</button><button type="button" data-b="beIN" aria-pressed="false">beIN</button><button type="button" data-b="OSN" aria-pressed="false">OSN</button></div>'
              f'<label class="fu-sel"><span class="sr-only">Area</span><select id="fuArea"><option value="">All areas</option>{opts}</select></label>'
              f'<button type="button" class="op-btn line fu-near" id="fuNear">{ico("pin")}<span>Near me</span></button></div>'
-             f'<div class="fu-bar"><span id="fuCount" aria-live="polite">Showing {len(DEAL)} of {len(DEAL)} dealers</span><span id="fuGeo" class="fu-geo" role="status"></span><button type="button" class="fu-reset" id="fuReset" hidden>Clear filters</button></div>')
+             f'<div class="fu-bar"><span id="fuCount" aria-live="polite">{len(DEAL)} / {len(DEAL)}</span><span id="fuGeo" class="fu-geo" role="status"></span><button type="button" class="fu-reset" id="fuReset" hidden>Clear filters</button></div>')
     first = next(d for d in DEAL if d.get('ll'))
     lst = ''.join(item(d) for d in DEAL)
     body = (f'<div class="fu-layout"><ul class="fu-list" id="fuList">{lst}<li class="fu-more-li" id="fuMoreLi" hidden><button type="button" class="op-btn line" id="fuMore">Show all dealers</button></li><li class="fu-empty" id="fuEmpty" hidden>No dealer matches your search. Try another area, or call <a href="tel:16162">16162</a>.</li></ul>'
@@ -90,19 +90,19 @@ JS = '''<script>
     var t = norm(q.value), a = area.value, n = 0;
     var cap = (mq.matches && !open) ? LIMIT : 1e9, shown = 0;
     items.forEach(function(li){
-      var ok = (!t || li.dataset.q.indexOf(t) > -1) && (!a || li.dataset.area === a) && (st.b === 'all' || li.dataset.brands.indexOf(st.b) > -1);
+      var ok = (!t || li.dataset.q.indexOf(t) > -1 || norm(li.textContent).indexOf(t) > -1) && (!a || li.querySelector('.fu-area').textContent === a) && (st.b === 'all' || li.dataset.brands.indexOf(st.b) > -1);
       if(ok) n++;
       li.hidden = !ok || shown >= cap; if(!li.hidden) shown++;
     });
     moreLi.hidden = shown >= n;
-    if(!moreLi.hidden) document.getElementById('fuMore').textContent = 'Show all ' + n + ' dealers';
-    count.textContent = 'Showing ' + n + ' of ' + TOTAL + ' dealers' + (me ? ', nearest first' : '');
+    if(!moreLi.hidden) document.getElementById('fuMore').textContent = 'Show all {n} dealers'.replace('{n}', n);
+    count.textContent = (me ? 'Showing {n} of {total} dealers, nearest first' : 'Showing {n} of {total} dealers').replace('{n}', n).replace('{total}', TOTAL);
     empty.hidden = n > 0; reset.hidden = !(t || a || st.b !== 'all'); list.scrollTop = 0;
   }
   function show(li, scroll){
     items.forEach(function(x){ x.classList.toggle('on', x === li); });
     map.src = li.dataset.map;
-    cap.innerHTML = '<b>' + li.querySelector('h3').textContent + '</b> · ' + li.dataset.area;
+    cap.innerHTML = '<b>' + li.querySelector('h3').textContent + '</b> · ' + li.querySelector('.fu-area').textContent;
     if(scroll && window.matchMedia('(max-width:980px)').matches) map.scrollIntoView({behavior:'smooth', block:'center'});
   }
   list.addEventListener('click', function(e){ var b = e.target.closest('.fu-show-btn'); if(b) show(b.closest('.fu-item'), true); });
@@ -124,7 +124,7 @@ JS = '''<script>
       me = [p.coords.latitude, p.coords.longitude];
       items.forEach(function(li){
         var s = li.querySelector('.fu-km');
-        if(li.dataset.lat){ li._d = km(me[0], me[1], +li.dataset.lat, +li.dataset.lng); s.textContent = li._d < 1 ? Math.round(li._d * 1000) + ' m away' : li._d.toFixed(1) + ' km away'; s.hidden = false; }
+        if(li.dataset.lat){ li._d = km(me[0], me[1], +li.dataset.lat, +li.dataset.lng); s.textContent = li._d < 1 ? '{n} m away'.replace('{n}', Math.round(li._d * 1000)) : '{n} km away'.replace('{n}', li._d.toFixed(1)); s.hidden = false; }
         else { li._d = 1e9; s.hidden = true; }
       });
       items.sort(function(a, b){ return a._d - b._d; }).forEach(function(li){ list.insertBefore(li, empty); });

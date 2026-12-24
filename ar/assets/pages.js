@@ -57,7 +57,7 @@
     ];
     var T = window.CNE_T || function(x){ return x; }, H = window.CNE_HREF || function(x){ return x; };
     var unit = TITLES.map(function(t){
-      return '<span class="tb-item"><a href="' + H('../articles.html') + '">' + T(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a></span>';
+      return '<span class="tb-item"><a href="' + H('articles.html') + '">' + T(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a></span>';
     }).join('');
     var track = document.createElement('div');
     track.className = 'tb-track';
@@ -107,7 +107,7 @@
         g.classList.toggle('is-hidden', !visible);
         shown += visible;
       });
-      if(count){ var T = window.CNE_T || function(x){ return x; }; count.textContent = T(shown === 1 ? '{n} question' : '{n} questions').replace('{n}', shown); }
+      if(count){ var T = window.CNE_T || function(x){ return x; }; count.textContent = T(shown === 1 ? 'سؤال واحد' : '{n} سؤال').replace('{n}', shown); }
       if(empty) empty.classList.toggle('show', !shown);
     }
     cats.forEach(function(c){

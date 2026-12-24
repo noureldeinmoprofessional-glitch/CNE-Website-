@@ -2,6 +2,7 @@
  "-45% 0px -50% 0px",
  "01x xxxx xxxx",
  "0px 0px -8% 0px",
+ "@cne-eg.com",
  "Africa/Cairo",
  "ArrowDown",
  "ArrowLeft",
@@ -12,8 +13,14 @@
  "Err",
  "Escape",
  "Home",
+ "PRODID:-//CNE//Match schedule//EN",
  "Tab",
+ "Team A",
+ "Team B",
  "application/json",
  "beINs@cne.com.eg",
- "info@cne-eg.com"
+ "info@cne-eg.com",
+ "text/calendar",
+ "{n}",
+ "{total}"
 ]

@@ -107,7 +107,7 @@
       +   '<button type="button" class="cne-x" data-close aria-label="إغلاق">' + ICON_X + '</button>'
       +   '<span class="lf-eyebrow">دليل الفروع</span>'
       +   '<h3>اعثر على أقرب فرع لـ CNE.</h3>'
-      +   '<p>اختر المنطقة لعرض فروع CNE والموزعين المعتمدين لـ beIN وOSN، أو دعنا نجد الأقرب إليك.</p>'
+      +   '<p>اختر المنطقة لعرض فروع CNE والموزعين المعتمدين لـ beIN و OSN، أو دعنا نجد الأقرب إليك.</p>'
       + '</div>'
       + '<form class="lf-body" novalidate>'
       +   '<button type="button" class="lf-near" id="locNear">' + ICON_PIN + '<span>استخدم موقعي</span></button>'
@@ -129,7 +129,7 @@
       +       '</div>'
       +     '</div>'
       +   '</div>'
-      +   '<a class="lf-all" href="../find-us.html">كل الفروع والموزعين ←</a>'
+      +   '<a class="lf-all" href="find-us.html">كل الفروع والموزعين ←</a>'
       + '</form>';
 
     var card = modal.card;

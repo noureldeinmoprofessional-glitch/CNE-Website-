@@ -26,6 +26,8 @@ ROOT_DIRS = {p.name for p in ROOT.iterdir() if p.is_dir() and not p.name.startsw
 # local scripts with visible text: an Arabic copy is written to ar/<path> and Arabic pages load that copy
 JS_TRANSLATE = ('assets/cne-shared.js', 'assets/pages.js', 'assets/locations.js', 'assets/matches.js')
 JS_DONE = {}
+# data files CNE edits by hand: untranslated names in them are shown as-is (looked up at runtime) and don't hold a page back
+JS_SOFT = {'assets/matches.js'}
 CSS_SKIP = {'assets/rtl.css'}
 
 
@@ -64,7 +66,8 @@ def load():
     for f in sorted(I18N.glob('ar-*.json')):
         data = json.loads(f.read_text(encoding='utf-8'))
         if isinstance(data, list): keep.update(norm(x) for x in data)
-        else: d.update({norm(k): v for k, v in data.items()})
+        # "وOSN": the conjunction joined to a Latin word renders as a stray glyph beside it, so give it a space
+        else: d.update({norm(k): re.sub(r'(?<![\u0600-\u06ff])و(?=[A-Za-z0-9])', 'و ', v) for k, v in data.items()})
     ig = I18N / 'ignore.json'
     ignore = set(json.loads(ig.read_text(encoding='utf-8'))) if ig.exists() else set()
     return d, keep, ignore
@@ -76,6 +79,7 @@ D, KEEP, IGNORE = load()
 def needs(t):
     """Is this English text that must be translated?"""
     t = norm(t)
+    if re.search(r'[\u0600-\u06ff]', t) and not re.match(r'^[A-Za-z][A-Za-z ]*:', t): return False   # already Arabic (Latin only in names)
     return bool(t) and bool(LETTERS.search(t)) and t not in KEEP
 
 
@@ -85,9 +89,30 @@ def tr(t, miss):
     if not needs(k): return t
     lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
     if k in D: return lead + ltr_numbers(D[k]) + trail
-    a = tr_date(k)
+    a = tr_date(k) or tr_affix(k)
     if a: return lead + a + trail
     miss.add(k); return t
+
+
+# fixed prefixes / suffixes around a translatable text, and summaries cut short with "…"
+AFFIX = [(r'^(.+) — CNE News$', '{0} — أخبار CNE'), (r'^Play: (.+)$', 'تشغيل: {0}')]
+
+
+def tr_affix(k):
+    for rx, tpl in AFFIX:
+        m = re.match(rx, k)
+        if m:
+            inner = m.group(1)
+            a = inner if not needs(inner) else D.get(inner) or tr_date(inner)
+            if a: return tpl.format(ltr_numbers(a))
+    if k.endswith('…') and len(k) > 40:
+        head = k[:-1].rstrip()
+        full = next((v for e, v in D.items() if e.startswith(head) and len(e) > len(head)), None)
+        if full:
+            en = next(e for e in D if e.startswith(head) and len(e) > len(head))
+            cut = full[:max(20, round(len(full) * len(head) / len(en)))]
+            return (cut.rsplit(' ', 1)[0] if ' ' in cut else cut) + '…'
+    return None
 
 
 # dates that change every week (BOX OFFICE list, posting dates) are translated by pattern, not by dictionary
@@ -150,7 +175,7 @@ def code_like(s):
     if re.fullmatch(r'[\w.#:\[\]=\-*>~+ ,()"\'^$|]+', s) and ' ' not in s.strip() and not re.match(r'^[A-Z][a-z]+[:.!?…]?$', s): return True
     if re.match(r'^(?:https?:|mailto:|tel:|data:|\.|#|/)', s) or re.search(r'\.(?:html|svg|png|jpe?g|webp|js|css|json|ics)\b', s): return True
     if re.fullmatch(r'[a-z][\w-]*(?: [a-z][\w-]*)*', s) and not re.search(r'\b(?:the|and|or|to|of|in|on|for|a|an|is|are|your|with|no|not|all|more|see|our)\b', s): return True
-    if re.search(r'[{};=]|=>|\bfunction\b|\$\{', s): return True
+    if re.search(r'[{};=]|=>|\bfunction\b|\$\{', re.sub(r'\{\w+\}', '', s)): return True   # {n}-style placeholders are text templates
     return False
 
 
@@ -242,7 +267,10 @@ def translate(path, pages):
     for el, css in zip(STYLES, mirror([fix_css_urls(el.string, pages) for el in STYLES])):
         el.string = css
     for sc in soup.find_all('script', src=True):
-        if re.split(r'[?#]', sc['src'], maxsplit=1)[0] in JS_TRANSLATE: miss |= tr_external(sc['src'], pages)
+        k = re.split(r'[?#]', sc['src'], maxsplit=1)[0]
+        if k in JS_TRANSLATE:
+            m = tr_external(sc['src'], pages)
+            if k not in JS_SOFT: miss |= m
     name = path.name
     for a in soup.select('[data-lang-sw]'):
         if a.has_attr('hidden'): del a['hidden']
