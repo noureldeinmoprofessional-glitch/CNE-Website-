@@ -1,0 +1,6 @@
+{
+  "name": "cne-site-tools",
+  "private": true,
+  "description": "Build-time helpers. rtlcss mirrors the stylesheets for the Arabic site (tools/build_arabic.py). Install with: npm install --prefix tools",
+  "devDependencies": { "rtlcss": "^4.3.0" }
+}

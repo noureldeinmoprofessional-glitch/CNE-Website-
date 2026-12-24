@@ -1,0 +1,13 @@
+/* Arabic / right-to-left overrides, loaded only by ar/*.html (see tools/build_arabic.py) */
+:root{--font-head:"Cairo","Segoe UI",Tahoma,sans-serif}
+html[dir="rtl"] body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0;line-height:1.25}
+/* Arabic script must not be letter-spaced or upper-cased */
+html[dir="rtl"] *{letter-spacing:0!important}
+html[dir="rtl"] .eyebrow,html[dir="rtl"] [class*="tag"],html[dir="rtl"] [class*="badge"]{text-transform:none}
+/* phone numbers, ids and codes stay left-to-right */
+html[dir="rtl"] a[href^="tel:"],html[dir="rtl"] a[href^="mailto:"]{unicode-bidi:isolate;direction:ltr}
+/* arrows point the reading direction */
+html[dir="rtl"] .op-btn svg,html[dir="rtl"] .btn svg,html[dir="rtl"] .of-more svg,html[dir="rtl"] .op-card-link svg,
+html[dir="rtl"] [class*="arrow"] svg,html[dir="rtl"] [class*="-cta"] svg,html[dir="rtl"] [class*="-more"] svg,html[dir="rtl"] [class*="-all"] svg{transform:scaleX(-1)}
+html[dir="rtl"] .lang-btn{font-family:"Roboto",system-ui,sans-serif;font-size:.8rem}

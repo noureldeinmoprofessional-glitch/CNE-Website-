@@ -54,8 +54,9 @@
       'Public-viewing rights, explained for cafés and hotels',
       'Streaming on every screen with beIN CONNECT'
     ];
+    var T = window.CNE_T || function(x){ return x; }, H = window.CNE_HREF || function(x){ return x; };
     var unit = TITLES.map(function(t){
-      return '<span class="tb-item"><a href="articles.html">' + t.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a></span>';
+      return '<span class="tb-item"><a href="' + H('articles.html') + '">' + T(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a></span>';
     }).join('');
     var track = document.createElement('div');
     track.className = 'tb-track';
