@@ -129,7 +129,7 @@ def news():
 def cta():
     return section(f'<div class="ab-cta"><img src="about/hero-family.webp" alt="" width="1800" height="1018" loading="lazy">'
                    f'<div><h2>Ready to <span>switch on?</span></h2><p>Subscribe online, visit a showroom, or talk to our team on 16162.</p></div>'
-                   f'<div class="op-cta">{btn("Subscribe", "offer-order-online.html", "red", "cart")}{btn("Find a showroom", "index.html#find", "line", "pin")}</div></div>')
+                   f'<div class="op-cta">{btn("Subscribe", "offer-order-online.html", "red", "cart")}{btn("Find a showroom", "find-us.html", "line", "pin")}</div></div>')
 
 JS = '''<script>
 (function(){

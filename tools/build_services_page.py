@@ -157,7 +157,7 @@ JS = '''<script>
   });
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-open-locator]'); if(!b) return;
-    var f=document.querySelector('.lf-fab'); if(f) f.click(); else location.href='index.html#find';
+    var f=document.querySelector('.lf-fab'); if(f) f.click(); else location.href='find-us.html';
   });
 })();
 </script>'''

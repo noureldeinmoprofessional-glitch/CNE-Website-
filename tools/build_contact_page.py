@@ -26,7 +26,7 @@ def hero():
             f'<div class="ct-head"><div><span class="eyebrow">Contact CNE</span><h1 class="ab-title">We’re here <span>to help.</span></h1>'
             f'<p class="ab-lead">Call the contact centre for your platform, message us on WhatsApp, or send us a note below. '
             f'Have your <b>smartcard number</b> ready — it helps us find your subscription quickly.</p>'
-            f'<div class="op-cta">{btn("Send a message", "#form", "red", "mail")}{btn("Find a showroom", "#visit", "line", "pin")}</div></div>'
+            f'<div class="op-cta">{btn("Send a message", "#form", "red", "mail")}{btn("Find a showroom", "find-us.html", "line", "pin")}</div></div>'
             f'<div class="ct-lines" aria-label="Our contact centres">{lines}{wa}</div></div></div></section>')
 
 def topics():
@@ -63,8 +63,8 @@ def form():
                    + f'<div class="ct-grid">{f}{side}</div>', sid='form')
 
 def visit():
-    items = [card('store', 'Company showrooms', 'Subscriptions, upgrades, receivers and technical support, face to face.', 'services.html#showrooms', 'Showrooms'),
-             card('users', 'Authorised dealers', 'The same service through our dealer network in every governorate.', 'offer-agent-network.html', 'Dealer network')]
+    items = [card('store', 'Company showrooms', 'Subscriptions, upgrades, receivers and technical support, face to face.', 'find-us.html#showrooms', 'Showrooms'),
+             card('users', 'Authorised dealers', 'The same service through our dealer network in every governorate.', 'find-us.html#dealers', 'Find a dealer')]
     loc = (f'<div class="ct-visit"><div><span class="op-ico">{ico("pin")}</span><h3>Find your nearest showroom</h3>'
            f'<p>Choose your governorate and city to see the closest CNE showroom on the map.</p></div>'
            f'<button type="button" class="op-btn red" data-open-locator>{ico("pin")}<span>Open the showroom finder</span></button></div>')

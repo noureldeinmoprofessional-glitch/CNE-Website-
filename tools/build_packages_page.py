@@ -116,7 +116,7 @@ def notes():
             '<p>CNE is also the distributor for SAWA. Call our SAWA team for the current packages and prices.</p></div>'
             + btn('Call 02 3827 5530', 'tel:0238275530', 'line', 'phone') + '</div>')
     return section(sec_head('Good to know', 'Before you', '', 'subscribe.') + f'<div class="pp-notes">{"".join(items)}</div>{sawa}'
-                   + '<div class="op-cta" style="margin-top:24px">' + btn('Order online', 'offer-order-online.html', 'red', 'cart') + btn('Call 16162', 'tel:16162', 'line', 'phone') + btn('Find a showroom', 'services.html#showrooms', 'line', 'pin') + '</div>')
+                   + '<div class="op-cta" style="margin-top:24px">' + btn('Order online', 'offer-order-online.html', 'red', 'cart') + btn('Call 16162', 'tel:16162', 'line', 'phone') + btn('Find a showroom', 'find-us.html#showrooms', 'line', 'pin') + '</div>')
 
 JS = '''<script>
 (function(){
