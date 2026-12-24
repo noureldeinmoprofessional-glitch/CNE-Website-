@@ -88,7 +88,7 @@
 .mx-empty h3{margin-top:14px;font-family:var(--font-head);font-size:1.45rem;font-weight:900}
 .mx-empty p{margin:8px auto 0;max-width:52ch;color:var(--mute);line-height:1.55}
 .mx-empty .op-cta{justify-content:center;margin-top:18px}
-.mx-empty .op-btn{cursor:pointer;font:inherit}
+.mx-empty button.op-btn{cursor:pointer;font-family:inherit}
 .mx-note{display:flex;align-items:flex-start;gap:8px;margin-top:18px;font-size:.8rem;color:var(--mute);line-height:1.5}
 .mx-note svg{width:15px;height:15px;flex:none;margin-top:2px}
 
@@ -116,7 +116,7 @@
   .mx-cal span{display:none}
   .mx-cal{padding:10px}
   .mx-teams{grid-template-columns:1fr;gap:8px}
-  .mx-away{justify-content:flex-start;text-align:left;flex-direction:row-reverse}
+  .mx-away{justify-content:flex-end;text-align:left;flex-direction:row-reverse}
   .mx-vs{display:none}
   .mx-gh{padding:12px 16px}
   .mx-help-c{flex-direction:column;padding:22px}
