@@ -5,6 +5,7 @@ Run from the repo root:  python3 tools/build_package_pages.py"""
 import sys, json, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_offer_pages import ROOT, OLD, WA, ico, e, btn, sec_head, section, card, shell, set_meta
+from package_art import art
 
 CH = json.loads((ROOT / 'tools/data/package_channels.json').read_text(encoding='utf-8'))
 PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
@@ -85,8 +86,7 @@ PKGS = [
       terms=['All prices include VAT.', 'Available box: <b>OSN HD Box</b>.']),
 ]
 IMG = {'ultimate-package': 'bein-ultimate', 'premium-package': 'bein-premium', 'together-package': 'bein-together', 'basic-package': 'bein-basic', 'afc-asian-cup-saudi-arabia-2027': 'bein-afc-asian-cup-2027', 'el-kul-premium': 'osn-el-kul', 'alfa-package': 'osn-alfa', 'osn-pinoy-plus-extra': 'osn-pinoy'}
-ALT = {'ultimate-package':'Friends watching a football match on a big 4K TV at home','premium-package':'Friends celebrating a goal at home, with the match also on a tablet','together-package':'A multi-generation family laughing together in front of the TV','basic-package':'Two children watching cartoons while their mother smiles behind them','afc-asian-cup-saudi-arabia-2027':'Friends in green scarves watching a tense Asian Cup match at home','el-kul-premium':'A couple under a blanket watching an action blockbuster','alfa-package':'A family absorbed in an Arabic drama series, with tea on the table','osn-pinoy-plus-extra':'Friends high-fiving while watching a basketball game'}
-for _p in PKGS: _p['img'] = 'partners/packages/' + IMG[_p['key']] + '.webp'
+for _p in PKGS: _p['art'] = IMG[_p['key']]
 BY = {p['key']: p for p in PKGS}
 PARTNER = {'bein': dict(label='beIN', page='partner-bein.html', logo='partners/bein-sports.svg', phone='16162', tel='16162', mail='beINs@cne.com.eg', faq=BEIN_FAQ, terms=BEIN_TERMS),
            'osn': dict(label='OSN', page='partner-osn.html', logo='partners/osn.svg', phone='02 3827 6666', tel='0238276666', mail='info@cne-eg.com', faq=OSN_FAQ, terms=OSN_TERMS)}
@@ -110,9 +110,7 @@ def hero(p):
             f'<h1 class="pk-title">{title}</h1>{ar}<p class="pk-lead">{e(p["desc"])}</p>'
             f'<div class="pk-price">{price}</div><div class="pk-chips">{chips}</div>'
             f'<div class="op-cta">{btn("Subscribe now", "offer-order-online.html", "red", "cart")}{btn("Call " + P["phone"], "tel:" + P["tel"], "line", "phone")}</div></div>'
-            f'<figure class="pk-visual"><img src="{p["img"]}" alt="{e(ALT[p["key"]])}" width="1400" height="1050" fetchpriority="high">'
-            f'<figcaption class="pk-card"><small>{e(P["label"])} · {e(p["name"])}</small><div class="n"><b>{p["n"]}</b><span>channels</span></div>'
-            f'<div class="logos">{sample}</div></figcaption></figure></div></div></section>')
+            f'<div class="pk-visual">{art(p["art"], "lg", sample)}</div></div></div></section>')
 
 def jump(p):
     items = [('channels', 'Channels'), ('compare', 'Compare'), ('terms', 'Terms'), ('faq', 'FAQ'), ('more', 'Other packages')]
@@ -182,8 +180,8 @@ def more(p):
     P = PARTNER[p['p']]
     sib = [x for x in PKGS if x['p'] == p['p'] and x['key'] != p['key']]
     if p['p'] == 'bein':
-        sib.append(dict(file='offer-afcon-2027.html', name='AFCON 2027', price='1,500', unit='EGP / event', color='#2d7d32', kicker='Event package', img='partners/packages/bein-afcon-2027.webp'))
-    cards_ = ''.join(f'<a href="{x["file"]}" style="--c:{x["color"]}"><img src="{x["img"]}" alt="" width="1400" height="1050" loading="lazy"><small>{e(x.get("kicker", "Monthly package"))}</small><b>{e(x["name"])}{" " + e(x["name2"]) if x.get("name2") else ""}</b><span>{e(x["price"])} {e(x["unit"])}</span></a>' for x in sib)
+        sib.append(dict(file='offer-afcon-2027.html', name='AFCON 2027', price='1,500', unit='EGP / event', color='#2d7d32', kicker='Event package', art='bein-afcon-2027'))
+    cards_ = ''.join(f'<a href="{x["file"]}" style="--c:{x["color"]}">{art(x["art"], "sm")}<small>{e(x.get("kicker", "Monthly package"))}</small><b>{e(x["name"])}{" " + e(x["name2"]) if x.get("name2") else ""}</b><span>{e(x["price"])} {e(x["unit"])}</span></a>' for x in sib)
     return section('<div class="pk-anchor" id="more">' + sec_head('More from ' + P['label'], 'Other', '', 'packages.') + f'<div class="pk-more">{cards_}</div>'
                    + '<div class="op-cta" style="margin-top:22px">' + btn('All about ' + P['label'], P['page'], 'line', 'arrow') + btn('Subscribe now', 'offer-order-online.html', 'red', 'cart') + '</div></div>')
 
@@ -205,7 +203,7 @@ JS = '''<script>
 </script>'''
 
 def build(p):
-    head, foot = shell(['offer.css', 'package.css'])
+    head, foot = shell(['offer.css', 'pkg-art.css', 'package.css'])
     P = PARTNER[p['p']]; full = p['name'] + (' ' + p['name2'] if p.get('name2') else '')
     head = set_meta(head, f'{P["label"]} {full} package — Cable Network Egypt',
                     f'{P["label"]} {full}: {p["n"]} channels, {p["price"]} {p["unit"]}. Channel line-up, package terms, FAQs and how to subscribe with CNE.')
