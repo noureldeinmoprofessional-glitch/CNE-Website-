@@ -38,5 +38,14 @@
  "top 92%",
  "{brands}",
  "{n}",
- "{total}"
+ "{total}",
+ "0px 0px -9% 0px",
+ ":scope > .wrap",
+ ":scope > img",
+ "body.page main",
+ "footer .f-top > *",
+ "rgba(0, 0, 0, 0)",
+ "section:not(:first-child) *",
+ "section:not(:first-child) .pv",
+ ".pv:not(.in),.mo,[data-no-mo]"
 ]
