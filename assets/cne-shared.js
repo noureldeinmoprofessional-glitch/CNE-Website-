@@ -229,6 +229,17 @@
     });
   })();
 
+  /* ---------- 3b · YouTube block: load the player only when a video is clicked ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-yt]'); if(!b) return;
+    var box = b.closest('.yt'); if(!box) return;
+    var frame = box.querySelector('.yt-frame'), now = box.querySelector('.yt-now'), id = b.getAttribute('data-yt');
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + esc(b.getAttribute('data-title') || 'CNE video') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    if(now){ now.textContent = b.getAttribute('data-title') || ''; now.dir = /[\u0600-\u06FF]/.test(now.textContent) ? 'rtl' : 'ltr'; }
+    box.querySelectorAll('.yt-item').forEach(function(x){ x.classList.toggle('on', x === b); });
+    if(b.classList.contains('yt-item') && window.matchMedia('(max-width:900px)').matches){ try{ frame.scrollIntoView({behavior:'smooth', block:'center'}); }catch(err){} }
+  });
+
   /* ---------- 4 · Black Friday offer pop-up (home page) ---------- */
   (function bfPopup(){
     if(!document.body.hasAttribute('data-bf-popup')) return;
