@@ -35,7 +35,7 @@ def schedule():
             f'</div></section>')
 
 def watch():
-    items = [card('trophy', 'beIN sports packages', 'ULTIMATE, PREMIUM, TOGETHER and BASIC — compare channels, prices and what each one covers.', 'packages.html#bein', 'Compare packages'),
+    items = [card('trophy', 'beIN sports packages', 'ULTIMATE, PREMIUM, TOGETHER and BASIC — compare channels, prices and what each one covers.', 'packages.html#g-bein', 'Compare packages'),
              card('star', 'AFCON 2027', 'Every match of the Africa Cup of Nations 2027, live on beIN SPORTS.', 'offer-afcon-2027.html', 'See the offer'),
              card('globe', 'AFC Asian Cup 2027', 'The tournament package for the AFC Asian Cup 2027.', 'package-bein-afc-asian-cup-2027.html', 'View package'),
              card('mobile', 'beIN CONNECT', 'Watch live matches on your phone, tablet, laptop or smart TV, wherever you are.', 'services.html#connect', 'Stream anywhere')]
@@ -206,7 +206,7 @@ JS = r'''<script src="assets/matches.js"></script>
     if(empty){
       var later = ALL.filter(function(m){ return m.date > st.day; })[0], cta = '';
       if(q){ $('mxEmptyT').textContent = 'No matches found'; $('mxEmptyP').textContent = 'Nothing this week matches “' + st.q + '”. Check the spelling, or browse by day.'; cta = '<button type="button" class="op-btn line" data-clear>Clear search</button>'; }
-      else if(!ALL.length){ $('mxEmptyT').textContent = 'The match schedule is on its way'; $('mxEmptyP').textContent = 'This week’s fixtures haven’t been added yet. In the meantime, your receiver’s TV guide shows every match on beIN SPORTS, or call 16162.'; cta = '<a class="op-btn red" href="packages.html#bein">beIN packages</a><a class="op-btn line" href="tel:16162">Call 16162</a>'; }
+      else if(!ALL.length){ $('mxEmptyT').textContent = 'The match schedule is on its way'; $('mxEmptyP').textContent = 'This week’s fixtures haven’t been added yet. In the meantime, your receiver’s TV guide shows every match on beIN SPORTS, or call 16162.'; cta = '<a class="op-btn red" href="packages.html#g-bein">beIN packages</a><a class="op-btn line" href="tel:16162">Call 16162</a>'; }
       else { $('mxEmptyT').textContent = 'No matches ' + (di === 0 ? 'today' : di === 1 ? 'tomorrow' : 'on ' + nm.long); $('mxEmptyP').textContent = later ? 'The next matches are on ' + dayName(later.date, DATES.indexOf(later.date)).long + '.' : 'There are no more matches scheduled this week.'; cta = later ? '<button type="button" class="op-btn red" data-go="' + later.date + '">See ' + esc(dayName(later.date, DATES.indexOf(later.date)).top) + '’s matches</button>' : ''; }
       $('mxEmptyCta').innerHTML = cta;
     }
