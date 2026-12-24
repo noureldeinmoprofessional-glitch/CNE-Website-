@@ -406,16 +406,24 @@ page(slug='careers', img='careers', tag='Careers · We’re hiring', short='Cust
 ORDER = ['valu', '6-months', 'afcon-2027', 'caf-club-football', 'bein-subscription', 'box-office', 'order-online', 'bein-in-cafes', 'agent-network', 'careers']
 BY = {p['slug']: p for p in PAGES}
 
+def shell(extra_css):
+    faq = (ROOT / 'faq.html').read_text(encoding='utf-8')
+    head, rest = faq.split('<main id="top">', 1)
+    foot = rest[rest.index('</main>') + len('</main>'):]
+    head = head.replace('<button class="nav-dd-btn on"', '<button class="nav-dd-btn"').replace('<a href="faq.html" class="on" aria-current="page">', '<a href="faq.html">')
+    links = ''.join(f'<link rel="stylesheet" href="assets/{c}">\n' for c in extra_css)
+    head = head.replace('<link rel="stylesheet" href="assets/responsive.css">', links + '<link rel="stylesheet" href="assets/responsive.css">')
+    return head, foot
+
+def set_meta(head, title, desc):
+    t = re.sub(r'<title>.*?</title>', f'<title>{e(title)}</title>', head, count=1)
+    return re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', t, count=1)
+
 # ------------------------------------------------------------------ shell from faq.html
-faq = (ROOT / 'faq.html').read_text(encoding='utf-8')
-head, rest = faq.split('<main id="top">', 1)
-foot = rest[rest.index('</main>') + len('</main>'):]
-head = head.replace('<button class="nav-dd-btn on"', '<button class="nav-dd-btn"').replace('<a href="faq.html" class="on" aria-current="page">', '<a href="faq.html">')
-head = head.replace('<link rel="stylesheet" href="assets/responsive.css">', '<link rel="stylesheet" href="assets/offer.css">\n<link rel="stylesheet" href="assets/responsive.css">')
 
 def build(p):
-    t = re.sub(r'<title>.*?</title>', f'<title>{e(p["short"])} — Cable Network Egypt</title>', head, count=1)
-    t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(p["desc"])}">', t, count=1)
+    head, foot = shell(['offer.css'])
+    t = set_meta(head, p["short"] + ' — Cable Network Egypt', p["desc"])
     cta = ''.join(btn(*c) for c in p['cta'])
     facts = ''.join(f'<div class="op-fact"><small>{e(a)}</small><b{" class=red" if r else ""}>{e(b)}</b></div>' for a, b, r in p['facts'])
     meta = ''
@@ -437,7 +445,8 @@ def build(p):
     body = hero + p['body']() + ('' if p.get('no_contact') else contact()) + more_html
     return t + '<main id="top">\n' + body + '\n</main>' + foot
 
-for p in PAGES:
+if __name__ == '__main__':
+  for p in PAGES:
     out = ROOT / f'offer-{p["slug"]}.html'
     out.write_text(build(p), encoding='utf-8')
     print('wrote', out.name)
