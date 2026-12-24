@@ -17,9 +17,8 @@ def hero(crumb, eyebrow, title, red, lead, img, alt, badge_ico, badge_b, badge_s
 def pkg(name, desc, price, unit, details, color='', ar='', img='', tag='', subscribe='offer-order-online.html', kicker='Monthly package'):
     style = f' style="--pk:{color}"' if color else ''
     t = f'<span class="tag">{e(tag)}</span>' if tag else ''
-    head = (f'<div class="top"><small>{e(kicker)}</small><h3>{e(name)}</h3>{f"<span class=ar lang=ar>{ar}</span>" if ar else ""}</div>' if not img
-            else f'<img src="{img}" alt="{e(name)}" width="600" height="450" loading="lazy">')
-    title = '' if not img else f'<h3>{e(name)}</h3>'
+    head = f'<img src="{img}" alt="" width="1400" height="1050" loading="lazy">' + (f'<div class="top"><small>{e(kicker)}</small><h3>{e(name)}</h3>{f"<span class=ar lang=ar>{ar}</span>" if ar else ""}</div>' if color else '')
+    title = '' if color else f'<h3>{e(name)}</h3>'
     pr = f'<b>{e(price)}</b><span>{e(unit)}</span>' if price != 'FREE' else f'<b>Free</b><span>with your subscription</span>'
     return (f'<article class="pt-pkg"{style}>{t}{head}<div class="body">{title}<p>{e(desc)}</p>'
             f'<div class="price">{pr}</div><div class="acts">{btn("Subscribe", subscribe, "red", "cart")}{btn("Details", details, "line", "arrow")}</div></div></article>')
@@ -59,13 +58,13 @@ def bein():
         + '</div><h3 class="op-h3"><i>' + ico('star') + '</i>On beIN</h3>'
         + '<div class="pt-sports">' + ''.join(f'<span>{e(s)}</span>' for s in SPORTS) + '<span>and many more</span></div>')
     pk = ''.join([
-        pkg('ULTIMATE', 'The ultimate beIN experience: outstanding, exclusive content in 4K Ultra HD — every sport you could imagine, from the EURO to the World Cup, combined with entertainment for the whole family.', '830', 'EGP / month', 'package-bein-ultimate.html', '#0d3b78', 'باقة قمّة', tag='4K'),
-        pkg('PREMIUM', 'The biggest sports, leagues and competitions, including the UEFA Champions League and English Premier League, plus the latest entertainment for the family.', '445', 'EGP / month', 'package-bein-premium.html', '#c4553a', 'باقة تميُّز'),
-        pkg('TOGETHER', 'Movies, series and family content, plus diverse sport like tennis, the Olympics, cricket and much more — everything the family needs, together.', '215', 'EGP / month', 'package-bein-together.html', '#c98d06', 'باقة سوا'),
-        pkg('BASIC', '20 channels packed with sports, family shows and factual content, plus exclusive access to Jeem TV and Baraem for the kids.', 'FREE', '', 'package-bein-basic.html', '#d9786a', 'باقة بداية')])
+        pkg('ULTIMATE', 'The ultimate beIN experience: outstanding, exclusive content in 4K Ultra HD — every sport you could imagine, from the EURO to the World Cup, combined with entertainment for the whole family.', '830', 'EGP / month', 'package-bein-ultimate.html', '#0d3b78', 'باقة قمّة', img='partners/packages/bein-ultimate.webp', tag='4K'),
+        pkg('PREMIUM', 'The biggest sports, leagues and competitions, including the UEFA Champions League and English Premier League, plus the latest entertainment for the family.', '445', 'EGP / month', 'package-bein-premium.html', '#c4553a', 'باقة تميُّز', img='partners/packages/bein-premium.webp'),
+        pkg('TOGETHER', 'Movies, series and family content, plus diverse sport like tennis, the Olympics, cricket and much more — everything the family needs, together.', '215', 'EGP / month', 'package-bein-together.html', '#c98d06', 'باقة سوا', img='partners/packages/bein-together.webp'),
+        pkg('BASIC', '20 channels packed with sports, family shows and factual content, plus exclusive access to Jeem TV and Baraem for the kids.', 'FREE', '', 'package-bein-basic.html', '#d9786a', 'باقة بداية', img='partners/packages/bein-basic.webp')])
     ev = ''.join([
-        pkg('TotalEnergies CAF Africa Cup of Nations PAMOJA 2027', 'Comprehensive coverage of every tournament match, live on beIN SPORTS from June 19 to July 17, 2027.', '1,500', 'EGP / event', 'offer-afcon-2027.html', img='partners/pages/afcon-2027.webp', tag='Event'),
-        pkg('AFC Asian Cup Saudi Arabia 2027', 'Be the first to watch every match of the AFC Asian Cup 2027 in Saudi Arabia, live and exclusive in superior quality, with full coverage and expert analysis studios.', '1,500', 'EGP / event', 'package-bein-afc-asian-cup-2027.html', img='partners/pages/afc-asian-cup-2027.webp', tag='Event')])
+        pkg('TotalEnergies CAF Africa Cup of Nations PAMOJA 2027', 'Comprehensive coverage of every tournament match, live on beIN SPORTS from June 19 to July 17, 2027.', '1,500', 'EGP / event', 'offer-afcon-2027.html', img='partners/packages/bein-afcon-2027.webp', tag='Event'),
+        pkg('AFC Asian Cup Saudi Arabia 2027', 'Be the first to watch every match of the AFC Asian Cup 2027 in Saudi Arabia, live and exclusive in superior quality, with full coverage and expert analysis studios.', '1,500', 'EGP / event', 'package-bein-afc-asian-cup-2027.html', img='partners/packages/bein-afc-asian-cup-2027.webp', tag='Event')])
     body += section('<div id="packages" class="ab-anchor">' + sec_head('beIN packages', 'Choose your', 'Monthly packages for every home. Prices are per month.', 'package.')
         + f'<div class="pt-pkgs">{pk}</div>'
         + '<h3 class="op-h3"><i>' + ico('calendar') + '</i>Event packages</h3>'
@@ -91,9 +90,9 @@ def osn():
         + card('clock', 'You’re in control', 'Your series wait for you and your movies are there when you want them, with OSN On Demand, OSN Play and Series Link.')
         + '</div>')
     pk = ''.join([
-        pkg('EL-KUL', 'From action to factual: the latest cinema releases, exclusive Hollywood blockbusters, series and OSN Originals — and watch anything, anywhere with the OSN+ streaming app.', '840', 'EGP / month', 'package-osn-el-kul.html', img='partners/pages/osn-el-kul.webp', tag='Premium'),
-        pkg('Alfa Package', '8 premium Arabic channels that entertain the varying tastes of every member of the Arabic family.', '157.32', 'EGP / month', 'package-osn-alfa.html', img='partners/pages/osn-alfa.webp'),
-        pkg('OSN Pinoy Plus Extra', 'Up to 12 Filipino channels: the heart-pumping adrenaline of PBA LIVE, plus content from TFC, GMA, Kapatid TV5 and much more.', '451.27', 'EGP / month', 'package-osn-pinoy.html', img='partners/pages/osn-pinoy.webp')])
+        pkg('EL-KUL', 'From action to factual: the latest cinema releases, exclusive Hollywood blockbusters, series and OSN Originals — and watch anything, anywhere with the OSN+ streaming app.', '840', 'EGP / month', 'package-osn-el-kul.html', img='partners/packages/osn-el-kul.webp', tag='Premium'),
+        pkg('Alfa Package', '8 premium Arabic channels that entertain the varying tastes of every member of the Arabic family.', '157.32', 'EGP / month', 'package-osn-alfa.html', img='partners/packages/osn-alfa.webp'),
+        pkg('OSN Pinoy Plus Extra', 'Up to 12 Filipino channels: the heart-pumping adrenaline of PBA LIVE, plus content from TFC, GMA, Kapatid TV5 and much more.', '451.27', 'EGP / month', 'package-osn-pinoy.html', img='partners/packages/osn-pinoy.webp')])
     body += section('<div id="packages" class="ab-anchor">' + sec_head('OSN packages', 'Bring home', 'Try the ultimate TV experience for yourself — you and your family deserve nothing less. Prices are per month.', 'OSN.')
         + f'<div class="pt-pkgs three">{pk}</div></div>', alt=True)
     body += contact('02 3827 6666', '0238276666', 'info@cne-eg.com', 'OSN')

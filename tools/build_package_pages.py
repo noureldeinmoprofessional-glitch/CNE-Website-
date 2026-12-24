@@ -67,23 +67,26 @@ PKGS = [
              'Can be upgraded at any time to <a href="package-bein-together.html">TOGETHER</a>, <a href="package-bein-premium.html">PREMIUM</a> or <a href="package-bein-ultimate.html">ULTIMATE</a>.', 'Available box: <b>beIN 4K Box</b>.']),
  dict(key='afc-asian-cup-saudi-arabia-2027', file='package-bein-afc-asian-cup-2027.html', p='bein', kicker='Event package', name='AFC Asian Cup', name2='Saudi Arabia 2027', color='#0f4f47', price='1,500', unit='EGP / event', vat='Active subscribers · excl. 14% VAT', price2=('1,700', 'EGP', 'New or disconnected (no debts)'), n=4,
       desc='The Asian summit lights up the Kingdom. Be the first to watch every match of the AFC Asian Cup 2027 in Saudi Arabia, exclusive and live in superior quality, with full coverage and expert analysis studios.',
-      chips=[('calendar', '7 Jan – 5 Feb 2027'), ('tv', 'beIN SPORTS MAX 1–4'), ('trophy', 'Every match live')], img='partners/pages/afc-asian-cup-2027.webp',
+      chips=[('calendar', '7 Jan – 5 Feb 2027'), ('tv', 'beIN SPORTS MAX 1–4'), ('trophy', 'Every match live')],
       terms=['The package runs from <b>7 January to 5 February 2027</b> and gives access to beIN SPORTS MAX 1, 2, 3 and 4 during the event.', 'Active subscribers pay <b>1,500 EGP</b>; new or disconnected subscribers with no previous debts pay <b>1,700 EGP</b>.',
              'All payments are in advance. Prices exclude 14% VAT.', 'New standalone subscriptions need the <b>beIN 4K Box</b>: 5,340 EGP including VAT.',
              'Pay by CIB bank transfer to account <b>100015679028</b> and send the receipt with your card number to <a href="mailto:beins@cne.com.eg">beins@cne.com.eg</a>.']),
  dict(key='el-kul-premium', file='package-osn-el-kul.html', p='osn', name='EL-KUL', color='#23264d', price='840', unit='EGP / month', vat='VAT included', n=46,
       desc='From action to factual, immerse yourself in new worlds: the latest cinema releases, exclusive Hollywood blockbusters, series and OSN Originals — and watch anything, anywhere with the OSN+ streaming app.',
-      chips=[('film', 'Latest cinema releases'), ('mobile', 'OSN+ streaming app'), ('trophy', 'Sports channels included')], img='partners/pages/osn-el-kul.webp',
+      chips=[('film', 'Latest cinema releases'), ('mobile', 'OSN+ streaming app'), ('trophy', 'Sports channels included')],
       terms=['All prices include VAT.', 'Add-on: <b>Alfa package</b> for 90 EGP.', 'Add-on: <b>Multiroom</b> for 319 EGP.'], addons=[('Alfa package add-on', '90 EGP'), ('Multiroom', '319 EGP')]),
  dict(key='alfa-package', file='package-osn-alfa.html', p='osn', name='Alfa', color='#a3123a', price='157.32', unit='EGP / month', vat='VAT included', n=8,
       desc='Alfa brings 8 premium Arabic channels that entertain the varying tastes of every member of the Arabic family.',
-      chips=[('tv', '8 premium Arabic channels'), ('users', 'For the whole family')], img='partners/pages/osn-alfa.webp',
+      chips=[('tv', '8 premium Arabic channels'), ('users', 'For the whole family')],
       terms=['All prices include VAT.', 'Available box: <b>OSN HD Box</b>.', 'The 6-month contract isn’t available for Alfa.', 'Can be added to EL-KUL for 90 EGP.']),
  dict(key='osn-pinoy-plus-extra', file='package-osn-pinoy.html', p='osn', name='Pinoy Plus Extra', color='#1f5fbf', price='451.27', unit='EGP / month', vat='VAT included', n=45,
       desc='Up to 12 Filipino channels: the heart-pumping adrenaline of PBA LIVE, plus content from TFC, GMA, Kapatid TV5 and much more — alongside movies, kids and entertainment channels.',
-      chips=[('tv', 'Filipino channels'), ('trophy', 'PBA LIVE'), ('users', 'Movies, kids & more')], img='partners/pages/osn-pinoy.webp',
+      chips=[('tv', 'Filipino channels'), ('trophy', 'PBA LIVE'), ('users', 'Movies, kids & more')],
       terms=['All prices include VAT.', 'Available box: <b>OSN HD Box</b>.']),
 ]
+IMG = {'ultimate-package': 'bein-ultimate', 'premium-package': 'bein-premium', 'together-package': 'bein-together', 'basic-package': 'bein-basic', 'afc-asian-cup-saudi-arabia-2027': 'bein-afc-asian-cup-2027', 'el-kul-premium': 'osn-el-kul', 'alfa-package': 'osn-alfa', 'osn-pinoy-plus-extra': 'osn-pinoy'}
+ALT = {'ultimate-package':'Friends watching a football match on a big 4K TV at home','premium-package':'Friends celebrating a goal at home, with the match also on a tablet','together-package':'A multi-generation family laughing together in front of the TV','basic-package':'Two children watching cartoons while their mother smiles behind them','afc-asian-cup-saudi-arabia-2027':'Friends in green scarves watching a tense Asian Cup match at home','el-kul-premium':'A couple under a blanket watching an action blockbuster','alfa-package':'A family absorbed in an Arabic drama series, with tea on the table','osn-pinoy-plus-extra':'Friends high-fiving while watching a basketball game'}
+for _p in PKGS: _p['img'] = 'partners/packages/' + IMG[_p['key']] + '.webp'
 BY = {p['key']: p for p in PKGS}
 PARTNER = {'bein': dict(label='beIN', page='partner-bein.html', logo='partners/bein-sports.svg', phone='16162', tel='16162', mail='beINs@cne.com.eg', faq=BEIN_FAQ, terms=BEIN_TERMS),
            'osn': dict(label='OSN', page='partner-osn.html', logo='partners/osn.svg', phone='02 3827 6666', tel='0238276666', mail='info@cne-eg.com', faq=OSN_FAQ, terms=OSN_TERMS)}
@@ -92,7 +95,7 @@ def channels_of(p):
     return CH[p['key']]
 
 def hero(p):
-    P = PARTNER[p['p']]; cats = channels_of(p); mx = max(len(c[1]) for c in cats)
+    P = PARTNER[p["p"]]; cats = channels_of(p)
     kicker = p.get('kicker', P['label'] + ' monthly package')
     title = e(p['name']) + (f' <span>{e(p["name2"])}</span>' if p.get('name2') else ' <span>package.</span>')
     ar = f'<span class="pk-ar" lang="ar">{p["ar"]}</span>' if p.get('ar') else ''
@@ -100,16 +103,16 @@ def hero(p):
     if p.get('price2'):
         a, u, s = p['price2']; price += f'<i class="sep"></i><div><b>{e(a)}<small>{e(u)}</small></b><span>{e(s)}</span></div>'
     chips = ''.join(f'<span>{ico(i)}{e(t)}</span>' for i, t in [('tv', f'{p["n"]} channels')] + p['chips'])
-    bars = ''.join(f'<div class="pk-bar"><span>{e(n)}</span><b>{len(ch)}</b><i><em style="width:{max(8, round(len(ch) / mx * 100))}%"></em></i></div>' for n, ch in cats)
-    sample = ''.join(f'<img src="partners/channels/{f}.webp" alt="{e(a)}" width="64" height="40" loading="lazy">' for a, f in [c for n, ch in cats for c in ch][:8])
+    sample = ''.join(f'<img src="partners/channels/{f}.webp" alt="{e(a)}" width="64" height="40" loading="lazy">' for a, f in [c for n, ch in cats for c in ch][:5])
     return (f'<section class="pk-hero"><div class="wrap">'
             f'<nav class="op-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="{P["page"]}">{P["label"]}</a><span>/</span><b aria-current="page">{e(p["name"])}</b></nav>'
             f'<div class="pk-grid"><div><img class="pk-logo" src="{P["logo"]}" alt="{P["label"]}" width="140" height="40"><span class="eyebrow">{e(kicker)}</span>'
             f'<h1 class="pk-title">{title}</h1>{ar}<p class="pk-lead">{e(p["desc"])}</p>'
             f'<div class="pk-price">{price}</div><div class="pk-chips">{chips}</div>'
             f'<div class="op-cta">{btn("Subscribe now", "offer-order-online.html", "red", "cart")}{btn("Call " + P["phone"], "tel:" + P["tel"], "line", "phone")}</div></div>'
-            f'<div class="pk-card" aria-hidden="true"><small>{e(P["label"])} · {e(p["name"])}</small><div class="n"><b>{p["n"]}</b><span>channels</span></div>'
-            f'<div class="pk-bars">{bars}</div><div class="logos">{sample}</div></div></div></div></section>')
+            f'<figure class="pk-visual"><img src="{p["img"]}" alt="{e(ALT[p["key"]])}" width="1400" height="1050" fetchpriority="high">'
+            f'<figcaption class="pk-card"><small>{e(P["label"])} · {e(p["name"])}</small><div class="n"><b>{p["n"]}</b><span>channels</span></div>'
+            f'<div class="logos">{sample}</div></figcaption></figure></div></div></section>')
 
 def jump(p):
     items = [('channels', 'Channels'), ('compare', 'Compare'), ('terms', 'Terms'), ('faq', 'FAQ'), ('more', 'Other packages')]
@@ -179,8 +182,8 @@ def more(p):
     P = PARTNER[p['p']]
     sib = [x for x in PKGS if x['p'] == p['p'] and x['key'] != p['key']]
     if p['p'] == 'bein':
-        sib.append(dict(file='offer-afcon-2027.html', name='AFCON 2027', price='1,500', unit='EGP / event', color='#2d7d32', kicker='Event package'))
-    cards_ = ''.join(f'<a href="{x["file"]}" style="--c:{x["color"]}"><small>{e(x.get("kicker", "Monthly package"))}</small><b>{e(x["name"])}{" " + e(x["name2"]) if x.get("name2") else ""}</b><span>{e(x["price"])} {e(x["unit"])}</span></a>' for x in sib)
+        sib.append(dict(file='offer-afcon-2027.html', name='AFCON 2027', price='1,500', unit='EGP / event', color='#2d7d32', kicker='Event package', img='partners/packages/bein-afcon-2027.webp'))
+    cards_ = ''.join(f'<a href="{x["file"]}" style="--c:{x["color"]}"><img src="{x["img"]}" alt="" width="1400" height="1050" loading="lazy"><small>{e(x.get("kicker", "Monthly package"))}</small><b>{e(x["name"])}{" " + e(x["name2"]) if x.get("name2") else ""}</b><span>{e(x["price"])} {e(x["unit"])}</span></a>' for x in sib)
     return section('<div class="pk-anchor" id="more">' + sec_head('More from ' + P['label'], 'Other', '', 'packages.') + f'<div class="pk-more">{cards_}</div>'
                    + '<div class="op-cta" style="margin-top:22px">' + btn('All about ' + P['label'], P['page'], 'line', 'arrow') + btn('Subscribe now', 'offer-order-online.html', 'red', 'cart') + '</div></div>')
 
