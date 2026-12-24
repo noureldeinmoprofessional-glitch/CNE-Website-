@@ -682,38 +682,37 @@ marq.innerHTML = (PARTNERS.concat(PARTNERS)).map(marqItem).join('');
    ===================================================== */
 (function(){
   /* the 10 clickable hero slides from cne-eg.com; each links to its inner page there */
-  var OLD = 'https://cne-eg.com';
   var OFFERS = [
     { tag:'Installments · valU', title:'Subscribe to beIN through valU',
       desc:'0% down payment, 0% interest and 0% admin fees — pay for a new device, a beIN package or a renewal in installments.',
-      img:'offers/valu-installments.webp', cta:'Learn more', href:OLD+'/content/valu/' },
+      img:'offers/valu-installments.webp', cta:'Learn more', href:'offer-valu.html' },
     { tag:'6-month packages', title:'6 months of endless excitement',
       desc:'New 6-month contracts on every beIN package — Together, Premium and Ultimate — from EGP 1,470.',
-      img:'offers/six-months.webp', cta:'View packages', href:OLD+'/content/ultimate-6-months-new-offer/' },
+      img:'offers/six-months.webp', cta:'View packages', href:'offer-6-months.html' },
     { tag:'AFCON 2027', title:'Africa Cup of Nations 2027 package',
       desc:'Every match of the TotalEnergies CAF AFCON “Pamoja” 2027 on beIN SPORTS, 19 June – 17 July 2027.',
-      img:'offers/afcon-2027.webp', cta:'View package', href:OLD+'/content/totalenergies-caf-africa-cup-of-nations-pamoja-2027/' },
+      img:'offers/afcon-2027.webp', cta:'View package', href:'offer-afcon-2027.html' },
     { tag:'CAF club football', title:'Africa’s biggest nights, only on CNE',
       desc:'The CAF Champions League and CAF Confederation Cup — from the group stage to the finals, exclusively on CNE.',
-      img:'offers/caf-club-football.webp', cta:'Subscribe now', href:OLD+'/content/africa%E2%80%99s-biggest-football-tournaments%E2%80%A6-exclusively-on-cne!/' },
+      img:'offers/caf-club-football.webp', cta:'Subscribe now', href:'offer-caf-club-football.html' },
     { tag:'beIN subscription', title:'Every tournament. Every moment.',
       desc:'Subscribe or renew beIN in minutes — online, in the CNE app, by smart-card number or at any showroom.',
-      img:'offers/bein-subscription.webp', cta:'Renew now', href:OLD+'/content/bein-subscription/' },
+      img:'offers/bein-subscription.webp', cta:'Renew now', href:'offer-bein-subscription.html' },
     { tag:'beIN BOX OFFICE', title:'The latest films, at home',
       desc:'Rent new releases for EGP 222 per movie on BOX OFFICE 1 & 2 — a new film on each channel every Thursday.',
-      img:'offers/box-office.webp', cta:'How it works', href:OLD+'/content/bein-box-office/default.aspx' },
+      img:'offers/box-office.webp', cta:'How it works', href:'offer-box-office.html' },
     { tag:'Buy online', title:'Order online, delivered to your door',
       desc:'Order your receiver and package from the CNE e-shop, pay in installments with valU and get it delivered faster.',
-      img:'offers/order-online.webp', cta:'Order now', href:'https://www.cne-eg.com/eshop.aspx' },
+      img:'offers/order-online.webp', cta:'Order now', href:'offer-order-online.html' },
     { tag:'Where to watch', title:'Find beIN at a café near you',
       desc:'Catch the match at partner cafés across Cairo — from New Cairo to Heliopolis.',
-      img:'offers/bein-in-cafes.webp', cta:'Find a café', href:OLD+'/content/bein-in-cafes/' },
+      img:'offers/bein-in-cafes.webp', cta:'Find a café', href:'offer-bein-in-cafes.html' },
     { tag:'Partner with us', title:'Join the CNE agent network',
       desc:'Become an authorized agent for beIN and OSN services and grow your business with CNE.',
-      img:'offers/agent-network.webp', cta:'Apply now', href:OLD+'/content/join-the-cne-agent-network/' },
+      img:'offers/agent-network.webp', cta:'Apply now', href:'offer-agent-network.html' },
     { tag:'We’re hiring', title:'Join the CNE team',
       desc:'Customer service roles are open at our Media Production City contact centre — full time, entry level.',
-      img:'offers/careers.webp', cta:'Apply now', href:OLD+'/ar/career/job-details.aspx?JobID=2' }
+      img:'offers/careers.webp', cta:'Apply now', href:'offer-careers.html' }
   ];
   var track = document.getElementById('offersTrack');
   if(!track) return;
