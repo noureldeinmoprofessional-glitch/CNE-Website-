@@ -39,7 +39,7 @@ body.menu-on #drawer a{opacity:1;transform:none;transition:opacity .5s .3s,trans
 .crumbs a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
 .crumbs a:hover{text-decoration-color:#fff}
 .crumbs b{font-weight:700;color:#fff}
-.ph-title{margin-top:18px;font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:.92;font-weight:900;color:#fff}
+.ph-title{margin-top:18px;font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1.04;font-weight:900;color:#fff}
 .ph-title span{display:block;color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.92)}
 .ph-lead{margin-top:18px;font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.55;color:rgba(255,255,255,.9);max-width:50ch}
 .ph-facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
@@ -286,3 +286,10 @@ body.menu-on #drawer a{opacity:1;transform:none;transition:opacity .5s .3s,trans
 /* keep article cards a steady width when a filter leaves only a few */
 .page .art-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .ph + .pg-sec{padding-top:clamp(36px,4.5vw,64px)}
+
+/* Ask CNE tabs: labels stay on one line on phones (the Arabic labels are longer) */
+.ask-tabs a{white-space:nowrap}
+@media (max-width:480px){
+  .ask-tabs a{padding:11px 6px;gap:6px;font-size:.82rem}
+  .ask-tabs a svg{display:none}
+}

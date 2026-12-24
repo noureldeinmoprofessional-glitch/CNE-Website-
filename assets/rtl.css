@@ -1,7 +1,11 @@
 /* Arabic / right-to-left overrides, loaded only by ar/*.html (see tools/build_arabic.py) */
 :root{--font-head:"Cairo","Segoe UI",Tahoma,sans-serif}
 html[dir="rtl"] body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
-html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0;line-height:1.25}
+/* Arabic glyphs (alef, lam, dots, descenders) are ~1.4× the font size tall: display lines need more room than Latin caps
+   or the lines touch, and the .ln reveal masks clip the dots */
+html[dir="rtl"] :is(h1,h2,h3,h4),html[dir="rtl"] :is(h1,h2,h3,h4) :is(span,em,b,i,a,strong,small),
+html[dir="rtl"] [class$="-title"],html[dir="rtl"] [class$="-title"] *,html[dir="rtl"] .ln,html[dir="rtl"] .pa-name{line-height:1.45}
+html[dir="rtl"] .ln{padding-block:.06em}
 /* Arabic script must not be letter-spaced or upper-cased */
 html[dir="rtl"] *{letter-spacing:0!important}
 html[dir="rtl"] *{text-transform:none!important}
@@ -17,3 +21,11 @@ html[dir="rtl"] bdi[lang="en"]{display:inline-block}
 
 /* the page never scrolls sideways (mirrored off-canvas pieces sit to the left while scripts start) */
 html[dir="rtl"],html[dir="rtl"] body{overflow-x:clip}
+html[dir="rtl"] h1,html[dir="rtl"] h1 *,html[dir="rtl"] [class$="-title"],html[dir="rtl"] [class$="-title"] *{line-height:1.55}
+
+/* small print: Arabic letters read smaller than Latin caps at the same size, and labels lose their caps and tracking —
+   nothing below 12.5px */
+html[dir="rtl"] small{font-size:max(12.5px,.8em)}
+html[dir="rtl"] :is(.eyebrow,[class$="-eyebrow"],.dr-label,.swipe-cue,.mc-status,.mc-time span,.ent-explore,.flag-t,.pk .brand,
+  .ev-img .badge,.ev-body time,.art-cat,.art-meta,.art-meta time,.art-meta span,.gov-head-tx em,footer h5,dt,.sv-tile .go,.bo-now,
+  .sv-room .lbl,.op-price .lbl,#drawer .dr-label,table th,.art-feat-media .flag,.pt-pkg .tag,.fu-tag,.fu-area,.fu-br,li>span:first-child){font-size:12.5px}

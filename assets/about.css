@@ -8,7 +8,7 @@
 .ab-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:700px;z-index:-1;pointer-events:none;
   background:radial-gradient(55% 80% at 90% 0%,rgba(193,22,23,.11),transparent 62%)}
 .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(30px,4.5vw,72px);align-items:center;margin-top:26px}
-.ab-title{margin-top:16px;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:.95;font-weight:900}
+.ab-title{margin-top:16px;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.05;font-weight:900}
 .ab-title span{color:var(--red)}
 .ab-lead{margin-top:22px;max-width:52ch;color:var(--mute);font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.65}
 .ab-visual{position:relative;margin:0}
