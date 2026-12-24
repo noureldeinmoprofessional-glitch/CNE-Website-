@@ -247,6 +247,15 @@ body.menu-on .lf-fab,html.cne-modal-open .lf-fab{opacity:0;visibility:hidden}
   .nav-links{display:none}
   .burger{display:grid}
 }
+/* desktop: logo, links and buttons must fit inside the 1280px container (overflowing it pushed the bar off-centre) */
+@media (min-width:1280px){
+  .nav-in{gap:20px}
+  .nav-links{gap:0}
+  .nav-links a,.nav-dd-btn{padding-right:9px;padding-left:9px;font-size:.78rem}
+  .nav-links a::after,.nav-dd-btn::after{right:9px;left:9px}
+  .nav-cta{gap:8px}
+  .nav-cta .nav-btn{padding-right:18px;padding-left:18px}
+}
 
 /* ---------- Site search ---------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
