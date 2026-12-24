@@ -47,6 +47,8 @@ def build_css():
 
 
 CSS_RTL = set()
+_w = ROOT / 'tools' / 'i18n' / 'whole-ar.json'
+WHOLE = json.loads(_w.read_text(encoding='utf-8')) if _w.exists() else {}
 ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-label')
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">'
 LETTERS = re.compile(r'[A-Za-z]{2}')
@@ -174,6 +176,11 @@ def translate(path, pages):
     miss = set(); STYLES = []
     html = soup.html
     html['lang'] = 'ar'; html['dir'] = 'rtl'
+    # headings whose word order changes in Arabic are translated whole (tools/i18n/whole-ar.json: inner HTML → Arabic HTML)
+    for el in soup.find_all(['h1', 'h2', 'h3']):
+        k = norm(el.decode_contents())
+        if k in WHOLE:
+            el.clear(); el.append(BeautifulSoup(WHOLE[k], 'html.parser'))
     for t in list(soup.find_all(string=True)):
         if isinstance(t, (Comment, Doctype)): continue
         par = t.parent.name if t.parent else ''

@@ -4,10 +4,10 @@ html[dir="rtl"] body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
 html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0;line-height:1.25}
 /* Arabic script must not be letter-spaced or upper-cased */
 html[dir="rtl"] *{letter-spacing:0!important}
-html[dir="rtl"] .eyebrow,html[dir="rtl"] [class*="tag"],html[dir="rtl"] [class*="badge"]{text-transform:none}
-/* phone numbers, ids and codes stay left-to-right */
-html[dir="rtl"] a[href^="tel:"],html[dir="rtl"] a[href^="mailto:"]{unicode-bidi:isolate;direction:ltr}
-/* arrows point the reading direction */
-html[dir="rtl"] .op-btn svg,html[dir="rtl"] .btn svg,html[dir="rtl"] .of-more svg,html[dir="rtl"] .op-card-link svg,
-html[dir="rtl"] [class*="arrow"] svg,html[dir="rtl"] [class*="-cta"] svg,html[dir="rtl"] [class*="-more"] svg,html[dir="rtl"] [class*="-all"] svg{transform:scaleX(-1)}
+html[dir="rtl"] *{text-transform:none!important}
+/* phone numbers stay left-to-right: build_arabic.py wraps digit groups in LRI…PDI marks inside the text */
+/* arrows and chevrons point the reading direction (matched by icon shape) */
+html[dir="rtl"] svg:has(> path[d^="M5 12h14"]),html[dir="rtl"] svg:has(> path[d^="M4 12h14"]),html[dir="rtl"] svg:has(> path[d^="M5 12h13"]),
+html[dir="rtl"] svg:has(> path[d="M9 6l6 6-6 6"]),html[dir="rtl"] svg:has(> path[d="M15 6l-6 6 6 6"]),html[dir="rtl"] svg:has(> path[d="M9 18l6-6-6-6"]),
+html[dir="rtl"] svg:has(> path[d="M15 18l-6-6 6-6"]){transform:scaleX(-1)}
 html[dir="rtl"] .lang-btn{font-family:"Roboto",system-ui,sans-serif;font-size:.8rem}

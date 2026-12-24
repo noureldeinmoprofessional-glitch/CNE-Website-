@@ -106,7 +106,7 @@
         g.classList.toggle('is-hidden', !visible);
         shown += visible;
       });
-      if(count) count.textContent = shown + (shown === 1 ? ' question' : ' questions');
+      if(count){ var T = window.CNE_T || function(x){ return x; }; count.textContent = T(shown === 1 ? '{n} question' : '{n} questions').replace('{n}', shown); }
       if(empty) empty.classList.toggle('show', !shown);
     }
     cats.forEach(function(c){
