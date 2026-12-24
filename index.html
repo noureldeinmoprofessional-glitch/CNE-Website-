@@ -60,6 +60,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-cta">
+      <button class="theme-btn srch-btn" id="searchBtn" type="button" aria-label="Search the site" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme" aria-pressed="false">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.6M19.4 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
@@ -270,8 +271,17 @@
       </div>
     </div>
 
+    <p class="pk-hint rv">Tick <b>Compare</b> on up to 3 packages — from beIN, OSN or both — to see them side by side.</p>
     <div class="pk-grid" id="pkGrid"><!-- injected --></div>
-    <p class="pk-note rv">Prices shown are monthly and exclude installation and equipment where applicable. Package contents and pricing are subject to change — confirm current rates with the hotline or your nearest showroom.</p>
+    <div class="cmp-tray" id="cmpTray" hidden>
+      <div class="cmp-tray-in">
+        <span class="cmp-tray-l"><b id="cmpN">0</b> of 3 selected</span>
+        <div class="cmp-chips" id="cmpChips"></div>
+        <button type="button" class="cmp-clear" id="cmpClear">Clear</button>
+        <button type="button" class="btn btn-red cmp-go" id="cmpGo">Compare</button>
+      </div>
+    </div>
+    <p class="pk-note rv">beIN prices exclude VAT with a 12-month contract; OSN prices include VAT. Package contents and pricing are subject to change — confirm current rates with the hotline or your nearest showroom.</p>
     <div class="rv" style="margin-top:22px;display:flex;justify-content:center"><a href="packages.html" class="btn btn-red mag">Compare all packages</a></div>
   </div>
 </section>
@@ -553,40 +563,35 @@ var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 var DATA = {
   bein: [
-    {name:'ULTIMATE', ch:'80 channels', price:'830', unit:'LE / month', hot:true, tag:'Most complete',
-     items:['Every beIN SPORTS premium feed','Full entertainment &amp; movie tier','beIN CONNECT on all devices','4K &amp; HD where broadcast']},
-    {name:'PREMIUM', ch:'72 channels', price:'445', unit:'LE / month',
-     items:['Headline sport &amp; league coverage','Movies, series and documentaries','beIN CONNECT streaming','HD across the line-up']},
-    {name:'TOGETHER', ch:'49 channels', price:'215', unit:'LE / month',
-     items:['Core sport selection','Family and kids channels','News and lifestyle','Ideal shared household plan']},
-    {name:'BASIC', ch:'20 channels', price:'0', unit:'Free to air', tag:'Free',
-     items:['Free-to-air entertainment','News and general interest','No monthly commitment','Upgrade at any time']},
-    {name:'AFC ASIAN CUP', ch:'4 channels', price:'1500', unit:'LE / month',
-     items:['Dedicated tournament channels','Every fixture live','Group stage to final','Limited-run event pass']}
+    {name:'ULTIMATE', ch:'82 channels', price:'830', unit:'/ month · excl. VAT', hot:true, tag:'Most complete', href:'package-bein-ultimate.html', term:'12-month contract · excl. VAT', c:{sport:'Every beIN SPORTS channel',uhd:'✓',app:'beIN CONNECT · 2 devices',box:'5 / month',movies:'✓',kids:'✓'},
+     items:['Every beIN SPORTS channel, plus 4K Ultra HD','beIN CONNECT on 2 devices','5 free BOX OFFICE movies every month']},
+    {name:'PREMIUM', ch:'75 channels', price:'445', unit:'/ month · excl. VAT', href:'package-bein-premium.html', term:'12-month contract · excl. VAT', c:{sport:'Champions League & Premier League',uhd:'—',app:'beIN CONNECT · 1 device',box:'4 / month',movies:'✓',kids:'✓'},
+     items:['UEFA Champions League and Premier League','beIN CONNECT on 1 device','4 free BOX OFFICE movies every month']},
+    {name:'TOGETHER', ch:'52 channels', price:'215', unit:'/ month · excl. VAT', href:'package-bein-together.html', term:'12-month contract · excl. VAT', c:{sport:'Tennis, Olympics, cricket & more',uhd:'—',app:'beIN CONNECT · 1 device',box:'2 / month',movies:'✓',kids:'✓'},
+     items:['Movies, series, kids and family channels','Tennis, the Olympics, cricket and more','beIN CONNECT and 2 free BOX OFFICE movies']},
+    {name:'BASIC', ch:'23 channels', price:'0', unit:'for 12 months', tag:'Free', href:'package-bein-basic.html', term:'Free for 12 months · new box or reconnection', c:{sport:'Selected sports channels',uhd:'—',app:'—',box:'—',movies:'—',kids:'Jeem TV & Baraem'},
+     items:['Sports, news and factual channels','Jeem TV and Baraem for the kids','Upgrade to any beIN package at any time']},
+    {name:'AFRICA CUP OF NATIONS 2027', ch:'4 channels', price:'1,500', unit:'/ event · excl. VAT', tag:'Event', href:'offer-afcon-2027.html', term:'Per event · excl. VAT · active subscribers', c:{sport:'Every AFCON PAMOJA 2027 match',uhd:'—',app:'—',box:'—',movies:'—',kids:'—',dates:'19 Jun – 17 Jul 2027'},
+     items:['Every TotalEnergies CAF AFCON 2027 match live','beIN SPORTS MAX 1–4','19 June – 17 July 2027']},
+    {name:'AFC ASIAN CUP 2027', ch:'4 channels', price:'1,500', unit:'/ event · excl. VAT', tag:'Event', href:'package-bein-afc-asian-cup-2027.html', term:'Per event · excl. VAT · 1,700 EGP for new subscribers', c:{sport:'Every AFC Asian Cup 2027 match',uhd:'—',app:'—',box:'—',movies:'—',kids:'—',dates:'7 Jan – 5 Feb 2027'},
+     items:['Every match live and exclusive','beIN SPORTS MAX 1–4 with expert studios','7 January – 5 February 2027']}
   ],
   osn: [
-    {name:'EL-KUL', ch:'39 channels', price:'840', unit:'LE / month', hot:true, tag:'Best of OSN',
-     items:['Full OSN entertainment bouquet','Blockbuster movie channels','Exclusive series and box sets','Kids and family programming']},
-    {name:'ALFA', ch:'8 channels', price:'157.32', unit:'LE / month',
-     items:['Compact OSN starter tier','Curated general entertainment','Movies and series highlights','Lowest entry point to OSN']},
-    {name:'PINOY PLUS EXTRA', ch:'45 channels', price:'451.27', unit:'LE / month',
-     items:['Filipino community line-up','Local news and drama','International entertainment','Wide 45-channel selection']}
+    {name:'EL-KUL', ch:'46 channels', price:'840', unit:'/ month · VAT incl.', hot:true, tag:'Best of OSN', href:'package-osn-el-kul.html', term:'VAT included', c:{sport:'Sports channels',uhd:'—',app:'OSN+ app',box:'—',movies:'✓',kids:'✓',arabic:'Add Alfa for 90 EGP'},
+     items:['Latest cinema releases and OSN Originals','Kids, factual, lifestyle and sports channels','Watch anywhere with the OSN+ app']},
+    {name:'ALFA', ch:'8 channels', price:'157.32', unit:'/ month · VAT incl.', href:'package-osn-alfa.html', term:'VAT included', c:{sport:'—',uhd:'—',app:'—',box:'—',movies:'Arabic cinema & drama',kids:'✓',arabic:'✓'},
+     items:['8 premium Arabic channels','Drama, cinema and music for the whole family','Add it to EL-KUL for just 90 EGP']},
+    {name:'PINOY PLUS EXTRA', ch:'45 channels', price:'451.27', unit:'/ month · VAT incl.', href:'package-osn-pinoy.html', term:'VAT included', c:{sport:'PBA LIVE',uhd:'—',app:'—',box:'—',movies:'✓',kids:'✓',arabic:'—'},
+     items:['Up to 12 Filipino channels, including PBA LIVE','TFC, GMA, Kapatid TV5 and more','Plus movies, kids and entertainment']}
   ],
-  sawa: [
-    {name:'SAWA ENTERTAINMENT', ch:'6 channels', price:'—', unit:'Ask for current rate', hot:true, tag:'Family',
-     items:['Arabic entertainment focus','Drama, variety and lifestyle','Simple family package','Available through CNE showrooms']},
-    {name:'SAWA + beIN BASIC', ch:'26 channels', price:'—', unit:'Bundle rate',
-     items:['SAWA entertainment tier','Plus beIN free-to-air channels','Single installation','One point of support']},
-    {name:'SAWA BUSINESS', ch:'6 channels', price:'—', unit:'Commercial licence',
-     items:['Cleared for public viewing','Cafés, salons and waiting areas','Account management','Priority technical response']}
-  ]
+  sawa: 'contact'
 };
 
 function cardHTML(p){
   var li = p.items.map(function(i){ return '<li>'+CHECK+'<span>'+i+'</span></li>'; }).join('');
   var price = p.price === '0'
       ? '<b>FREE</b>'
-      : (p.price === '—' ? '<b style="font-size:1.7rem">On request</b>' : '<em>LE</em><b>'+p.price+'</b>');
+      : '<em>EGP</em><b>'+p.price+'</b>';
   return '<article class="pk'+(p.hot?' pk-hot':'')+'">'
     + (p.tag ? '<span class="flag-t">'+p.tag+'</span>' : '')
     + '<span class="brand">'+(p.brand||'')+'</span>'
@@ -594,14 +599,25 @@ function cardHTML(p){
     + '<span class="ch">'+p.ch+'</span>'
     + '<div class="price">'+price+'<span>'+p.unit+'</span></div>'
     + '<ul>'+li+'</ul>'
-    + '<a href="#contact" class="pk-cta"><span>Subscribe</span>'+ARROW+'</a>'
+    + '<button type="button" class="pk-cmp" data-name="'+p.name+'" aria-pressed="'+(CMP.indexOf(p.name)>-1)+'"><i aria-hidden="true"></i>Compare</button>'
+    + '<a href="'+p.href+'" class="pk-cta"><span>View package</span>'+ARROW+'</a>'
     + '</article>';
 }
 
 var grid = document.getElementById('pkGrid');
+var CMP = [];
 function renderPk(key, animate){
+  if(DATA[key] === 'contact'){
+    grid.setAttribute('data-n', 1);
+    grid.innerHTML = '<article class="pk pk-contact"><img src="partners/sawa.svg" alt="SAWA" width="130" height="44" loading="lazy">'
+      + '<div><h3>SAWA packages</h3><p>CNE is also the distributor for SAWA. Our SAWA team will give you the current packages and prices.</p></div>'
+      + '<a href="tel:0238275530" class="pk-cta"><span>Call 02 3827 5530</span>'+ARROW+'</a></article>';
+    if(HAS_GSAP && animate && !REDUCED) gsap.fromTo(grid.children,{y:38,opacity:0},{y:0,opacity:1,duration:.72,ease:'power3.out',clearProps:'transform'});
+    return;
+  }
   var set = DATA[key].map(function(p){ p.brand = key === 'bein' ? 'beIN' : (key === 'osn' ? 'OSN' : 'SAWA'); return p; });
   grid.innerHTML = set.map(cardHTML).join('');
+  grid.setAttribute('data-n', set.length);
   bindCards();
   if(HAS_GSAP && animate && !REDUCED){
     gsap.fromTo(grid.children,
@@ -619,6 +635,60 @@ function bindCards(){
   });
 }
 renderPk('bein', false);
+
+/* compare: pick up to 3 packages (across tabs) and see them side by side */
+(function(){
+  var ALL = {}; ['bein','osn'].forEach(function(k){ DATA[k].forEach(function(p){ p.brand = k === 'bein' ? 'beIN' : 'OSN'; ALL[p.name] = p; }); });
+  var tray = document.getElementById('cmpTray'), chips = document.getElementById('cmpChips'), nEl = document.getElementById('cmpN'), go = document.getElementById('cmpGo');
+  var ROWS = [['Price', function(p){ return p.price === '0' ? 'Free ' + p.unit : p.price + ' EGP ' + p.unit.replace(' · excl. VAT','').replace(' · VAT incl.',''); }],
+              ['Channels', function(p){ return p.ch.replace(' channels',''); }],
+              ['Terms', function(p){ return p.term; }],
+              ['Dates', function(p){ return p.c.dates; }],
+              ['Live sport', function(p){ return p.c.sport; }],
+              ['4K Ultra HD', function(p){ return p.c.uhd; }],
+              ['Watch on the go', function(p){ return p.c.app; }],
+              ['Free BOX OFFICE movies', function(p){ return p.c.box; }],
+              ['Movies & series', function(p){ return p.c.movies; }],
+              ['Kids & family', function(p){ return p.c.kids; }],
+              ['Premium Arabic', function(p){ return p.c.arabic; }]];
+  var modal = null;
+  function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function sync(){
+    grid.querySelectorAll('.pk-cmp').forEach(function(b){
+      var on = CMP.indexOf(b.dataset.name) > -1; b.setAttribute('aria-pressed', on);
+      b.disabled = !on && CMP.length >= 3; b.title = b.disabled ? 'You can compare up to 3 packages' : '';
+    });
+    tray.hidden = !CMP.length;
+    document.documentElement.classList.toggle('cmp-on', !!CMP.length);
+    nEl.textContent = CMP.length;
+    chips.innerHTML = CMP.map(function(n){ return '<button type="button" class="cmp-chip" data-name="'+esc(n)+'" aria-label="Remove '+esc(n)+'">'+esc(ALL[n].brand+' '+n)+'<i aria-hidden="true">×</i></button>'; }).join('');
+    go.disabled = CMP.length < 2;
+    go.textContent = CMP.length < 2 ? 'Pick one more' : 'Compare ' + CMP.length;
+  }
+  function toggle(n){ var i = CMP.indexOf(n); if(i > -1) CMP.splice(i, 1); else if(CMP.length < 3) CMP.push(n); sync(); }
+  grid.addEventListener('click', function(e){ var b = e.target.closest('.pk-cmp'); if(b) toggle(b.dataset.name); });
+  chips.addEventListener('click', function(e){ var b = e.target.closest('.cmp-chip'); if(b) toggle(b.dataset.name); });
+  document.getElementById('cmpClear').addEventListener('click', function(){ CMP = []; sync(); });
+  new MutationObserver(sync).observe(grid, {childList:true});
+  go.addEventListener('click', function(){
+    if(!modal && window.cneMakeModal) modal = window.cneMakeModal('cmp-card', 'Compare packages');
+    if(!modal || CMP.length < 2) return;
+    var ps = CMP.map(function(n){ return ALL[n]; });
+    var head = '<tr><th scope="col"><span class="sr-only">Feature</span></th>' + ps.map(function(p){
+      return '<th scope="col"><span class="cmp-b">'+p.brand+'</span><b>'+esc(p.name)+'</b><a href="'+p.href+'">View package →</a></th>'; }).join('') + '</tr>';
+    var body = ROWS.filter(function(r){ return ps.some(function(p){ var v = r[1](p); return v && v !== '—'; }); }).map(function(r){
+      return '<tr><th scope="row">'+r[0]+'</th>' + ps.map(function(p){ var v = r[1](p) || '—';
+        return '<td class="'+(v === '✓' ? 'y' : v === '—' ? 'no' : '')+'">'+(v === '✓' ? '<span aria-label="Included">✓</span>' : v === '—' ? '<span aria-label="Not included">—</span>' : esc(v))+'</td>'; }).join('') + '</tr>';
+    }).join('');
+    modal.card.innerHTML = '<button type="button" class="cne-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+      + '<span class="eyebrow">Compare</span><h3 class="cmp-t">Side by side</h3>'
+      + '<div class="cmp-scroll"><table class="cmp-table" data-cols="'+ps.length+'"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'
+      + '<p class="cmp-note">beIN prices exclude VAT; OSN prices include VAT. Prices and channels are subject to change.</p>'
+      + '<div class="cmp-acts"><a class="btn btn-red" href="offer-order-online.html">Order online</a><a class="btn btn-ghost" href="packages.html#compare">All packages</a></div>';
+    modal.open();
+  });
+  sync();
+})();
 
 /* tabs + gliding pill */
 var tabs = document.getElementById('tabs');

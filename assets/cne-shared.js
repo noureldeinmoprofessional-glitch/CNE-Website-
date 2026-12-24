@@ -255,4 +255,78 @@
       try{ sessionStorage.setItem('cne-bf-seen', '1'); }catch(e){}
     }, 900);
   })();
+
+  /* ---------- Site search (header button) ----------
+     Index: assets/search-index.js, built by tools/build_search_index.py, loaded on first open. */
+  window.cneMakeModal = makeModal;
+  var sBtn = document.getElementById('searchBtn');
+  if(sBtn){
+    var SUGGEST = ['Packages','ULTIMATE','Champions League','Renew','valU','BOX OFFICE','Showrooms','OSN'];
+    var sm = makeModal('srch-card', 'Search CNE');
+    sm.el.classList.add('srch-modal');
+    sm.card.innerHTML = '<button type="button" class="cne-x" data-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+      + '<form class="srch-form" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>'
+      + '<label class="sr-only" for="srchIn">Search CNE</label><input id="srchIn" type="search" autocomplete="off" placeholder="Search packages, offers, FAQs…" aria-controls="srchList"></form>'
+      + '<p class="srch-hint" id="srchHint">Popular: ' + SUGGEST.map(function(w){ return '<button type="button" class="srch-sug">' + w + '</button>'; }).join('') + '</p>'
+      + '<ul class="srch-list" id="srchList" role="listbox" aria-label="Results"></ul>';
+    var sIn = sm.card.querySelector('#srchIn'), sList = sm.card.querySelector('#srchList'), sHint = sm.card.querySelector('#srchHint');
+    var loaded = false;
+    function load(cb){
+      if(window.CNE_SEARCH){ cb(); return; }
+      if(loaded) return; loaded = true;
+      var sc = document.createElement('script'); sc.src = 'assets/search-index.js'; sc.onload = cb; document.head.appendChild(sc);
+    }
+    function norm(x){ return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function mark(text, terms){
+      var out = esc(text);
+      terms.forEach(function(t){ if(t.length < 2) return;
+        out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+      return out;
+    }
+    function run(){
+      var q = norm(sIn.value.trim()), data = window.CNE_SEARCH || [];
+      sHint.hidden = !!q;
+      if(!q){ sList.innerHTML = ''; return; }
+      var terms = q.split(/\s+/).filter(Boolean);
+      var res = data.map(function(it){
+        var t = norm(it.t), all = t + ' ' + norm(it.d) + ' ' + norm(it.k) + ' ' + norm(it.g), sc = 0;
+        for(var i = 0; i < terms.length; i++){
+          if(all.indexOf(terms[i]) < 0) return null;
+          sc += t.indexOf(terms[i]) === 0 ? 6 : (t.indexOf(terms[i]) > -1 ? 4 : (norm(it.d).indexOf(terms[i]) > -1 ? 3 : 1));
+        }
+        if(it.u.indexOf('#') < 0) sc += 2;
+        return { it:it, sc:sc };
+      }).filter(Boolean).sort(function(a, b){ return b.sc - a.sc; }).slice(0, 12);
+      sList.innerHTML = res.length ? res.map(function(r, i){
+        var it = r.it, d = it.d.length > 120 ? it.d.slice(0, 118) + '…' : it.d;
+        return '<li><a role="option" id="sr' + i + '" href="' + esc(it.u) + '"><span class="srch-g">' + esc(it.g) + '</span><b>' + mark(it.t, terms) + '</b>' + (d ? '<span class="srch-d">' + mark(d, terms) + '</span>' : '') + '</a></li>';
+      }).join('') : '<li class="srch-none">No results for “' + esc(sIn.value.trim()) + '”. Try another word, or call <a href="tel:16162">16162</a>.</li>';
+    }
+    sIn.addEventListener('input', function(){ load(run); run(); });
+    sm.card.querySelector('.srch-form').addEventListener('submit', function(e){
+      e.preventDefault(); var a = sList.querySelector('a'); if(a) location.href = a.getAttribute('href');
+    });
+    sm.card.addEventListener('click', function(e){
+      var b = e.target.closest('.srch-sug'); if(b){ sIn.value = b.textContent; load(run); run(); sIn.focus(); return; }
+      if(e.target.closest('.srch-list a')) sm.close();
+    });
+    sIn.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown'){ var a = sList.querySelector('a'); if(a){ e.preventDefault(); a.focus(); } }
+    });
+    sList.addEventListener('keydown', function(e){
+      var links = [].slice.call(sList.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+      if(e.key === 'ArrowDown' && i < links.length - 1){ e.preventDefault(); links[i + 1].focus(); }
+      if(e.key === 'ArrowUp'){ e.preventDefault(); (i > 0 ? links[i - 1] : sIn).focus(); }
+    });
+    function openSearch(){ load(run); sm.open(); setTimeout(function(){ sIn.focus(); sIn.select(); }, 80); sBtn.setAttribute('aria-expanded', 'true'); }
+    sm.onClose(function(){ sBtn.setAttribute('aria-expanded', 'false'); });
+    sBtn.addEventListener('click', openSearch);
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target.tagName || '').toLowerCase();
+      if((e.key === '/' && tag !== 'input' && tag !== 'textarea') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')){
+        if(sm.el.classList.contains('is-open')) return; e.preventDefault(); openSearch();
+      }
+    });
+  }
 })();
