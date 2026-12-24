@@ -26,6 +26,10 @@ html[dir="rtl"] h1,html[dir="rtl"] h1 *,html[dir="rtl"] [class$="-title"],html[d
 /* small print: Arabic letters read smaller than Latin caps at the same size, and labels lose their caps and tracking —
    nothing below 12.5px */
 html[dir="rtl"] small{font-size:max(12.5px,.8em)}
-html[dir="rtl"] :is(.eyebrow,[class$="-eyebrow"],.dr-label,.swipe-cue,.mc-status,.mc-time span,.ent-explore,.flag-t,.pk .brand,
+html[dir="rtl"] :is(.eyebrow,[class$="-eyebrow"],.dr-label,.mc-status,.mc-time span,.ent-explore,.flag-t,.pk .brand,
   .ev-img .badge,.ev-body time,.art-cat,.art-meta,.art-meta time,.art-meta span,.gov-head-tx em,footer h5,dt,.sv-tile .go,.bo-now,
-  .sv-room .lbl,.op-price .lbl,#drawer .dr-label,table th,.art-feat-media .flag,.pt-pkg .tag,.fu-tag,.fu-area,.fu-br,li>span:first-child){font-size:12.5px}
+  .sv-room .lbl,.op-price .lbl,#drawer .dr-label,.art-feat-media .flag,.pt-pkg .tag,.fu-tag,.fu-area,.fu-br,.bo-credits li>span,.sv-freq .op-table th,.swipe-cue,h3+ul>li>span:first-child){font-size:12.5px}
+
+/* small print set inside components (".card small") still meets the minimum */
+html[dir="rtl"] small:not(#_):not(.ab-value small){font-size:max(12.5px,.8em)}
+html[dir="rtl"] .pa-meta em:not(#_){font-size:clamp(12.5px,3cqi,.85rem)}
