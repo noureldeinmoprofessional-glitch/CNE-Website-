@@ -19,6 +19,9 @@ STEPS_HOME = ['Press <b>Home</b>, then <b>Channel Setting</b> → <b>Search Chan
               'Under the satellite name, press <b>Transponder</b>.', 'Choose <b>User Define</b>, fill in the frequency data and press OK.',
               'Press the <b>(+)</b> button on the remote and open <b>Search Option</b>.', 'Set <b>Network search: OFF</b>, <b>Scrambled type: All</b>, <b>Channel type: All</b>, then press OK.',
               'Choose <b>Search</b>, then select <b>Save</b>.']
+# menu labels are what the receiver shows on screen, so they stay in English on the Arabic site too
+_keep = lambda steps: [__import__('re').sub(r'<b>(?!' + SAT + r'</b>)', '<b translate="no">', x) for x in steps]
+STEPS_MENU, STEPS_1000, STEPS_HOME = _keep(STEPS_MENU), _keep(STEPS_1000), _keep(STEPS_HOME)
 DECODERS = [('beIN 4K Box', 'bein-4k-box', '/uploads/PDF/Sagemcom 4K Decoder ne.pdf', STEPS_MENU),
             ('beIN 1000s', 'bein-1000s', '/uploads/PDF/beIN 1000s Decoder.pdf', STEPS_1000),
             ('Humax HD Mini', 'humax-hd-mini', '/uploads/PDF/Humax HD Mini Decoder.pdf', STEPS_MENU),
@@ -103,14 +106,14 @@ def movies():
         meta = ' · '.join(x for x in [', '.join(m.get('genres', [])), m.get('rating', ''), m.get('duration', '')] if x)
         logo = 'offers/pages/box-office-1.webp' if m['channel'].endswith('1') else 'offers/pages/box-office-2.webp'
         wa = 'https://wa.me/' + WA + '?text=' + urllib.parse.quote(f'Hello CNE, I would like to order "{m["title"]}" on beIN {m["channel"]}. My smartcard number is: ')
-        credits = (f'<li><span>Director</span>{e(m["director"])}</li>' if m.get('director') else '') + (f'<li><span>Starring</span>{e(", ".join(m["stars"]))}</li>' if m.get('stars') else '')
+        credits = (f'<li><span>Director</span><bdi translate="no" lang="en">{e(m["director"])}</bdi></li>' if m.get('director') else '') + (f'<li><span>Starring</span><bdi translate="no" lang="en">{e(", ".join(m["stars"]))}</bdi></li>' if m.get('stars') else '')
         cards.append(
             f'<article class="bo-movie" data-start="{m["start"]}" data-end="{end.isoformat()}">'
-            f'<figure class="bo-poster"><img src="{m["poster"]}" alt="{e(m["title"])} poster" width="600" height="886" loading="lazy" decoding="async"></figure>'
+            f'<figure class="bo-poster" translate="no"><img src="{m["poster"]}" alt="{e(m["title"])} poster" width="600" height="886" loading="lazy" decoding="async"></figure>'
             f'<div class="bo-info"><div class="bo-top"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy"><span class="bo-now">Showing now</span></div>'
-            f'<h3>{e(m["title"])}</h3><p class="bo-meta">{e(meta)}</p><p class="bo-about">{e(m.get("about", ""))}</p>'
+            f'<h3 translate="no" lang="en">{e(m["title"])}</h3><p class="bo-meta" translate="no" lang="en">{e(meta)}</p><p class="bo-about" translate="no" lang="en">{e(m.get("about", ""))}</p>'
             f'<ul class="bo-credits">{credits}</ul>'
-            f'<p class="bo-dates">{ico("calendar")}<span>{_d(m["start"])} – {_d(end.isoformat())} {end.year} · 222 EGP</span></p>'
+            f'<p class="bo-dates">{ico("calendar")}<span>{_d(m["start"])} – {_d(end.isoformat())} {end.year}</span><span>· 222 EGP</span></p>'
             f'<div class="op-cta">{btn("Order on 16162", "tel:16162", "red", "phone")}{btn("Order on WhatsApp", wa, "line", "chat")}</div></div></article>')
     soon = sorted({m['start'] for m in BO['movies'] if m['status'] == 'soon'})
     nxt = (f'<p class="bo-next">{ico("clock")}<span>New movies start on <b>Thursday {_d(soon[0])}</b> — the titles are announced on the day.</span></p>' if soon else '')

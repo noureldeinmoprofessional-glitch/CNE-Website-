@@ -11,3 +11,6 @@ html[dir="rtl"] svg:has(> path[d^="M5 12h14"]),html[dir="rtl"] svg:has(> path[d^
 html[dir="rtl"] svg:has(> path[d="M9 6l6 6-6 6"]),html[dir="rtl"] svg:has(> path[d="M15 6l-6 6 6 6"]),html[dir="rtl"] svg:has(> path[d="M9 18l6-6-6-6"]),
 html[dir="rtl"] svg:has(> path[d="M15 18l-6-6 6-6"]){transform:scaleX(-1)}
 html[dir="rtl"] .lang-btn{font-family:"Roboto",system-ui,sans-serif;font-size:.8rem}
+/* text kept in English (movie titles and plots, names): left-to-right punctuation, aligned with the Arabic layout */
+html[dir="rtl"] [lang="en"]{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir="rtl"] bdi[lang="en"]{display:inline-block}

@@ -83,10 +83,37 @@ def tr(t, miss):
     """Translate one text run, keeping its surrounding whitespace. Returns the original when unknown."""
     k = norm(t)
     if not needs(k): return t
-    if k in D:
-        lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
-        return lead + ltr_numbers(D[k]) + trail
+    lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
+    if k in D: return lead + ltr_numbers(D[k]) + trail
+    a = tr_date(k)
+    if a: return lead + a + trail
     miss.add(k); return t
+
+
+# dates that change every week (BOX OFFICE list, posting dates) are translated by pattern, not by dictionary
+MONTHS = {m: a for ms, a in zip(('Jan January', 'Feb February', 'Mar March', 'Apr April', 'May', 'Jun June', 'Jul July', 'Aug August',
+          'Sep Sept September', 'Oct October', 'Nov November', 'Dec December'),
+          ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')) for m in ms.split()}
+DAYS = {'Mon': 'الاثنين', 'Monday': 'الاثنين', 'Tue': 'الثلاثاء', 'Tuesday': 'الثلاثاء', 'Wed': 'الأربعاء', 'Wednesday': 'الأربعاء',
+        'Thu': 'الخميس', 'Thursday': 'الخميس', 'Fri': 'الجمعة', 'Friday': 'الجمعة', 'Sat': 'السبت', 'Saturday': 'السبت', 'Sun': 'الأحد', 'Sunday': 'الأحد'}
+DATE_PHRASES = {'Movie list as of': 'قائمة الأفلام بتاريخ', 'Posted': 'نُشر في', 'EGP': 'جنيه'}
+_DTOK = re.compile(r'Movie list as of|Posted|EGP|[A-Za-z]+|\d+|[ ,·–\-]+')
+
+
+def tr_date(k):
+    """Translate a text made only of dates (day and month names, numbers) and a few fixed words; else None."""
+    mon = '|'.join(sorted(MONTHS, key=len, reverse=True))
+    k = re.sub(r'\b(' + mon + r') (\d{1,2})\b,?', r'\2 \1', k)          # US order "Aug 18, 2026" → "18 Aug 2026"
+    toks = _DTOK.findall(k)
+    if ''.join(toks) != k or not any(t in MONTHS for t in toks): return None
+    out = []
+    for t in toks:
+        if t in DATE_PHRASES: out.append(DATE_PHRASES[t])
+        elif t in MONTHS: out.append(MONTHS[t])
+        elif t in DAYS: out.append(DAYS[t])
+        elif re.fullmatch(r'[A-Za-z]+', t): return None
+        else: out.append(t.replace(',', '،'))
+    return ''.join(out)
 
 
 NUM_RUN = re.compile(r'(?<![\w\u2066])(\+?\d[\d\- ]*\d)(?![\w\u2069])')
@@ -183,6 +210,7 @@ def translate(path, pages):
             el.clear(); el.append(BeautifulSoup(WHOLE[k], 'html.parser'))
     for t in list(soup.find_all(string=True)):
         if isinstance(t, (Comment, Doctype)): continue
+        if t.find_parent(attrs={'translate': 'no'}): continue
         par = t.parent.name if t.parent else ''
         if par == 'style': continue
         if par == 'script' and t.parent.has_attr('src'): continue
@@ -198,7 +226,8 @@ def translate(path, pages):
             n = ltr_numbers(str(t))
         if n != str(t): t.replace_with(NavigableString(n))
     for el in soup.find_all(True):
-        for a in ATTRS:
+        keep_en = el.get('translate') == 'no' or el.find_parent(attrs={'translate': 'no'})
+        for a in (() if keep_en else ATTRS):
             if el.has_attr(a) and needs(el[a]) and not code_like(el[a]) or (el.has_attr(a) and norm(el[a]) in D):
                 el[a] = tr(el[a], miss)
         if el.name == 'meta' and el.get('name') in ('description',) or el.name == 'meta' and el.get('property') in ('og:title', 'og:description'):
