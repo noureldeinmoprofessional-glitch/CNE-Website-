@@ -701,15 +701,9 @@ tabs.addEventListener('click', function(e){
    Items with {text:...} render a text placeholder until a logo is supplied. */
 var PARTNERS = [
   {src:'partners/bein-sports.svg',  alt:'beIN SPORTS'},
-  {src:'partners/osn.svg',          alt:'OSN'},
-  {src:'partners/sawa.svg',         alt:'SAWA'},
   {src:'partners/bein-connect.png', alt:'beIN CONNECT'},
-  {src:'partners/ertu.svg',         alt:'ERTU'},
-  {text:'BOX OFFICE'},
-  {text:'CNE BUSINESS'},
-  {src:'partners/ahly-bank.svg',    alt:'National Bank of Egypt'},
-  {src:'partners/visa.svg',         alt:'Visa'},
-  {src:'partners/mastercard.svg',   alt:'Mastercard'}
+  {src:'partners/osn.svg',          alt:'OSN'},
+  {src:'partners/sawa.svg',         alt:'SAWA'}
 ];
 var marq = document.getElementById('marq');
 function marqItem(l){
@@ -718,7 +712,9 @@ function marqItem(l){
     : '<span class="marq-txt">'+l.text+'</span>';
   return '<span class="marq-item"><span class="marq-logo'+(l.src?'':' is-text')+'">'+inner+'</span></span>';
 }
-marq.innerHTML = (PARTNERS.concat(PARTNERS)).map(marqItem).join('');
+/* repeated so each half of the strip is wider than the widest screen (the loop scrolls by half) */
+var MARQ = []; for(var mi = 0; mi < 6; mi++) MARQ = MARQ.concat(PARTNERS);
+marq.innerHTML = MARQ.map(marqItem).join('');
 
 /* =====================================================
    2·0 · TOP-BAR ARTICLE TICKER
@@ -1427,17 +1423,17 @@ window.addEventListener('load', function(){ if(HAS_GSAP) ScrollTrigger.refresh()
   /* Swap image:'' for a real editorial photo (≈520×320, subject on the right) to
      complete the reference look — the card falls back to the brand atmosphere until then. */
   var platforms = [
-    { id:'bein', name:'beIN', brand:'bein',
+    { id:'bein', name:'beIN', brand:'bein', href:'partner-bein.html',
       description:'Live sports, global events and more.',
       logo:'partners/bein-sports.svg', image:'platforms/bein.webp',
       atmo:'linear-gradient(110deg,#1e164a 0%,#33267a 46%,#5238ab 100%)',
       glow:'rgba(128,98,226,.55)' },
-    { id:'osn', name:'OSN', brand:'osn',
+    { id:'osn', name:'OSN', brand:'osn', href:'partner-osn.html',
       description:'Premium movies, series and exclusive content.',
       logo:'partners/osn.svg', image:'platforms/osn.webp',
       atmo:'linear-gradient(110deg,#4a1220 0%,#8c1f2c 46%,#c93a4a 100%)',
       glow:'rgba(233,96,110,.5)' },
-    { id:'sawa', name:'SAWA', brand:'sawa',
+    { id:'sawa', name:'SAWA', brand:'sawa', href:'partner-sawa.html',
       description:'A wide variety of Arabic and international channels.',
       logo:'partners/sawa.svg', image:'platforms/sawa.webp',
       atmo:'linear-gradient(110deg,#291d50 0%,#553a90 50%,#8f6fd0 100%)',
@@ -1456,7 +1452,7 @@ window.addEventListener('load', function(){ if(HAS_GSAP) ScrollTrigger.refresh()
 
   track.innerHTML = platforms.map(function(p, i){
     return ''
-      + '<a class="plat-card" href="#packages" data-brand="'+esc(p.brand)+'"'
+      + '<a class="plat-card" href="'+esc(p.href)+'" data-brand="'+esc(p.brand)+'"'
       +   ' style="--i:'+i+';--atmo:'+p.atmo+';--glow:'+p.glow+'"'
       +   ' aria-label="'+esc(p.name+' — '+p.description)+'">'
       +   '<span class="plat-card-bg"></span>'
