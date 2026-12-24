@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build contact.html. Contact details from https://www.cne-eg.com/contact-us/ (beIN 16162, OSN 02 3827 6666,
-WhatsApp) plus the site footer (SAWA 02 3827 5530) and partner pages (emails). The form has no backend yet:
-it composes the message and sends it through WhatsApp or the visitor's email app.
+WhatsApp) plus the site footer (SAWA 02 3827 5530) and partner pages (emails). The form sends straight to CNE's
+inbox through FormSubmit (https://formsubmit.co, no account or key): beIN subscription messages go to beINs@cne.com.eg,
+everything else to info@cne-eg.com (INBOX below). The first message to each address triggers a one-time activation
+email from FormSubmit; someone at CNE clicks "Activate Form" and from then on messages arrive directly.
 Run from the repo root:  python3 tools/build_contact_page.py"""
-import sys, pathlib
+import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_offer_pages import ROOT, OLD, WA, ico, e, ext, btn, sec_head, section, card, shell, set_meta
 
@@ -12,6 +14,8 @@ LINES = [  # brand, logo, label, number shown, tel, note
     ('osn', 'partners/osn.svg', 'OSN contact centre', '02 3827 6666', '0238276666', 'OSN packages, add-ons and OSN+'),
     ('sawa', 'partners/sawa.svg', 'SAWA', '02 3827 5530', '0238275530', 'SAWA packages and prices'),
 ]
+INBOX = {'beIN subscription': 'beINs@cne.com.eg'}   # topic → inbox; anything else goes to DEFAULT_INBOX
+DEFAULT_INBOX = 'info@cne-eg.com'
 TOPICS = ['beIN subscription', 'OSN subscription', 'SAWA', 'Renewal & billing', 'Technical support & tuning', 'Business & cafés', 'Other']
 
 def hero():
@@ -50,8 +54,8 @@ def form():
          f'<label class="ct-f"><span>Topic</span><select name="topic">{opts}</select></label>'
          f'<label class="ct-f"><span>Message <i>*</i></span><textarea name="message" rows="5" required placeholder="How can we help?"></textarea></label>'
          f'<p class="ct-req">Fields marked <i>*</i> are required.</p>'
-         f'<div class="ct-send"><button type="submit" class="op-btn red" data-via="wa">{ico("chat")}<span>Send on WhatsApp</span></button>'
-         f'<button type="submit" class="op-btn line" data-via="mail">{ico("mail")}<span>Send by email</span></button></div>'
+         f'<input type="text" name="_honey" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+         f'<div class="ct-send"><button type="submit" class="op-btn red" id="ctSubmit"><span>Submit</span>{ico("arrow")}</button></div>'
          f'<p class="ct-status" id="ctStatus" role="status" aria-live="polite"></p></form>')
     side = (f'<aside class="ct-side">'
             f'<div class="ct-box"><h3>{ico("card")}Where’s my smartcard number?</h3><p>It’s the number printed on the smartcard inside your receiver. Adding it lets us find your account straight away.</p></div>'
@@ -59,7 +63,7 @@ def form():
             f'<div class="ct-box"><h3>{ico("mobile")}CNE app</h3><p>Renew, pay and manage your subscription from your phone.</p>'
             f'<div class="ct-apps"><a href="https://play.google.com/store/apps/details?id=com.cablenetworkegypt"{ext("https://p")}>Google Play</a><a href="https://apps.apple.com/us/app/cne/id1474524957"{ext("https://a")}>App Store</a></div></div>'
             f'</aside>')
-    return section(sec_head('Send a message', 'Write to', 'Fill in the form and send it the way you prefer — on WhatsApp or by email. We reply as soon as we can.', 'the team.')
+    return section(sec_head('Send a message', 'Write to', 'Fill in the form and press Submit — your message goes straight to the CNE team, and we reply by phone or email as soon as we can.', 'the team.')
                    + f'<div class="ct-grid">{f}{side}</div>', sid='form')
 
 def visit():
@@ -80,9 +84,8 @@ def social():
 
 JS = '''<script>
 (function(){
-  var f = document.getElementById('ctForm'), st = document.getElementById('ctStatus'), via = 'wa';
-  var MAIL = {'beIN subscription':'beINs@cne.com.eg'};
-  f.querySelectorAll('[data-via]').forEach(function(b){ b.addEventListener('click', function(){ via = b.dataset.via; }); });
+  var f = document.getElementById('ctForm'), st = document.getElementById('ctStatus'), btn = document.getElementById('ctSubmit');
+  var INBOX = __INBOX__, DEFAULT = '__DEFAULT__';
   function err(el, msg){ var w = el.closest('.ct-f'); w.classList.toggle('bad', !!msg); var m = w.querySelector('.ct-err');
     if(!m){ m = document.createElement('small'); m.className = 'ct-err'; m.id = el.name + 'Err'; w.appendChild(m); el.setAttribute('aria-describedby', m.id); }
     m.textContent = msg || ''; el.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
@@ -94,17 +97,26 @@ JS = '''<script>
     if(el.name === 'card' && v && !/^\\d{6,20}$/.test(v.replace(/\\s/g,''))) return err(el, 'Smartcard numbers contain digits only.');
     return err(el, '');
   }
-  f.querySelectorAll('input,textarea').forEach(function(el){ el.addEventListener('blur', function(){ if(el.value) check(el); });
+  var fields = [].filter.call(f.querySelectorAll('input,textarea'), function(el){ return el.name !== '_honey'; });
+  fields.forEach(function(el){ el.addEventListener('blur', function(){ if(el.value) check(el); });
     el.addEventListener('input', function(){ if(el.getAttribute('aria-invalid') === 'true') check(el); }); });
+  function say(msg, kind){ st.textContent = msg; st.className = 'ct-status ' + kind; }
+  function busy(on){ btn.disabled = on; btn.querySelector('span').textContent = on ? 'Sending…' : 'Submit'; f.setAttribute('aria-busy', on); }
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
-    var bad = [].filter.call(f.querySelectorAll('input,textarea'), function(el){ return !check(el); });
-    if(bad.length){ bad[0].focus(); st.textContent = 'Please check the highlighted fields.'; st.className = 'ct-status bad'; return; }
+    if(btn.disabled) return;
+    var bad = fields.filter(function(el){ return !check(el); });
+    if(bad.length){ bad[0].focus(); say('Please check the highlighted fields.', 'bad'); return; }
     var d = {}; new FormData(f).forEach(function(v, k){ d[k] = String(v).trim(); });
-    var body = 'Topic: ' + d.topic + '\\nName: ' + d.name + '\\nMobile: ' + d.mobile + '\\nEmail: ' + d.email + (d.card ? '\\nSmartcard: ' + d.card : '') + '\\n\\n' + d.message;
-    if(via === 'wa'){ window.open('https://wa.me/201050555150?text=' + encodeURIComponent(body), '_blank', 'noopener'); st.textContent = 'WhatsApp is opening with your message — just press send.'; }
-    else { location.href = 'mailto:' + (MAIL[d.topic] || 'info@cne-eg.com') + '?subject=' + encodeURIComponent('Website enquiry: ' + d.topic) + '&body=' + encodeURIComponent(body); st.textContent = 'Your email app is opening with your message — just press send.'; }
-    st.className = 'ct-status ok';
+    if(d._honey) return;                       /* spam bots fill the hidden field */
+    var payload = { _subject: 'Website enquiry: ' + d.topic + ' — ' + d.name, _template: 'table', _captcha: 'false', _replyto: d.email,
+      Topic: d.topic, Name: d.name, Mobile: d.mobile, Email: d.email, Smartcard: d.card || '—', Message: d.message, Page: location.href };
+    busy(true); say('Sending your message…', 'wait');
+    fetch('https://formsubmit.co/ajax/' + (INBOX[d.topic] || DEFAULT), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
+      .then(function(){ f.reset(); fields.forEach(function(el){ err(el, ''); }); say('Thank you — your message has been sent to the CNE team. We’ll get back to you soon.', 'ok'); })
+      .catch(function(){ say('Sorry, your message couldn’t be sent just now. Please try again, or call 16162 / message us on WhatsApp at 01050555150.', 'bad'); })
+      .then(function(){ busy(false); });
   });
 })();
 </script>'''
@@ -113,7 +125,8 @@ def build():
     head, foot = shell(['offer.css', 'about.css', 'contact.css'])
     head = set_meta(head, 'Contact — Cable Network Egypt',
                     'Contact CNE: beIN hotline 16162, OSN 02 3827 6666, SAWA 02 3827 5530 and WhatsApp. Send us a message or find your nearest showroom.')
-    foot = foot.replace('</body>', JS + '\n</body>', 1)
+    js = JS.replace('__INBOX__', json.dumps(INBOX)).replace('__DEFAULT__', DEFAULT_INBOX)
+    foot = foot.replace('</body>', js + '\n</body>', 1)
     return head + '<main id="top">\n' + hero() + form() + topics() + visit() + social() + '\n</main>' + foot
 
 if __name__ == '__main__':

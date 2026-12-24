@@ -84,3 +84,6 @@
   .ct-send .op-btn{flex:1 1 100%;justify-content:center}
   .ct-visit .op-btn{justify-content:center}
 }
+.ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-send .op-btn[disabled]{opacity:.6;cursor:progress}
+.ct-status.wait{color:var(--mute)}
