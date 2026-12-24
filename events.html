@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Events — Cable Network Egypt</title>
-<meta name="description" content="CNE events: match screenings, in-store days, platform clinics and business briefings across Egypt.">
+<title>Today’s matches on beIN — CNE Events</title>
+<meta name="description" content="Today’s matches on beIN SPORTS: kick-off times (Cairo time), channels and tournaments for the week, from CNE.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/cne-shared.css">
 <link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/offer.css">
+<link rel="stylesheet" href="assets/events.css">
 <link rel="stylesheet" href="assets/responsive.css">
 </head>
 <body class="page">
@@ -49,7 +51,7 @@
         <button class="nav-dd-btn on" type="button" aria-expanded="false" aria-haspopup="true">Ask CNE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="nav-dd-menu"><div class="nav-dd-panel">
           <a href="faq.html"><span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg></span><span class="dd-tx"><b>FAQs</b><small>Subscriptions, billing &amp; tuning answers</small></span></a>
-          <a href="events.html" class="on" aria-current="page"><span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="dd-tx"><b>Events</b><small>Screenings, tournaments &amp; in-store days</small></span></a>
+          <a href="events.html" class="on" aria-current="page"><span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="dd-tx"><b>Events</b><small>Today’s matches &amp; beIN channels</small></span></a>
           <a href="articles.html"><span class="dd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="dd-tx"><b>Articles</b><small>Guides, news &amp; how-tos</small></span></a>
         </div></div>
       </div>
@@ -94,253 +96,18 @@
       <div class="ph-media" style="background-image:url('events/afc-asian-cup.webp')" aria-hidden="true"></div>
       <div class="ph-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Ask CNE</span><span>/</span><b aria-current="page">Events</b></nav>
-        <h1 class="ph-title">Be there<span>for it.</span></h1>
-        <p class="ph-lead">Big-match screenings, premiere nights, in-store clinics and business briefings — at CNE showrooms across Egypt and online.</p>
-        <div class="ph-facts"><span>9 upcoming</span><span>Free entry</span><span>Cairo · Giza · Alex · Red Sea</span></div>
+        <h1 class="ph-title">Today’s matches<span>on beIN.</span></h1>
+        <p class="ph-lead">Kick-off times and channels for the matches on beIN SPORTS this week. Pick a day, follow your tournament and add matches to your calendar. All times are Cairo time.</p>
+        <div class="ph-facts" id="mxFacts" aria-live="polite"><span><b id="mxFM">–</b> matches today</span><span><b id="mxFT">–</b> tournaments</span><span><b id="mxFC">–</b> channels</span></div>
       </div>
     </div>
     <nav class="ask-tabs" aria-label="Ask CNE sections"><a href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg>FAQs</a><a href="events.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Events</a><a href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Articles</a></nav>
   </div>
 </section>
 
-<!-- ============ FEATURED EVENT ============ -->
-<section class="pg-sec">
-  <div class="wrap">
-    <article class="ev-feat pv">
-      <div class="ev-feat-media">
-        <img src="offers/offer-04.webp" alt="CNE receiver and TV showing the latest sport and series" width="1100" height="619" loading="lazy" decoding="async">
-        <span class="flag">Featured event</span>
-      </div>
-      <div class="ev-feat-body">
-        <div class="ev-feat-top">
-          <div class="date-big"><b>27</b><small>Nov</small></div>
-          <div><span class="ev-cat">In-store · 3 days</span></div>
-        </div>
-        <h2>Black Friday weekend at CNE</h2>
-        <p>Three days of our deepest savings of the year: up to 40% off annual beIN, OSN and SAWA packages, free installation on new lines and live demos of every platform in-store.</p>
-        <ul class="ev-meta">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>27 – 29 Nov 2026 · 10:00 – 22:00 daily</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>All CNE showrooms &amp; authorised dealers</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>Up to 40% off · Free installation on new lines</li>
-        </ul>
-        <div class="ev-feat-cta">
-          <a href="#" data-open-locator class="pill-btn pill-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg> Find your showroom</a>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Black+Friday+weekend+at+CNE&amp;dates=20261127T080000Z%2F20261129T200000Z&amp;location=All+CNE+showrooms+%26+authorised+dealers&amp;details=Three+days+of+our+deepest+savings+of+the+year%3A+up+to+40%25+off+annual+beIN%2C+OSN+and+SAWA+packages%2C+free+installation+on+new+lines+and+live+demos+of+every+platform+in-store." target="_blank" rel="noopener" class="pill-btn pill-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg> Add to calendar</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ UPCOMING ============ -->
-<section class="pg-sec" data-filter-scope>
-  <div class="wrap">
-    <div class="pg-head pv">
-      <div>
-        <span class="eyebrow">What's next</span>
-        <h2 class="pg-h2" style="margin-top:14px">Upcoming <span>events.</span></h2>
-      </div>
-      <div class="chips" role="group" aria-label="Filter events"><button type="button" class="chip on" data-filter="all" aria-pressed="true">All <span class="n">8</span></button><button type="button" class="chip" data-filter="sport" aria-pressed="false">Sport <span class="n">2</span></button><button type="button" class="chip" data-filter="entertainment" aria-pressed="false">Entertainment <span class="n">3</span></button><button type="button" class="chip" data-filter="instore" aria-pressed="false">In-store <span class="n">1</span></button><button type="button" class="chip" data-filter="business" aria-pressed="false">Business <span class="n">2</span></button></div>
-    </div>
-    <div class="evc-grid pv">
-      <article class="evc" data-cat="instore">
-        <div class="evc-media">
-          <img src="events/connect.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>05</b><small>Dec</small></div>
-          <span class="evc-tag">In-store</span>
-        </div>
-        <div class="evc-body">
-          <h3>beIN CONNECT setup clinic</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sat 05 Dec 2026 · 12:00 – 16:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>CNE Nasr City showroom, Cairo</li>
-          </ul>
-          <p>Bring your phone, tablet or laptop and our team will set up beIN CONNECT with you, step by step.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=beIN+CONNECT+setup+clinic+%E2%80%94+CNE&amp;dates=20261205T100000Z%2F20261205T140000Z&amp;location=CNE+Nasr+City+showroom%2C+Cairo&amp;details=Bring+your+phone%2C+tablet+or+laptop+and+our+team+will+set+up+beIN+CONNECT+with+you%2C+step+by+step." target="_blank" rel="noopener" aria-label="Add beIN CONNECT setup clinic to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="business">
-        <div class="evc-media">
-          <img src="events/business.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>10</b><small>Dec</small></div>
-          <span class="evc-tag">Business</span>
-        </div>
-        <div class="evc-body">
-          <h3>Venue licensing briefing</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu 10 Dec 2026 · 18:00 – 19:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Online — live briefing</li>
-          </ul>
-          <p>A one-hour session for café and hotel owners on public-viewing rights, licence options and installation.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Venue+licensing+briefing+%E2%80%94+CNE&amp;dates=20261210T160000Z%2F20261210T170000Z&amp;location=Online+%E2%80%94+live+briefing&amp;details=A+one-hour+session+for+caf%C3%A9+and+hotel+owners+on+public-viewing+rights%2C+licence+options+and+installation." target="_blank" rel="noopener" aria-label="Add Venue licensing briefing to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="entertainment">
-        <div class="evc-media">
-          <img src="posters/family-movie-night.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>19</b><small>Dec</small></div>
-          <span class="evc-tag">Entertainment</span>
-        </div>
-        <div class="evc-body">
-          <h3>Family movie weekend with OSN</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sat 19 Dec 2026 · 14:00 – 20:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>CNE Heliopolis showroom, Cairo</li>
-          </ul>
-          <p>Back-to-back family films on the big screen, popcorn on us and an OSN line-up tour for parents.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Family+movie+weekend+with+OSN+%E2%80%94+CNE&amp;dates=20261219T120000Z%2F20261219T180000Z&amp;location=CNE+Heliopolis+showroom%2C+Cairo&amp;details=Back-to-back+family+films+on+the+big+screen%2C+popcorn+on+us+and+an+OSN+line-up+tour+for+parents." target="_blank" rel="noopener" aria-label="Add Family movie weekend with OSN to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="sport">
-        <div class="evc-media">
-          <img src="events/afc-asian-cup.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>07</b><small>Jan</small></div>
-          <span class="evc-tag">Sport</span>
-        </div>
-        <div class="evc-body">
-          <h3>AFC Asian Cup opening-night screening</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu 07 Jan 2027 · 18:00 – 23:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>CNE Mohandessin showroom, Giza</li>
-          </ul>
-          <p>Watch the tournament kick off with fellow fans, and add the tournament pass to your card on the night.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AFC+Asian+Cup+opening-night+screening+%E2%80%94+CNE&amp;dates=20270107T160000Z%2F20270107T210000Z&amp;location=CNE+Mohandessin+showroom%2C+Giza&amp;details=Watch+the+tournament+kick+off+with+fellow+fans%2C+and+add+the+tournament+pass+to+your+card+on+the+night." target="_blank" rel="noopener" aria-label="Add AFC Asian Cup opening-night screening to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="entertainment">
-        <div class="evc-media">
-          <img src="events/box-office.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>23</b><small>Jan</small></div>
-          <span class="evc-tag">Entertainment</span>
-        </div>
-        <div class="evc-body">
-          <h3>beIN BOX OFFICE premiere night</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sat 23 Jan 2027 · 19:00 – 22:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>CNE Maadi showroom, Cairo</li>
-          </ul>
-          <p>A preview screening of the month’s biggest new release, with a walkthrough of renting films at home.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=beIN+BOX+OFFICE+premiere+night+%E2%80%94+CNE&amp;dates=20270123T170000Z%2F20270123T200000Z&amp;location=CNE+Maadi+showroom%2C+Cairo&amp;details=A+preview+screening+of+the+month%E2%80%99s+biggest+new+release%2C+with+a+walkthrough+of+renting+films+at+home." target="_blank" rel="noopener" aria-label="Add beIN BOX OFFICE premiere night to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="entertainment">
-        <div class="evc-media">
-          <img src="posters/couple-cinema-home.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>28</b><small>Jan</small></div>
-          <span class="evc-tag">Entertainment</span>
-        </div>
-        <div class="evc-body">
-          <h3>Ramadan line-up preview with SAWA</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu 28 Jan 2027 · 20:00 – 21:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Online — live stream</li>
-          </ul>
-          <p>First look at the Arabic drama and entertainment coming to SAWA for the holy month.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ramadan+line-up+preview+with+SAWA+%E2%80%94+CNE&amp;dates=20270128T180000Z%2F20270128T190000Z&amp;location=Online+%E2%80%94+live+stream&amp;details=First+look+at+the+Arabic+drama+and+entertainment+coming+to+SAWA+for+the+holy+month." target="_blank" rel="noopener" aria-label="Add Ramadan line-up preview with SAWA to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="sport">
-        <div class="evc-media">
-          <img src="posters/sport-striker.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>16</b><small>Feb</small></div>
-          <span class="evc-tag">Sport</span>
-        </div>
-        <div class="evc-body">
-          <h3>Champions League knockout watch party</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tue 16 Feb 2027 · 21:00 – 23:30</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>CNE Smouha showroom, Alexandria</li>
-          </ul>
-          <p>Big screen, big sound and a full house for the first night of the knockout rounds.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Champions+League+knockout+watch+party+%E2%80%94+CNE&amp;dates=20270216T190000Z%2F20270216T213000Z&amp;location=CNE+Smouha+showroom%2C+Alexandria&amp;details=Big+screen%2C+big+sound+and+a+full+house+for+the+first+night+of+the+knockout+rounds." target="_blank" rel="noopener" aria-label="Add Champions League knockout watch party to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-      <article class="evc" data-cat="business">
-        <div class="evc-media">
-          <img src="posters/crowd-bar-screens.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
-          <div class="evc-date"><b>24</b><small>Feb</small></div>
-          <span class="evc-tag">Business</span>
-        </div>
-        <div class="evc-body">
-          <h3>Hospitality partners meetup</h3>
-          <ul class="ev-meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Wed 24 Feb 2027 · 11:00 – 14:00</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Hurghada, Red Sea</li>
-          </ul>
-          <p>Meet the CNE Business team, see multi-screen venue set-ups and plan the season ahead.</p>
-          <div class="evc-foot">
-            <a href="#" class="evc-more">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hospitality+partners+meetup+%E2%80%94+CNE&amp;dates=20270224T090000Z%2F20270224T120000Z&amp;location=Hurghada%2C+Red+Sea&amp;details=Meet+the+CNE+Business+team%2C+see+multi-screen+venue+set-ups+and+plan+the+season+ahead." target="_blank" rel="noopener" aria-label="Add Hospitality partners meetup to Google Calendar" title="Add to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="empty" style="margin-top:22px"><b>Nothing in this category yet.</b>New events are added every month — check back soon.</div>
-  </div>
-</section>
-
-<!-- ============ PAST ============ -->
-<section class="pg-sec">
-  <div class="wrap">
-    <div class="pg-head pv">
-      <div>
-        <span class="eyebrow">Missed one?</span>
-        <h2 class="pg-h2" style="margin-top:14px">Past <span>events.</span></h2>
-      </div>
-    </div>
-    <div class="past pv">
-      <div class="past-row">
-        <time>18 Oct 2026</time>
-        <div><h3>Six-month season launch</h3><p>Fans, giveaways and a first look at the six-month beIN plan at our Nasr City showroom.</p></div>
-        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg> Watch recap</a>
-      </div>
-      <div class="past-row">
-        <time>26 Sep 2026</time>
-        <div><h3>Derby night on the big screen</h3><p>A sold-out screening and the season’s loudest night at CNE Mohandessin.</p></div>
-        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg> Watch recap</a>
-      </div>
-      <div class="past-row">
-        <time>30 Aug 2026</time>
-        <div><h3>Back-to-school tuning clinic</h3><p>Free receiver check-ups and re-tuning help across six showrooms.</p></div>
-        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg> Watch recap</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="pg-sec">
-  <div class="wrap">
-    <div class="pg-cta pv">
-      <div>
-        <h2>Screening the match at your venue?</h2>
-        <p>CNE Business licenses public viewing for cafés, hotels and hospitality venues, with installation and priority support included.</p>
-      </div>
-      <a href="index.html#contact" class="pill-btn pill-white">Talk to CNE Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
+<!-- EVENTS:START -->
+<section class="op-sec mx-sec" id="schedule"><div class="wrap"><div class="mx-demo" id="mxDemo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><b>Sample schedule.</b> These fixtures are for previewing the page design only — they are not real matches.</span></div><div class="mx-next" id="mxNext" hidden></div><div class="mx-bar"><div class="mx-days" id="mxDays" role="tablist" aria-label="Choose a day"></div><label class="mx-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only">Search by team</span><input id="mxQ" type="search" placeholder="Search a team or tournament" autocomplete="off"></label></div><div class="mx-tours" id="mxTours" role="group" aria-label="Filter by tournament"></div><p class="mx-count" id="mxCount" role="status" aria-live="polite"></p><div class="mx-list" id="mxList"></div><div class="mx-empty" id="mxEmpty" hidden><span class="mx-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 2l-5 5-5-5"/></svg></span><h3 id="mxEmptyT">No matches today</h3><p id="mxEmptyP"></p><div class="op-cta" id="mxEmptyCta"></div></div><p class="mx-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Times are Cairo time. Channels and kick-off times can change at short notice — check your receiver’s TV guide on match day.</p></div></section><section class="op-sec alt"><div class="wrap"><div class="op-sh"><span class="eyebrow">Watch every match</span><h2 class="op-h2">Get the channels <span>for the big games.</span></h2><p class="op-sub">Subscribe or upgrade to watch the matches on beIN SPORTS at home and on the go.</p></div><div class="op-cards mx-four"><a class="op-card" href="packages.html#bein"><span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>beIN sports packages</h3><p>ULTIMATE, PREMIUM, TOGETHER and BASIC — compare channels, prices and what each one covers.</p><span class="op-link">Compare packages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="op-card" href="offer-afcon-2027.html"><span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><h3>AFCON 2027</h3><p>Every match of the Africa Cup of Nations 2027, live on beIN SPORTS.</p><span class="op-link">See the offer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="op-card" href="package-bein-afc-asian-cup-2027.html"><span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><h3>AFC Asian Cup 2027</h3><p>The tournament package for the AFC Asian Cup 2027.</p><span class="op-link">View package <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="op-card" href="services.html#connect"><span class="op-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h3>beIN CONNECT</h3><p>Watch live matches on your phone, tablet, laptop or smart TV, wherever you are.</p><span class="op-link">Stream anywhere <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section><section class="op-sec"><div class="wrap"><div class="mx-help"><div class="mx-help-c"><span class="mx-help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 2l-5 5-5-5"/></svg></span><div><h3>Channel missing on match day?</h3><p>If a beIN SPORTS channel has gone dark after a frequency change, re-tune your receiver — it only takes a few minutes.</p><div class="op-cta"><a class="op-btn red" href="services.html#tuning">Tuning guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="op-btn line" href="tel:16162">Call 16162 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></div></div></div><div class="mx-help-c"><span class="mx-help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></span><div><h3>Showing the match at your café?</h3><p>Screening beIN SPORTS to customers needs a commercial licence. Cafés, hotels and venues can subscribe through CNE.</p><div class="op-cta"><a class="op-btn red" href="offer-bein-in-cafes.html">beIN in cafés <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="op-btn line" href="services.html#business">CNE Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a></div></div></div></div></div></section>
+<!-- EVENTS:END -->
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -396,5 +163,193 @@
 
 <script src="assets/pages.js"></script>
 <script src="assets/cne-shared.js"></script>
+<script src="assets/matches.js"></script>
+<script>
+(function(){
+  "use strict";
+  var DAYS_AHEAD = 7, LIVE_MIN = 115;
+  var demo = /[?&]demo=1\b/.test(location.search);
+  var $ = function(id){ return document.getElementById(id); };
+  var ICAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4"/></svg>';
+  var ITV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M12 18v3"/></svg>';
+  var IMIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---- Cairo wall-clock (handles daylight saving through Intl) ---- */
+  var fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+  function cairoNow(){
+    var p = {}; fmt.formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+    return { date: p.year + '-' + p.month + '-' + p.day, min: Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) / 60000 };
+  }
+  function addDays(iso, n){ var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function kick(m){ var a = m.date.split('-'), t = (m.time || '00:00').split(':'); return Date.UTC(+a[0], +a[1] - 1, +a[2], +t[0], +t[1]) / 60000; }
+  function dayName(iso, i){
+    var d = new Date(iso + 'T12:00:00Z');
+    return { top: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-GB', {weekday:'short', timeZone:'UTC'}),
+             bot: d.toLocaleDateString('en-GB', {day:'numeric', month:'short', timeZone:'UTC'}),
+             long: d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}) };
+  }
+
+  var now = cairoNow(), today = now.date;
+  var DATES = []; for(var i = 0; i < DAYS_AHEAD; i++) DATES.push(addDays(today, i));
+
+  /* ---- sample fixtures for ?demo=1 (preview only) ---- */
+  function sample(){
+    var T = [
+      ['UEFA Champions League', 'League phase', [['Real Madrid','Manchester City'],['Bayern Munich','Inter'],['Arsenal','Barcelona'],['PSG','Liverpool']], ['beIN SPORTS 1','beIN SPORTS 2','beIN SPORTS 3']],
+      ['Premier League', 'Matchday 19', [['Liverpool','Chelsea'],['Manchester United','Tottenham'],['Newcastle','Aston Villa'],['Arsenal','Brighton']], ['beIN SPORTS 1','beIN SPORTS 2']],
+      ['LaLiga', 'Matchday 18', [['Barcelona','Sevilla'],['Atlético Madrid','Real Sociedad'],['Real Madrid','Valencia']], ['beIN SPORTS 3','beIN SPORTS 4']],
+      ['Serie A', 'Matchday 17', [['Juventus','AC Milan'],['Napoli','Roma'],['Inter','Lazio']], ['beIN SPORTS 5','beIN SPORTS 6']],
+      ['Ligue 1', 'Matchday 16', [['PSG','Marseille'],['Lyon','Monaco']], ['beIN SPORTS 7']]
+    ];
+    var times = ['15:00','17:30','19:00','20:00','22:00'], out = [], n = 0;
+    DATES.forEach(function(d, di){
+      if(di === 3) return; /* one quiet day */
+      var k = di === 0 ? 4 : 2 + (di % 3);
+      for(var j = 0; j < k; j++){
+        var t = T[(di + j) % T.length], f = t[2][(n++) % t[2].length];
+        var tm = di === 0 && j === 0 ? (function(){ var h = Math.floor(((now.min % 1440) - 40 + 1440) % 1440 / 60); return ('0' + h).slice(-2) + ':00'; })() : times[(j + di) % times.length];
+        out.push({date:d, time:tm, tournament:t[0], stage:t[1], home:f[0], away:f[1], channel:t[3][j % t[3].length], commentator:''});
+      }
+    });
+    return out;
+  }
+
+  var ALL = (demo ? sample() : (window.CNE_MATCHES || [])).filter(function(m){ return m && m.date && m.home && m.away; })
+    .map(function(m, i){ m._k = kick(m); m._id = i; return m; })
+    .filter(function(m){ return DATES.indexOf(m.date) > -1; })
+    .sort(function(a, b){ return a._k - b._k || String(a.tournament).localeCompare(b.tournament); });
+  if(demo) $('mxDemo').hidden = false;
+
+  var st = { day: today, tour: '', q: '' };
+
+  function status(m){
+    var d = now.min - m._k;
+    if(d >= LIVE_MIN) return { c:'ft', t:'Ended' };
+    if(d >= 0) return { c:'live', t:'Live' };
+    var left = -d;
+    if(left < 60) return { c:'soon', t:'In ' + left + ' min' };
+    if(left < 12 * 60) return { c:'soon', t:'In ' + Math.floor(left / 60) + 'h ' + ('0' + left % 60).slice(-2) + 'm' };
+    return null;
+  }
+  function crest(name){
+    var w = String(name).replace(/[^A-Za-z\u00C0-\u024F\u0600-\u06FF ]/g, '').split(/\s+/).filter(Boolean);
+    var ini = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase();
+    var h = 0; for(var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return '<i class="mx-crest" style="--h:' + h + '" aria-hidden="true">' + esc(ini) + '</i>';
+  }
+  function row(m, showDate){
+    var s = status(m), di = DATES.indexOf(m.date);
+    return '<article class="mx-row' + (s ? ' is-' + s.c : '') + '">'
+      + '<div class="mx-when"><b>' + esc(m.time) + '</b>' + (showDate ? '<small>' + esc(dayName(m.date, di).top + ' · ' + dayName(m.date, di).bot) + '</small>' : '')
+      + (s ? '<span class="mx-st mx-st-' + s.c + '">' + (s.c === 'live' ? '<i></i>' : '') + s.t + '</span>' : '') + '</div>'
+      + '<div class="mx-teams"><span class="mx-team">' + crest(m.home) + '<b>' + esc(m.home) + '</b></span><span class="mx-vs">vs</span><span class="mx-team mx-away"><b>' + esc(m.away) + '</b>' + crest(m.away) + '</span></div>'
+      + '<div class="mx-meta">' + (showDate || st.tour ? '' : '') + (m.stage ? '<span class="mx-stage">' + esc(m.stage) + '</span>' : '')
+      + '<span class="mx-ch">' + ITV + esc(m.channel || 'beIN SPORTS') + '</span>'
+      + (m.commentator ? '<span class="mx-com">' + IMIC + esc(m.commentator) + '</span>' : '') + '</div>'
+      + (s && s.c === 'ft' ? '<span class="mx-cal-x"></span>' : '<button type="button" class="mx-cal" data-id="' + m._id + '" aria-label="Add ' + esc(m.home + ' vs ' + m.away) + ' to your calendar">' + ICAL + '<span>Add to calendar</span></button>')
+      + '</article>';
+  }
+
+  function renderDays(){
+    $('mxDays').innerHTML = DATES.map(function(d, i){
+      var n = ALL.filter(function(m){ return m.date === d; }).length, nm = dayName(d, i), on = d === st.day && !st.q;
+      return '<button type="button" role="tab" class="mx-day' + (on ? ' on' : '') + (n ? '' : ' none') + '" aria-selected="' + on + '" data-d="' + d + '">'
+        + '<span>' + nm.top + '</span><b>' + nm.bot + '</b><em>' + (n ? n + (n === 1 ? ' match' : ' matches') : 'No matches') + '</em></button>';
+    }).join('');
+  }
+  function renderTours(list){
+    var t = {}; list.forEach(function(m){ t[m.tournament] = (t[m.tournament] || 0) + 1; });
+    var keys = Object.keys(t).sort(function(a, b){ return t[b] - t[a] || a.localeCompare(b); });
+    if(st.tour && !t[st.tour]) st.tour = '';
+    $('mxTours').hidden = keys.length < 2;
+    $('mxTours').innerHTML = '<button type="button" class="mx-tour' + (st.tour ? '' : ' on') + '" data-t="" aria-pressed="' + !st.tour + '">All tournaments <i>' + list.length + '</i></button>'
+      + keys.map(function(k){ var on = k === st.tour; return '<button type="button" class="mx-tour' + (on ? ' on' : '') + '" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + esc(k) + ' <i>' + t[k] + '</i></button>'; }).join('');
+  }
+  function renderNext(){
+    var nx = ALL.filter(function(m){ return now.min - m._k < LIVE_MIN; })[0], el = $('mxNext');
+    if(!nx){ el.hidden = true; return; }
+    var s = status(nx), di = DATES.indexOf(nx.date), nm = dayName(nx.date, di);
+    el.hidden = false;
+    el.innerHTML = '<span class="mx-next-k">' + (s && s.c === 'live' ? '<i></i>Live now' : 'Next up') + '</span>'
+      + '<b class="mx-next-m">' + esc(nx.home) + ' <em>vs</em> ' + esc(nx.away) + '</b>'
+      + '<span class="mx-next-i">' + esc(nx.tournament) + ' · ' + esc(nm.top) + ' ' + esc(nx.time) + ' · ' + esc(nx.channel || 'beIN SPORTS') + (s && s.c === 'soon' ? ' · ' + s.t.toLowerCase() : '') + '</span>'
+      + (s && s.c === 'live' ? '' : '<button type="button" class="mx-cal mx-cal-w" data-id="' + nx._id + '">' + ICAL + '<span>Add to calendar</span></button>');
+  }
+  function facts(){
+    if(!ALL.length){ $('mxFacts').innerHTML = '<span>beIN SPORTS</span><span>All times Cairo time</span><span>Updated by CNE</span>'; return; }
+    var t = ALL.filter(function(m){ return m.date === today; }), tt = {}, cc = {};
+    t.forEach(function(m){ tt[m.tournament] = 1; cc[m.channel] = 1; });
+    $('mxFM').textContent = t.length; $('mxFT').textContent = Object.keys(tt).length; $('mxFC').textContent = Object.keys(cc).length;
+  }
+
+  function render(){
+    now = cairoNow();
+    renderDays(); renderNext(); facts();
+    var q = st.q.toLowerCase(), list;
+    if(q){
+      list = ALL.filter(function(m){ return (m.home + ' ' + m.away + ' ' + m.tournament + ' ' + (m.channel || '')).toLowerCase().indexOf(q) > -1; });
+      renderTours(list);
+    } else {
+      list = ALL.filter(function(m){ return m.date === st.day; });
+      renderTours(list);
+    }
+    var shown = st.tour ? list.filter(function(m){ return m.tournament === st.tour; }) : list;
+    var html = '';
+    if(q){
+      DATES.forEach(function(d, i){
+        var g = shown.filter(function(m){ return m.date === d; }); if(!g.length) return;
+        html += '<section class="mx-group"><h3 class="mx-gh"><span>' + esc(dayName(d, i).long) + '</span><i>' + g.length + '</i></h3>' + g.map(function(m){ return row(m, false); }).join('') + '</section>';
+      });
+    } else {
+      var order = []; shown.forEach(function(m){ if(order.indexOf(m.tournament) < 0) order.push(m.tournament); });
+      order.forEach(function(t){
+        var g = shown.filter(function(m){ return m.tournament === t; });
+        html += '<section class="mx-group"><h3 class="mx-gh"><span>' + esc(t) + '</span><i>' + g.length + '</i></h3>' + g.map(function(m){ return row(m, false); }).join('') + '</section>';
+      });
+    }
+    $('mxList').innerHTML = html;
+    var di = DATES.indexOf(st.day), nm = dayName(st.day, di);
+    $('mxCount').textContent = q ? (shown.length ? shown.length + (shown.length === 1 ? ' match' : ' matches') + ' this week for “' + st.q + '”' : '')
+      : (shown.length ? shown.length + (shown.length === 1 ? ' match' : ' matches') + ' · ' + nm.long : '');
+    var empty = !shown.length; $('mxEmpty').hidden = !empty;
+    if(empty){
+      var later = ALL.filter(function(m){ return m.date > st.day; })[0], cta = '';
+      if(q){ $('mxEmptyT').textContent = 'No matches found'; $('mxEmptyP').textContent = 'Nothing this week matches “' + st.q + '”. Check the spelling, or browse by day.'; cta = '<button type="button" class="op-btn line" data-clear>Clear search</button>'; }
+      else if(!ALL.length){ $('mxEmptyT').textContent = 'The match schedule is on its way'; $('mxEmptyP').textContent = 'This week’s fixtures haven’t been added yet. In the meantime, your receiver’s TV guide shows every match on beIN SPORTS, or call 16162.'; cta = '<a class="op-btn red" href="packages.html#bein">beIN packages</a><a class="op-btn line" href="tel:16162">Call 16162</a>'; }
+      else { $('mxEmptyT').textContent = 'No matches ' + (di === 0 ? 'today' : di === 1 ? 'tomorrow' : 'on ' + nm.long); $('mxEmptyP').textContent = later ? 'The next matches are on ' + dayName(later.date, DATES.indexOf(later.date)).long + '.' : 'There are no more matches scheduled this week.'; cta = later ? '<button type="button" class="op-btn red" data-go="' + later.date + '">See ' + esc(dayName(later.date, DATES.indexOf(later.date)).top) + '’s matches</button>' : ''; }
+      $('mxEmptyCta').innerHTML = cta;
+    }
+  }
+
+  /* ---- add to calendar (.ics, Cairo time) ---- */
+  function ics(m){
+    var p = function(n){ return ('0' + n).slice(-2); }, s = m.date.replace(/-/g, '') + 'T' + m.time.replace(':', '') + '00';
+    var e = new Date((m._k + 120) * 60000), end = e.getUTCFullYear() + p(e.getUTCMonth() + 1) + p(e.getUTCDate()) + 'T' + p(e.getUTCHours()) + p(e.getUTCMinutes()) + '00';
+    var esc2 = function(t){ return String(t).replace(/([,;\\])/g, '\\$1'); };
+    var body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CNE//Match schedule//EN','BEGIN:VEVENT',
+      'UID:' + s + '-' + (m.home + m.away).replace(/\W/g, '') + '@cne-eg.com','DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+      'DTSTART;TZID=Africa/Cairo:' + s, 'DTEND;TZID=Africa/Cairo:' + end,
+      'SUMMARY:' + esc2(m.home + ' vs ' + m.away + ' (' + (m.channel || 'beIN SPORTS') + ')'),
+      'DESCRIPTION:' + esc2(m.tournament + (m.stage ? ' · ' + m.stage : '') + ' — live on ' + (m.channel || 'beIN SPORTS') + '.'),
+      'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Kick-off in 15 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], {type:'text/calendar'}));
+    a.download = (m.home + '-vs-' + m.away).replace(/[^\w-]+/g, '-').toLowerCase() + '.ics';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest('.mx-day, .mx-tour, .mx-cal, [data-go], [data-clear]'); if(!t) return;
+    if(t.classList.contains('mx-day')){ st.day = t.dataset.d; st.tour = ''; st.q = ''; $('mxQ').value = ''; render(); }
+    else if(t.classList.contains('mx-tour')){ st.tour = t.dataset.t; render(); }
+    else if(t.classList.contains('mx-cal')){ var m = ALL.filter(function(x){ return x._id === +t.dataset.id; })[0]; if(m) ics(m); }
+    else if(t.hasAttribute('data-go')){ st.day = t.dataset.go; st.tour = ''; render(); $('mxDays').scrollIntoView({block:'nearest', behavior:'smooth'}); }
+    else { st.q = ''; $('mxQ').value = ''; render(); }
+  });
+  $('mxQ').addEventListener('input', function(){ st.q = this.value.trim(); st.tour = ''; render(); });
+  render();
+  setInterval(render, 60000);
+})();
+</script>
 </body>
 </html>
