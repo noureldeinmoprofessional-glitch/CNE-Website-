@@ -86,38 +86,17 @@
     return { el:m, card:card, open:open, close:close, onClose:function(fn){ onClose = fn; } };
   }
 
-  /* ---------- 3 · Showroom locator ----------
-     Showrooms are listed per governorate; each city centres on its area for now.
-     Swap `q` for an exact street address or "lat,lng" when the real data is ready. */
-  var GOVS = [
-    { name:'Cairo',       cities:[ ['Nasr City','Nasr City, Cairo, Egypt'], ['Heliopolis','Heliopolis, Cairo, Egypt'], ['Maadi','Maadi, Cairo, Egypt'], ['Downtown','Downtown, Cairo, Egypt'], ['New Cairo','New Cairo, Cairo, Egypt'] ]},
-    { name:'Giza',        cities:[ ['Mohandessin','Mohandessin, Giza, Egypt'], ['Dokki','Dokki, Giza, Egypt'], ['Haram','Haram, Giza, Egypt'], ['Sheikh Zayed','Sheikh Zayed City, Giza, Egypt'], ['6th of October','6th of October City, Giza, Egypt'] ]},
-    { name:'Alexandria',  cities:[ ['Smouha','Smouha, Alexandria, Egypt'], ['Sidi Gaber','Sidi Gaber, Alexandria, Egypt'], ['Miami','Miami, Alexandria, Egypt'] ]},
-    { name:'Qalyubia',    cities:[ ['Banha','Banha, Qalyubia, Egypt'], ['Shubra El Kheima','Shubra El Kheima, Qalyubia, Egypt'] ]},
-    { name:'Gharbia',     cities:[ ['Tanta','Tanta, Gharbia, Egypt'], ['El Mahalla El Kubra','El Mahalla El Kubra, Gharbia, Egypt'] ]},
-    { name:'Dakahlia',    cities:[ ['Mansoura','Mansoura, Dakahlia, Egypt'] ]},
-    { name:'Sharqia',     cities:[ ['Zagazig','Zagazig, Sharqia, Egypt'] ]},
-    { name:'Port Said',   cities:[ ['Port Said','Port Said, Egypt'] ]},
-    { name:'Ismailia',    cities:[ ['Ismailia','Ismailia, Egypt'] ]},
-    { name:'Suez',        cities:[ ['Suez','Suez, Egypt'] ]},
-    { name:'Minya',       cities:[ ['Minya','Minya, Egypt'] ]},
-    { name:'Assiut',      cities:[ ['Assiut','Assiut, Egypt'] ]},
-    { name:'Sohag',       cities:[ ['Sohag','Sohag, Egypt'] ]},
-    { name:'Qena',        cities:[ ['Qena','Qena, Egypt'] ]},
-    { name:'Luxor',       cities:[ ['Luxor','Luxor, Egypt'] ]},
-    { name:'Aswan',       cities:[ ['Aswan','Aswan, Egypt'] ]},
-    { name:'Red Sea',     cities:[ ['Hurghada','Hurghada, Red Sea, Egypt'], ['El Gouna','El Gouna, Red Sea, Egypt'] ]},
-    { name:'South Sinai', cities:[ ['Sharm El-Sheikh','Sharm El-Sheikh, South Sinai, Egypt'], ['Dahab','Dahab, South Sinai, Egypt'] ]}
-  ];
-
-  function dirUrl(q){ return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q); }
-  function embedUrl(q){ return 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=13&output=embed'; }
+  /* ---------- 3 · Showroom finder (floating button) ----------
+     Real CNE showrooms and authorised dealers from assets/locations.js
+     (built by tools/build_findus_page.py), loaded the first time the finder opens. */
+  function embedUrl(q){ return 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=15&output=embed'; }
+  function fmtPhone(p){ return p.indexOf('01') === 0 ? p.slice(0,3) + ' ' + p.slice(3,7) + ' ' + p.slice(7) : p.slice(0,2) + ' ' + p.slice(2,6) + ' ' + p.slice(6); }
 
   (function locator(){
     var fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'lf-fab';
-    fab.setAttribute('aria-label','Find a CNE showroom near you');
+    fab.setAttribute('aria-label','Find a CNE showroom or dealer near you');
     fab.innerHTML = ICON_PIN + '<span class="lf-fab-tx">Find a showroom</span>';
     document.body.appendChild(fab);
 
@@ -126,62 +105,95 @@
         '<div class="lf-head">'
       +   '<button type="button" class="cne-x" data-close aria-label="Close">' + ICON_X + '</button>'
       +   '<span class="lf-eyebrow">Showroom finder</span>'
-      +   '<h3>Find your nearest showroom.</h3>'
-      +   '<p>Choose your governorate and area, and we\'ll open turn-by-turn directions in Google Maps.</p>'
+      +   '<h3>Find your nearest CNE counter.</h3>'
+      +   '<p>Pick an area to see CNE showrooms and authorised beIN and OSN dealers, or let us find the closest one to you.</p>'
       + '</div>'
       + '<form class="lf-body" novalidate>'
-      +   '<label class="lf-step" for="locGov"><i>1</i>Governorate</label>'
-      +   '<div class="lf-select-wrap"><select class="lf-select" id="locGov" required>'
-      +     '<option value="" selected disabled>Select your governorate</option>'
-      +     GOVS.map(function(g, i){ return '<option value="' + i + '">' + esc(g.name) + '</option>'; }).join('')
-      +   '</select>' + ICON_CHV + '</div>'
+      +   '<button type="button" class="lf-near" id="locNear">' + ICON_PIN + '<span>Use my location</span></button>'
+      +   '<p class="lf-geo" id="locGeo" role="status"></p>'
+      +   '<label class="lf-step" for="locGov"><i>1</i>Area</label>'
+      +   '<div class="lf-select-wrap"><select class="lf-select" id="locGov" required><option value="" selected disabled>Loading locations…</option></select>' + ICON_CHV + '</div>'
       +   '<div class="lf-cities" id="locCities">'
-      +     '<div class="lf-step"><i>2</i>City / area</div>'
-      +     '<div class="lf-chips" id="locChips" role="group" aria-label="City or area"></div>'
+      +     '<div class="lf-step"><i>2</i>Showroom or dealer</div>'
+      +     '<div class="lf-chips" id="locChips" role="group" aria-label="Showroom or dealer"></div>'
       +   '</div>'
       +   '<div class="lf-result" id="locResult" aria-live="polite">'
-      +     '<iframe class="lf-map" id="locMap" title="Showroom location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+      +     '<iframe class="lf-map" id="locMap" title="Location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
       +     '<div class="lf-info">'
       +       '<b id="locName"></b><span id="locMeta"></span>'
       +       '<div class="lf-actions">'
       +         '<a class="lf-go" id="locGo" href="#" target="_blank" rel="noopener">' + ICON_DIR + 'Get directions</a>'
+      +         '<a class="lf-copy" id="locCall" href="tel:16162"></a>'
       +         '<button type="button" class="lf-copy" id="locCopy">' + ICON_CPY + '<span>Copy link</span></button>'
       +       '</div>'
       +     '</div>'
       +   '</div>'
+      +   '<a class="lf-all" href="find-us.html">See all showrooms and dealers →</a>'
       + '</form>';
 
     var card = modal.card;
     var gov = card.querySelector('#locGov'), cities = card.querySelector('#locCities'), chips = card.querySelector('#locChips');
     var result = card.querySelector('#locResult'), map = card.querySelector('#locMap');
     var nameEl = card.querySelector('#locName'), metaEl = card.querySelector('#locMeta');
-    var go = card.querySelector('#locGo'), copy = card.querySelector('#locCopy');
+    var go = card.querySelector('#locGo'), copy = card.querySelector('#locCopy'), call = card.querySelector('#locCall');
+    var geo = card.querySelector('#locGeo');
+    var GROUPS = [], ALL = [], requested = false;
 
     card.querySelector('form').addEventListener('submit', function(e){ e.preventDefault(); });
 
-    function pick(g, c){
-      Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute('aria-pressed', b.dataset.city === String(c) ? 'true' : 'false'); });
-      var city = GOVS[g].cities[c], q = city[1];
-      nameEl.textContent = 'CNE showroom — ' + city[0];
-      metaEl.textContent = city[0] + ', ' + GOVS[g].name + ' · Sat – Thu, 10:00 – 22:00';
-      go.href = dirUrl(q);
-      map.src = embedUrl(q);
+    function build(){
+      if(GROUPS.length || !window.CNE_LOC) return;
+      /* option per showroom set + per dealer area, grouped by region */
+      window.CNE_LOC.regions.forEach(function(r, ri){
+        r.points.forEach(function(p){ ALL.push(p); });
+        if(ri === 0){ GROUPS.push({ label:'CNE showrooms', region:r.name, points:r.points }); return; }
+        var areas = [];
+        r.points.forEach(function(p){ if(areas.indexOf(p.area) < 0) areas.push(p.area); });
+        areas.forEach(function(a){ GROUPS.push({ label:a, region:r.name, points:r.points.filter(function(p){ return p.area === a; }) }); });
+      });
+      var html = '<option value="" selected disabled>Select an area</option>', cur = null;
+      GROUPS.forEach(function(g, i){
+        if(g.region !== cur){ if(cur !== null) html += '</optgroup>'; html += '<optgroup label="' + esc(g.region) + '">'; cur = g.region; }
+        html += '<option value="' + i + '">' + esc(g.label) + ' (' + g.points.length + ')</option>';
+      });
+      gov.innerHTML = html + '</optgroup>';
+    }
+    function load(){
+      if(window.CNE_LOC){ build(); return; }
+      if(requested) return; requested = true;
+      var sc = document.createElement('script'); sc.src = 'assets/locations.js'; sc.onload = build;
+      sc.onerror = function(){ gov.innerHTML = '<option value="" disabled selected>Couldn’t load locations</option>'; };
+      document.head.appendChild(sc);
+    }
+
+    function show(p, extra){
+      Array.prototype.forEach.call(chips.children, function(b){ b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false'); });
+      nameEl.textContent = (p.kind === 'showroom' ? 'CNE ' : '') + p.name;
+      metaEl.textContent = (extra ? extra + ' · ' : '') + p.address + (p.hours ? ' · ' + p.hours : '') + (p.kind === 'dealer' ? ' · ' + p.brands.join(' & ') + ' dealer' : '');
+      go.href = p.dir;
+      map.src = embedUrl(p.q);
+      var ph = p.phones && p.phones[0];
+      call.href = 'tel:' + (ph ? '+2' + ph : '16162');
+      call.textContent = 'Call ' + (ph ? fmtPhone(ph) : '16162');
       copy.querySelector('span').textContent = 'Copy link';
       result.classList.add('show');
     }
-
-    gov.addEventListener('change', function(){
-      var g = +gov.value, list = GOVS[g].cities;
-      chips.innerHTML = list.map(function(c, i){
-        return '<button type="button" class="lf-chip" data-city="' + i + '" aria-pressed="false">' + esc(c[0]) + '</button>';
+    function listGroup(i, selectId){
+      var pts = GROUPS[i].points;
+      chips.innerHTML = pts.map(function(p){
+        return '<button type="button" class="lf-chip" data-id="' + p.id + '" aria-pressed="false">' + esc(p.name) + '</button>';
       }).join('');
       cities.classList.add('show');
+      var pick = selectId ? pts.filter(function(p){ return p.id === selectId; })[0] : (pts.length === 1 ? pts[0] : null);
+      if(pick) return pick;
       result.classList.remove('show');
-      if(list.length === 1) pick(g, 0);   /* one area only: go straight to directions */
-    });
+      return null;
+    }
+
+    gov.addEventListener('change', function(){ geo.textContent = ''; var p = listGroup(+gov.value); if(p) show(p); });
     chips.addEventListener('click', function(e){
       var b = e.target.closest('.lf-chip'); if(!b) return;
-      pick(+gov.value, +b.dataset.city);
+      var p = ALL.filter(function(x){ return x.id === b.dataset.id; })[0]; if(p) show(p);
     });
     copy.addEventListener('click', function(){
       var url = go.href, label = copy.querySelector('span');
@@ -189,10 +201,31 @@
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this link:', url); }); }
       else window.prompt('Copy this link:', url);
     });
+    function km(a, b, c, d){ var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
+      var h = Math.sin(x/2) * Math.sin(x/2) + Math.cos(a*r) * Math.cos(c*r) * Math.sin(y/2) * Math.sin(y/2); return 12742 * Math.asin(Math.sqrt(h)); }
+    card.querySelector('#locNear').addEventListener('click', function(){
+      if(!navigator.geolocation){ geo.textContent = 'Your browser can’t share your location — please pick an area.'; return; }
+      geo.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var run = function(){
+          build();
+          var best = null, bd = 1e9;
+          ALL.forEach(function(p){ if(!p.ll) return; var d = km(pos.coords.latitude, pos.coords.longitude, p.ll[0], p.ll[1]); if(d < bd){ bd = d; best = p; } });
+          if(!best){ geo.textContent = 'No locations found — please pick an area.'; return; }
+          var gi = -1; GROUPS.forEach(function(g, i){ if(gi < 0 && g.points.indexOf(best) > -1) gi = i; });
+          gov.value = String(gi); listGroup(gi, best.id);
+          var dist = bd < 1 ? Math.round(bd * 1000) + ' m away' : bd.toFixed(1) + ' km away';
+          geo.textContent = bd > 60 ? 'Our nearest counter is ' + Math.round(bd) + ' km away — you can also order online or call 16162.' : 'Closest to you: ' + dist + '.';
+          show(best, dist);
+        };
+        if(window.CNE_LOC) run(); else { load(); var t = setInterval(function(){ if(window.CNE_LOC){ clearInterval(t); run(); } }, 120); setTimeout(function(){ clearInterval(t); }, 8000); }
+      }, function(){ geo.textContent = 'We couldn’t get your location. Allow location access, or pick an area.'; }, { timeout:10000, maximumAge:600000 });
+    });
 
-    fab.addEventListener('click', modal.open);
+    function openFinder(){ load(); modal.open(); }
+    fab.addEventListener('click', openFinder);
     document.querySelectorAll('[data-open-locator]').forEach(function(el){
-      el.addEventListener('click', function(e){ e.preventDefault(); modal.open(); });
+      el.addEventListener('click', function(e){ e.preventDefault(); openFinder(); });
     });
   })();
 

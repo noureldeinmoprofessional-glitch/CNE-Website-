@@ -106,7 +106,6 @@ JS = '''<script>
     else { location.href = 'mailto:' + (MAIL[d.topic] || 'info@cne-eg.com') + '?subject=' + encodeURIComponent('Website enquiry: ' + d.topic) + '&body=' + encodeURIComponent(body); st.textContent = 'Your email app is opening with your message — just press send.'; }
     st.className = 'ct-status ok';
   });
-  document.querySelectorAll('[data-open-locator]').forEach(function(b){ b.addEventListener('click', function(){ var fab = document.querySelector('.lf-fab'); if(fab) fab.click(); }); });
 })();
 </script>'''
 

@@ -446,21 +446,25 @@
 </section>
 
 <!-- ============ FIND US ============ -->
+<script src="assets/locations.js"></script>
 <section class="sec" id="find">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow rv">Find us</span>
       <h2 class="h2"><span class="ln" data-split>Showrooms and</span><span class="ln" data-split data-red>authorised dealers.</span></h2>
-      <p class="lead rv" style="margin-top:24px">Company showrooms handle subscriptions, upgrades, hardware and technical support face to face. Authorised dealers extend the same service into every governorate.</p>
+      <p class="lead rv" style="margin-top:24px">CNE showrooms in Maadi and Mohandessin handle subscriptions, upgrades, receivers and technical support face to face, daily from 9 am to 9 pm. Authorised beIN and OSN dealers offer the same service across Greater Cairo.</p>
     </div>
     <div class="find-layout">
-      <div class="find-list rv-up" id="findList" aria-label="Showroom regions"><!-- regions injected from the findRegions config --></div>
+      <div class="find-side">
+      <div class="find-list rv-up" id="findList" aria-label="Showroom regions"><!-- regions injected from assets/locations.js --></div>
+        <a class="find-all" href="find-us.html">All dealers with phone numbers &amp; directions <span aria-hidden="true">→</span></a>
+      </div>
 
       <div class="find-map rv-up">
         <iframe id="findMap" title="CNE showroom location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Nasr%20City%2C%20Cairo%2C%20Egypt&z=12&output=embed"></iframe>
-        <a id="findMapLink" class="find-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Nasr%20City%2C%20Cairo%2C%20Egypt" target="_blank" rel="noopener">
-          Open in Google Maps
+          src="https://maps.google.com/maps?q=29.973783%2C31.277316&z=15&output=embed"></iframe>
+        <a id="findMapLink" class="find-map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=29.973783,31.277316" target="_blank" rel="noopener">
+          Get directions
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       </div>
@@ -1354,42 +1358,12 @@ if(HAS_GSAP && !REDUCED && window.matchMedia('(hover:hover)').matches){
   var list = document.getElementById('findList');
   if(!map || !link || !list) return;
 
-  /* Each location centres on its neighbourhood for now (approximate);
-     swap q for a precise address or lat,lng when available. */
-  var regions = [
-    { name:'Greater Cairo', locations:[
-      {name:'Nasr City',        q:'Nasr City, Cairo, Egypt'},
-      {name:'Heliopolis',       q:'Heliopolis, Cairo, Egypt'},
-      {name:'Maadi',            q:'Maadi, Cairo, Egypt'},
-      {name:'Downtown',         q:'Downtown, Cairo, Egypt'},
-      {name:'6th of October',   q:'6th of October City, Egypt'} ]},
-    { name:'Giza', locations:[
-      {name:'Mohandessin',      q:'Mohandessin, Giza, Egypt'},
-      {name:'Dokki',            q:'Dokki, Giza, Egypt'},
-      {name:'Haram',            q:'Haram, Giza, Egypt'},
-      {name:'Sheikh Zayed',     q:'Sheikh Zayed City, Egypt'} ]},
-    { name:'Alexandria', locations:[
-      {name:'Smouha',           q:'Smouha, Alexandria, Egypt'},
-      {name:'Sidi Gaber',       q:'Sidi Gaber, Alexandria, Egypt'},
-      {name:'Miami',            q:'Miami, Alexandria, Egypt'} ]},
-    { name:'Delta & Canal', locations:[
-      {name:'Tanta',            q:'Tanta, Egypt'},
-      {name:'Mansoura',         q:'Mansoura, Egypt'},
-      {name:'Port Said',        q:'Port Said, Egypt'},
-      {name:'Ismailia',         q:'Ismailia, Egypt'},
-      {name:'Suez',             q:'Suez, Egypt'} ]},
-    { name:'Upper Egypt', locations:[
-      {name:'Minya',            q:'Minya, Egypt'},
-      {name:'Assiut',           q:'Assiut, Egypt'},
-      {name:'Sohag',            q:'Sohag, Egypt'},
-      {name:'Qena',             q:'Qena, Egypt'},
-      {name:'Luxor',            q:'Luxor, Egypt'},
-      {name:'Aswan',            q:'Aswan, Egypt'} ]},
-    { name:'Red Sea & Sinai', locations:[
-      {name:'Hurghada',         q:'Hurghada, Egypt'},
-      {name:'Sharm El-Sheikh',  q:'Sharm El-Sheikh, Egypt'},
-      {name:'El Gouna',         q:'El Gouna, Egypt'} ]}
-  ];
+  /* Real CNE showrooms and authorised dealers: assets/locations.js (built by tools/build_findus_page.py) */
+  if(!window.CNE_LOC) return;
+  var regions = window.CNE_LOC.regions.map(function(r){
+    return { name:r.name, locations:r.points.map(function(p){
+      return { name:p.name, sub:(p.name.toLowerCase().indexOf(p.area.toLowerCase()) > -1 || p.kind === 'showroom') ? '' : p.area, q:p.q, dir:p.dir }; }) };
+  });
 
   var CHEV = '<svg class="gov-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   function pad(n){ return (n<10?'0':'') + n; }
@@ -1397,9 +1371,9 @@ if(HAS_GSAP && !REDUCED && window.matchMedia('(hover:hover)').matches){
 
   list.innerHTML = regions.map(function(r, ri){
     var chips = r.locations.map(function(l){
-      return '<button type="button" class="loc-chip" data-q="'+esc(l.q)+'">'+esc(l.name)+'</button>';
+      return '<button type="button" class="loc-chip" data-q="'+esc(l.q)+'" data-dir="'+esc(l.dir)+'">'+esc(l.name)+(l.sub ? ' <small>· '+esc(l.sub)+'</small>' : '')+'</button>';
     }).join('');
-    var count = r.locations.length + ' location' + (r.locations.length===1?'':'s');
+    var count = r.locations.length + (ri === 0 ? ' showroom' : ' dealer') + (r.locations.length===1?'':'s');
     return ''
       + '<div class="gov-group" data-ri="'+ri+'">'
       +   '<button type="button" class="gov-head" aria-expanded="false" aria-controls="findpanel-'+ri+'">'
@@ -1420,8 +1394,8 @@ if(HAS_GSAP && !REDUCED && window.matchMedia('(hover:hover)').matches){
   function showLoc(chip){
     var q = chip.getAttribute('data-q'); if(!q) return;
     var enc = encodeURIComponent(q);
-    map.src  = 'https://maps.google.com/maps?q=' + enc + '&z=13&output=embed';
-    link.href = 'https://www.google.com/maps/search/?api=1&query=' + enc;
+    map.src  = 'https://maps.google.com/maps?q=' + enc + '&z=15&output=embed';
+    link.href = chip.getAttribute('data-dir') || ('https://www.google.com/maps/search/?api=1&query=' + enc);
     chipsAll.forEach(function(c){ c.classList.toggle('is-active', c === chip); });
     if(mq.matches){ try{ map.closest('.find-map').scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
   }
