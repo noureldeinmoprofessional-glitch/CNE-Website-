@@ -720,14 +720,14 @@ marq.innerHTML = (PARTNERS.concat(PARTNERS)).map(marqItem).join('');
   var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
+  /* each card is the original banner, resized to the card shape; the whole card links to its inner page */
   track.innerHTML = OFFERS.map(function(o){
-    return '<article class="offer-card">'
+    var ext = /^https?:/.test(o.href || '');
+    return '<a class="offer-card offer-banner" href="'+escAttr(o.href || '#packages')+'"'
+      + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="'+escAttr(o.title + ' — ' + (o.cta || 'Learn more'))+'">'
       + (o.img ? '<div class="offer-media" data-src="'+escAttr(o.img)+'"></div>' : '')
-      + '<div class="offer-head"><span class="offer-tag">'+esc(o.tag)+'</span></div>'
-      + '<h3 class="offer-title">'+esc(o.title)+'</h3>'
-      + '<p class="offer-desc">'+esc(o.desc)+'</p>'
-      + '<a href="'+escAttr(o.href || '#packages')+'" class="offer-cta"'+(/^https?:/.test(o.href || '') ? ' target="_blank" rel="noopener"' : '')+'>'+esc(o.cta || 'Subscribe')+' '+ARR+'</a>'
-      + '</article>';
+      + '<span class="offer-cta">'+esc(o.cta || 'Learn more')+' '+ARR+'</span>'
+      + '</a>';
   }).join('');
   /* preload each photo; only fade it in once it actually loads, so a
      missing file simply leaves the card on solid red (no broken image) */

@@ -144,3 +144,9 @@
   .offer-media::after{background:linear-gradient(90deg,#C11617 0%,rgba(193,22,23,.86) 46%,rgba(193,22,23,.4) 78%,rgba(193,22,23,.15) 100%)}
   .offer-media{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 70%)}
 }
+@media (max-width:760px){
+  .offer-card.offer-banner{min-height:0!important}
+  .offer-card.offer-banner .offer-media{-webkit-mask-image:none;mask-image:none}
+  .offer-card.offer-banner .offer-media::after{display:none}
+  .offer-card.offer-banner .offer-cta{left:14px;bottom:12px;padding:11px 18px;font-size:.78rem}
+}

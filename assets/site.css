@@ -1063,3 +1063,13 @@ footer{background:var(--ink2);border-top:1px solid var(--line);padding-top:clamp
   .plat-card-bg{transition:none!important}
   *{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+/* ---------- offer cards showing an original banner (resized to 4:3, no overlay) ---------- */
+.offer-card.offer-banner{display:block;padding:0;min-height:0;aspect-ratio:4/3;background:#111;color:#fff;text-decoration:none}
+.offer-card.offer-banner::after{display:none}
+.offer-card.offer-banner .offer-media{background-position:center;background-size:cover;-webkit-mask-image:none;mask-image:none}
+.offer-card.offer-banner .offer-media::after{display:none}
+.offer-card.offer-banner .offer-cta{position:absolute;left:22px;bottom:20px;margin:0;z-index:3;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}
+.offer-card.offer-banner:hover .offer-cta{transform:translateY(-2px)}
+.offer-card.offer-banner:focus-visible{outline:3px solid var(--red);outline-offset:4px}
