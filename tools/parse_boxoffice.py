@@ -53,6 +53,8 @@ def main():
         for img, d in (re.findall(r"(?s)class=\"movie-header\" style=\"background: url\('([^']+)'\).*?<label>Start date</label>\s*<span>(.*?)</span>", soon)):
             out.append(dict(status='soon', channel=f'BOX OFFICE {ch}', title='', start=iso(d)))   # poster on cne-eg.com is a placeholder
     data = dict(source=URL, updated=datetime.date.today().isoformat(), movies=out)
+    prev = ROOT / 'tools' / 'data' / 'boxoffice.json'
+    if prev.exists(): data['schedule'] = json.loads(prev.read_text(encoding='utf-8')).get('schedule', [])
     (ROOT / 'tools' / 'data' / 'boxoffice.json').write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
     for m in out: print(m['status'], m['channel'], m['start'], m['title'], m.get('poster', ''))
 

@@ -97,6 +97,23 @@ BO = json.loads((ROOT / 'tools' / 'data' / 'boxoffice.json').read_text(encoding=
 
 def _d(iso): d = datetime.date.fromisoformat(iso); return f'{d.day} {d:%b}'
 
+def schedule():
+    """beIN's monthly line-up, when CNE receives one: add a 'schedule' list to tools/data/boxoffice.json, e.g.
+    {"channel": "BOX OFFICE 1", "title": "Movie name", "start": "2027-01-07", "end": "2027-01-13", "poster": "services/boxoffice/x.webp"}
+    (end and poster are optional; end defaults to six days after start). Films that have finished drop off by themselves."""
+    rows = sorted(BO.get('schedule') or [], key=lambda m: (m['start'], m['channel']))
+    if not rows: return ''
+    items = []
+    for m in rows:
+        end = m.get('end') or (datetime.date.fromisoformat(m['start']) + datetime.timedelta(days=6)).isoformat()
+        logo = 'offers/pages/box-office-1.webp' if m['channel'].endswith('1') else 'offers/pages/box-office-2.webp'
+        pic = (f'<img src="{m["poster"]}" alt="" width="600" height="886" loading="lazy" decoding="async">' if m.get('poster') else ico('film'))
+        items.append(f'<li class="bo-up" data-end="{end}"><span class="bo-up-pic" translate="no">{pic}</span>'
+                     f'<span class="bo-up-tx"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy">'
+                     f'<b translate="no" lang="en">{e(m["title"])}</b><small>{ico("calendar")}{_d(m["start"])} – {_d(end)}</small></span></li>')
+    return (f'<div class="bo-sched" id="schedule"><h3 class="op-h3"><i>{ico("calendar")}</i>Coming up on BOX OFFICE</h3>'
+            f'<ul class="bo-up-list">{"".join(items)}</ul></div>')
+
 def movies():
     now = [m for m in BO['movies'] if m['status'] == 'now']
     if not now: return ''
@@ -118,6 +135,7 @@ def movies():
     soon = sorted({m['start'] for m in BO['movies'] if m['status'] == 'soon'})
     nxt = (f'<p class="bo-next">{ico("clock")}<span>New movies start on <b>Thursday {_d(soon[0])}</b> — the titles are announced on the day.</span></p>' if soon else '')
     upd = datetime.date.fromisoformat(BO['updated'])
+    nxt = schedule() or nxt
     return (f'<div class="bo-list" id="movies"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("film")}</i>Showing now on BOX OFFICE</h3>'
             f'<span class="bo-upd">Movie list as of {upd.day} {upd:%B %Y}</span></div>'
             f'<div class="bo-grid">{"".join(cards)}</div>{nxt}'
@@ -143,6 +161,7 @@ BO_JS = """<script>
 (function(){ /* flag the list once this week's movies are over (Cairo date) */
   var d = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo'}).format(new Date());
   var c = document.querySelectorAll('.bo-movie'), old = c.length && [].every.call(c, function(m){ return d > m.dataset.end; });
+  [].forEach.call(document.querySelectorAll('.bo-up'), function(u){ if(d > u.dataset.end) u.remove(); });
   if(old){ document.getElementById('boStale').hidden = false; c.forEach(function(m){ var n = m.querySelector('.bo-now'); if(n){ n.textContent = 'Last shown'; n.classList.add('off'); } }); }
 })();
 </script>"""

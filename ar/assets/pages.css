@@ -337,3 +337,6 @@ body.menu-on #drawer a{opacity:1;transform:none;transition:opacity .5s .3s,trans
   .mo-prog{position:fixed;top:0;right:0;left:0;height:3px;z-index:200;pointer-events:none;
     background:linear-gradient(-90deg,#E8262A,#ff6a3d);transform-origin:100% 50%;transform:scaleX(var(--p,0))}
 }
+
+/* blocks waiting to slide in from the side never widen the page */
+html:has(body.page),body.page{overflow-x:clip}

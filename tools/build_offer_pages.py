@@ -273,13 +273,14 @@ page(slug='bein-subscription', img='bein-subscription', tag='Subscription & rene
   ]))
 
 # 6 ── BOX OFFICE
-page(slug='box-office', img='box-office', tag='beIN BOX OFFICE', short='The latest movies at home',
+page(slug='box-office', img='box-office', banner_first=True, css=['services.css'], js=lambda: __import__('build_services_page').BO_JS, tag='beIN BOX OFFICE', short='The latest movies at home',
   title='Cinema hits,', red='at home.',
   lead='beIN BOX OFFICE brings the latest global movies to your screen on two channels, with a new film on each channel every week.',
   desc='beIN BOX OFFICE through CNE: 222 EGP per movie on BOX OFFICE 1 and 2, new movies every Thursday. How to order, pay and watch.',
-  cta=[('See this week’s movies', 'services.html#movies', 'red', 'film'), ('Order on WhatsApp', f'https://wa.me/{WA}', 'line', 'chat')],
+  cta=[('See this week’s movies', '#movies', 'red', 'film'), ('Order on WhatsApp', f'https://wa.me/{WA}', 'line', 'chat')],
   facts=[('Price per movie', '222 EGP', True), ('Channels', 'BOX OFFICE 1 & 2', False), ('New movies', 'Every Thursday', False), ('Order', HOTLINE, False)],
   body=lambda: ''.join([
+    section(__import__('build_services_page').movies(), sid='showing'),
     section('<div class="op-logos" style="margin-bottom:28px"><img src="offers/pages/box-office-1.webp" alt="beIN BOX OFFICE 1" width="250" height="50" loading="lazy"><img src="offers/pages/box-office-2.webp" alt="beIN BOX OFFICE 2" width="250" height="50" loading="lazy"></div>'
       + stats([('222', 'EGP per movie', 'Request it from customer service'), ('2', 'Channels', 'BOX OFFICE 1 & BOX OFFICE 2'), ('1', 'New movie per channel', 'Every week, starting Thursday')])),
     section(sec_head('How it works', 'Terms &', '', 'conditions.')
@@ -289,8 +290,6 @@ page(slug='box-office', img='box-office', tag='beIN BOX OFFICE', short='The late
                card('gift', 'Free movie vouchers', 'Your monthly free movie vouchers expire at the end of the subscription billing month.'),
                card('calendar', 'New every Thursday', 'A new movie on each channel every week, changing every Thursday.'),
                card('clock', 'How long you can watch', 'A movie stays available until the end of the next day — except Wednesday requests, which expire the same day for the weekly update.')]), alt=True),
-    section(sec_head('This month', 'What’s', 'See the monthly movie schedule.', 'showing.')
-      + '<div class="op-cta">' + btn('See this week’s movies', 'services.html#movies', 'red', 'film') + '</div>'),
   ]))
 
 # 7 ── Order online
@@ -422,7 +421,8 @@ def set_meta(head, title, desc):
 # ------------------------------------------------------------------ shell from faq.html
 
 def build(p):
-    head, foot = shell(['offer.css'])
+    head, foot = shell(['offer.css'] + p.get('css', []))
+    if p.get('js'): foot = foot.replace('</body>', p['js']() + '\n</body>', 1)
     t = set_meta(head, p["short"] + ' — Cable Network Egypt', p["desc"])
     cta = ''.join(btn(*c) for c in p['cta'])
     facts = ''.join(f'<div class="op-fact"><small>{e(a)}</small><b{" class=red" if r else ""}>{e(b)}</b></div>' for a, b, r in p['facts'])
@@ -435,8 +435,9 @@ def build(p):
             f'<h1 class="op-title">{e(p["title"])} <span>{e(p["red"])}</span></h1>'
             f'<p class="op-lead">{e(p["lead"])}</p>{meta}<div class="op-cta">{cta}</div></div>'
             f'<aside class="op-facts" aria-label="Key facts">{facts}</aside></div>'
-            f'<figure class="op-banner"><img src="offers/banners/{p["img"]}.webp" alt="{e(p["short"])}" width="1400" height="500" fetchpriority="high"></figure>'
             f'</div></section>')
+    banner = f'<figure class="op-banner{" first" if p.get("banner_first") else ""}"><img src="offers/banners/{p["img"]}.webp" alt="{e(p["short"])}" width="1400" height="500" fetchpriority="high"></figure>'
+    hero = hero.replace('<div class="op-head">', banner + '<div class="op-head">', 1) if p.get('banner_first') else hero.replace('</div></section>', banner + '</div></section>', 1)
     i = ORDER.index(p['slug'])
     more = [BY[ORDER[(i + k) % len(ORDER)]] for k in (1, 2, 3)]
     more_html = section(sec_head('Keep exploring', 'More', '', 'offers.') + '<div class="op-more">' + ''.join(

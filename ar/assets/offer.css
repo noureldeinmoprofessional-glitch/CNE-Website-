@@ -201,3 +201,5 @@ a.op-card:hover .op-link svg,.op-link:hover svg{transform:translateX(-4px)}
 }
 .op-card.is-hot .op-list li{border-color:rgba(255,255,255,.2)}
 .op-card.is-hot .op-list li svg{color:#fff}
+/* banner shown above the headline (BOX OFFICE page) */
+.op-banner.first{margin:22px 0 0}

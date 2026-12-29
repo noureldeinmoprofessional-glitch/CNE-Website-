@@ -163,6 +163,7 @@
 (function(){ /* flag the list once this week's movies are over (Cairo date) */
   var d = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo'}).format(new Date());
   var c = document.querySelectorAll('.bo-movie'), old = c.length && [].every.call(c, function(m){ return d > m.dataset.end; });
+  [].forEach.call(document.querySelectorAll('.bo-up'), function(u){ if(d > u.dataset.end) u.remove(); });
   if(old){ document.getElementById('boStale').hidden = false; c.forEach(function(m){ var n = m.querySelector('.bo-now'); if(n){ n.textContent = 'عُرض مؤخرًا'; n.classList.add('off'); } }); }
 })();
 </script>
