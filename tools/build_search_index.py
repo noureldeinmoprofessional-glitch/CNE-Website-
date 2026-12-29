@@ -46,7 +46,7 @@ def build(root=ROOT, lang='en'):
     global LANG
     LANG = lang
     items, seenq = [], set()
-    for name in ['faq.html'] + sorted(x.name for x in root.glob('*.html') if x.name != 'faq.html'):
+    for name in ['faq.html'] + sorted(x.name for x in root.glob('*.html') if x.name != 'faq.html' and not x.name.startswith('demo-')):
         if name in SKIP or not (root / name).exists(): continue
         for it in page(name, root):
             faq = it['g'].endswith('FAQ') or it['g'] == 'FAQs'

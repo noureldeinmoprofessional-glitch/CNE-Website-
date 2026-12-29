@@ -709,6 +709,7 @@ marq.innerHTML = MARQ.map(marqItem).join('');
   track.setAttribute('aria-hidden','false');
   track.innerHTML = half + half;            /* duplicate → seamless -50% loop */
   ticker.appendChild(track);
+  track.style.setProperty('--tb-t', Math.round(track.offsetWidth / 2 / 45) + 's');   /* 45px a second, however long the titles are */
 })();
 
 /* =====================================================

@@ -181,8 +181,8 @@ header#nav.stuck .topbar{height:0;opacity:0;border-color:transparent}
   padding-left:max(28px,calc((100vw - var(--maxw))/2 + 28px));
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent)}
-.tb-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:tbMarq 30s linear infinite}
-.tb-ticker:hover .tb-track{animation-play-state:paused}
+.tb-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:tbMarq var(--tb-t,110s) linear infinite}
+.tb-ticker:hover .tb-track,.tb-ticker:focus-within .tb-track{animation-play-state:paused}
 .tb-item{display:inline-flex;align-items:center;gap:12px;padding:0 24px}
 .tb-item::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);flex:none}
 .tb-item a{color:rgba(255,255,255,.92);transition:color .3s}

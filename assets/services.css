@@ -157,15 +157,36 @@
   .bo-info .op-btn{justify-content:center;padding-inline:12px;font-size:.78rem;white-space:normal}
 }
 
-/* BOX OFFICE: beIN's monthly line-up, when CNE has one */
-.bo-sched{margin-top:30px}
-.bo-up-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.bo-up{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
-.bo-up-pic{flex:none;width:64px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--bg2);display:grid;place-items:center;color:var(--mute)}
-.bo-up-pic img{width:100%;height:100%;object-fit:cover;display:block}
-.bo-up-pic svg{width:24px;height:24px}
-.bo-up-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
-.bo-up-tx .bo-ch{height:20px;width:auto;align-self:flex-start}
-.bo-up-tx b{font-family:var(--font-head);font-size:1.05rem;line-height:1.2}
-.bo-up-tx small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:.8rem;font-weight:700}
-.bo-up-tx small svg{width:14px;height:14px;color:var(--red)}
+/* BOX OFFICE: beIN's monthly line-up, a timeline with one lane per channel (stacks into lists on small screens) */
+.bo-sched{margin-top:38px}
+.bo-sched[hidden]{display:none}
+.bo-board{padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--bg)}
+.bo-weeks{display:none}
+.bo-lane+.bo-lane{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.bo-films{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.bo-film{display:flex;align-items:center;gap:16px;min-width:0;padding:12px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#C11617,#7d0c10)}
+.bo-film.t1{background:linear-gradient(120deg,#2a2f3a,#12151b)}
+.bo-film-pic{flex:none;width:72px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.bo-film-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.bo-film-pic svg{width:26px;height:26px;opacity:.85}
+.bo-film-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bo-film-tx b{font-family:var(--font-head);font-size:1.25rem;font-weight:900;line-height:1.2}
+.bo-film-about{font-size:.84rem;color:rgba(255,255,255,.82)}
+.bo-film-when{display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:700}
+.bo-film-when svg{width:15px;height:15px;flex:none}
+.bo-film.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+.bo-film.past{opacity:.45}
+.bo-demo{display:flex;align-items:flex-start;gap:10px;margin-top:30px;padding:14px 16px;border:1px dashed var(--red);border-radius:16px;font-size:.92rem;font-weight:600;line-height:1.5}
+.bo-demo svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--red)}
+.bo-demo+.bo-sched{margin-top:22px}
+@media (min-width:1000px){
+  .bo-weeks,.bo-films{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));gap:12px 0}
+  .bo-weeks{margin-inline-start:150px;padding-bottom:12px}
+  .bo-weeks span{padding-inline-start:10px;border-inline-start:2px solid var(--red);font-size:.8rem;font-weight:800;color:var(--mute);white-space:nowrap}
+  .bo-lane{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+  .bo-lane+.bo-lane{margin-top:16px;padding-top:16px}
+  .bo-films{margin:0}
+  .bo-film{grid-column:var(--col);margin-inline-end:8px}
+  .bo-film.short{flex-direction:column;align-items:flex-start;gap:12px}   /* one-week films: poster above the text */
+  .bo-film.short b{font-size:1.1rem}
+}

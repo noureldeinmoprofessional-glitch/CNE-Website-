@@ -62,6 +62,7 @@
     track.className = 'tb-track';
     track.innerHTML = unit + unit + unit + unit + unit + unit;
     ticker.appendChild(track);
+    track.style.setProperty('--tb-t', Math.round(track.offsetWidth / 2 / 45) + 's');   /* 45px a second, however long the titles are */
   }
 
   /* ---------- reveal on scroll ---------- */

@@ -97,22 +97,34 @@ BO = json.loads((ROOT / 'tools' / 'data' / 'boxoffice.json').read_text(encoding=
 
 def _d(iso): d = datetime.date.fromisoformat(iso); return f'{d.day} {d:%b}'
 
-def schedule():
-    """beIN's monthly line-up, when CNE receives one: add a 'schedule' list to tools/data/boxoffice.json, e.g.
-    {"channel": "BOX OFFICE 1", "title": "Movie name", "start": "2027-01-07", "end": "2027-01-13", "poster": "services/boxoffice/x.webp"}
-    (end and poster are optional; end defaults to six days after start). Films that have finished drop off by themselves."""
-    rows = sorted(BO.get('schedule') or [], key=lambda m: (m['start'], m['channel']))
+def schedule(rows=None):
+    """beIN's monthly line-up as a timeline with one lane per channel. When CNE receives one, add a 'schedule' list to
+    tools/data/boxoffice.json, e.g.
+    {"channel": "BOX OFFICE 1", "title": "Movie name", "start": "2027-01-07", "end": "2027-01-13",
+     "about": "Action · 2h 10m", "poster": "services/boxoffice/x.webp"}
+    (end, about and poster are optional; end defaults to six days after start)."""
+    D, day = datetime.date.fromisoformat, datetime.timedelta(days=1)
+    rows = [dict(m, end=m.get('end') or (D(m['start']) + 6 * day).isoformat()) for m in (BO.get('schedule') if rows is None else rows) or []]
     if not rows: return ''
-    items = []
-    for m in rows:
-        end = m.get('end') or (datetime.date.fromisoformat(m['start']) + datetime.timedelta(days=6)).isoformat()
-        logo = 'offers/pages/box-office-1.webp' if m['channel'].endswith('1') else 'offers/pages/box-office-2.webp'
-        pic = (f'<img src="{m["poster"]}" alt="" width="600" height="886" loading="lazy" decoding="async">' if m.get('poster') else ico('film'))
-        items.append(f'<li class="bo-up" data-end="{end}"><span class="bo-up-pic" translate="no">{pic}</span>'
-                     f'<span class="bo-up-tx"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy">'
-                     f'<b translate="no" lang="en">{e(m["title"])}</b><small>{ico("calendar")}{_d(m["start"])} – {_d(end)}</small></span></li>')
-    return (f'<div class="bo-sched" id="schedule"><h3 class="op-h3"><i>{ico("calendar")}</i>Coming up on BOX OFFICE</h3>'
-            f'<ul class="bo-up-list">{"".join(items)}</ul></div>')
+    rows.sort(key=lambda m: (m['channel'], m['start']))
+    first, last = min(D(m['start']) for m in rows), max(D(m['end']) for m in rows)
+    days = (last - first).days + 1
+    weeks = ''.join(f'<span style="grid-column:{i + 1}/span {min(7, days - i)}">{_d((first + i * day).isoformat())}</span>' for i in range(0, days, 7))
+    lanes = []
+    for ch in sorted({m['channel'] for m in rows}):
+        n = ch[-1]; films = []
+        for k, m in enumerate(x for x in rows if x['channel'] == ch):
+            at, span = (D(m['start']) - first).days + 1, (D(m['end']) - D(m['start'])).days + 1
+            pic = f'<img src="{m["poster"]}" alt="" width="600" height="886" loading="lazy" decoding="async">' if m.get('poster') else ico('film')
+            about = f'<span class="bo-film-about" translate="no" lang="en">{e(m["about"])}</span>' if m.get('about') else ''
+            films.append(f'<li class="bo-film t{k % 2}{" short" if span < 10 else ""}" data-start="{m["start"]}" data-end="{m["end"]}" style="--col:{at}/span {span}">'
+                         f'<span class="bo-film-pic" translate="no">{pic}</span><span class="bo-film-tx"><b translate="no" lang="en">{e(m["title"])}</b>{about}'
+                         f'<span class="bo-film-when">{ico("calendar")}<span>{_d(m["start"])} – {_d(m["end"])}</span></span></span></li>')
+        lanes.append(f'<div class="bo-lane"><img class="bo-ch" src="offers/pages/box-office-{n}.webp" alt="beIN {e(ch)}" width="250" height="50" loading="lazy">'
+                     f'<ul class="bo-films">{"".join(films)}</ul></div>')
+    return (f'<div class="bo-sched" id="schedule" style="--days:{days}"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("calendar")}</i>Coming up on BOX OFFICE</h3>'
+            f'<span class="bo-upd">{_d(first.isoformat())} – {_d(last.isoformat())}</span></div>'
+            f'<div class="bo-board"><div class="bo-weeks" aria-hidden="true">{weeks}</div>{"".join(lanes)}</div></div><!--/bo-sched-->')
 
 def movies():
     now = [m for m in BO['movies'] if m['status'] == 'now']
@@ -161,7 +173,9 @@ BO_JS = """<script>
 (function(){ /* flag the list once this week's movies are over (Cairo date) */
   var d = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo'}).format(new Date());
   var c = document.querySelectorAll('.bo-movie'), old = c.length && [].every.call(c, function(m){ return d > m.dataset.end; });
-  [].forEach.call(document.querySelectorAll('.bo-up'), function(u){ if(d > u.dataset.end) u.remove(); });
+  var f = [].slice.call(document.querySelectorAll('.bo-film')), sc = document.getElementById('schedule');
+  f.forEach(function(u){ if(d > u.dataset.end) u.classList.add('past'); else if(d >= u.dataset.start) u.classList.add('on'); });
+  if(sc && f.every(function(u){ return d > u.dataset.end; })) sc.hidden = true;
   if(old){ document.getElementById('boStale').hidden = false; c.forEach(function(m){ var n = m.querySelector('.bo-now'); if(n){ n.textContent = 'Last shown'; n.classList.add('off'); } }); }
 })();
 </script>"""
