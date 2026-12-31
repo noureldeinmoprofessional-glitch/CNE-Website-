@@ -126,29 +126,28 @@ def schedule(rows=None):
             f'<span class="bo-upd">{_d(first.isoformat())} – {_d(last.isoformat())}</span></div>'
             f'<div class="bo-board"><div class="bo-weeks" aria-hidden="true">{weeks}</div>{"".join(lanes)}</div></div><!--/bo-sched-->')
 
-# Other titles beIN advertises (posters cut from the banner on cne-eg.com/partners/bein). They are on beIN's regular
-# channels, NOT pay-per-view, so they carry no BOX OFFICE channel, date, price or order button.
-MORE = [('Nobody 2', 'more-nobody-2'), ('Resident Evil', 'more-resident-evil'), ('Ponies', 'more-ponies'), ('Phineas and Ferb', 'more-phineas-and-ferb')]
-
-def more():
-    items = ''.join(f'<li><img src="services/boxoffice/{f}.webp" alt="{e(t)} poster" width="436" height="624" loading="lazy" decoding="async"><b translate="no" lang="en">{e(t)}</b></li>' for t, f in MORE)
-    return (f'<div class="bo-more"><h3 class="op-h3"><i>{ico("film")}</i>More to watch on beIN</h3>'
-            f'<p class="bo-more-note">On beIN’s entertainment channels. These titles are not BOX OFFICE orders.</p><ul>{items}</ul></div>')
+def planned(now):
+    """Upcoming cards from tools/data/boxoffice-planned.json, kept only while they are later than what CNE's own page lists."""
+    f = ROOT / 'tools' / 'data' / 'boxoffice-planned.json'
+    last = max(m['start'] for m in now)
+    return [dict(m, status='planned') for m in json.loads(f.read_text(encoding='utf-8'))['movies'] if m['start'] > last] if f.exists() else []
 
 def movies():
     now = [m for m in BO['movies'] if m['status'] == 'now']
     if not now: return ''
-    cards = []
-    for m in now:
+    coming = planned(now); cards = []
+    for m in now + coming:
         start = datetime.date.fromisoformat(m['start']); end = start + datetime.timedelta(days=6)
         meta = ' · '.join(x for x in [', '.join(m.get('genres', [])), m.get('rating', ''), m.get('duration', '')] if x)
         logo = 'offers/pages/box-office-1.webp' if m['channel'].endswith('1') else 'offers/pages/box-office-2.webp'
         wa = 'https://wa.me/' + WA + '?text=' + urllib.parse.quote(f'Hello CNE, I would like to order "{m["title"]}" on beIN {m["channel"]}. My smartcard number is: ')
-        credits = (f'<li><span>Director</span><bdi translate="no" lang="en">{e(m["director"])}</bdi></li>' if m.get('director') else '') + (f'<li><span>Starring</span><bdi translate="no" lang="en">{e(", ".join(m["stars"]))}</bdi></li>' if m.get('stars') else '')
+        by = f'<li><span>Created by</span><bdi translate="no" lang="en">{e(", ".join(m["creators"]))}</bdi></li>' if m.get('creators') else ''
+        badge = '<span class="bo-now">Showing now</span>' if m['status'] == 'now' else '<span class="bo-now off">Coming soon</span>'
+        credits = by + (f'<li><span>Director</span><bdi translate="no" lang="en">{e(m["director"])}</bdi></li>' if m.get('director') else '') + (f'<li><span>Starring</span><bdi translate="no" lang="en">{e(", ".join(m["stars"]))}</bdi></li>' if m.get('stars') else '')
         cards.append(
             f'<article class="bo-movie" data-start="{m["start"]}" data-end="{end.isoformat()}">'
             f'<figure class="bo-poster" translate="no"><img src="{m["poster"]}" alt="{e(m["title"])} poster" width="600" height="886" loading="lazy" decoding="async"></figure>'
-            f'<div class="bo-info"><div class="bo-top"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy"><span class="bo-now">Showing now</span></div>'
+            f'<div class="bo-info"><div class="bo-top"><img class="bo-ch" src="{logo}" alt="beIN {e(m["channel"])}" width="250" height="50" loading="lazy">{badge}</div>'
             f'<h3 translate="no" lang="en">{e(m["title"])}</h3><p class="bo-meta" translate="no" lang="en">{e(meta)}</p><p class="bo-about" translate="no" lang="en">{e(m.get("about", ""))}</p>'
             f'<ul class="bo-credits">{credits}</ul>'
             f'<p class="bo-dates">{ico("calendar")}<span>{_d(m["start"])} – {_d(end.isoformat())} {end.year}</span><span>· 222 EGP</span></p>'
@@ -157,10 +156,10 @@ def movies():
     nxt = (f'<p class="bo-next">{ico("clock")}<span>New movies start on <b>Thursday {_d(soon[0])}</b> — the titles are announced on the day.</span></p>' if soon else '')
     upd = datetime.date.fromisoformat(BO['updated'])
     nxt = schedule() or nxt
-    return (f'<div class="bo-list" id="movies"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("film")}</i>Showing now on BOX OFFICE</h3>'
+    return (f'<div class="bo-list" id="movies"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("film")}</i>{"This month on BOX OFFICE" if coming else "Showing now on BOX OFFICE"}</h3>'
             f'<span class="bo-upd">Movie list as of {upd.day} {upd:%B %Y}</span></div>'
             f'<div class="bo-grid">{"".join(cards)}</div>{nxt}'
-            f'<p class="bo-stale" id="boStale" hidden>{ico("info")}<span>This week’s movies may have changed. Call 16162 or message us on WhatsApp for the current titles.</span></p>{more()}</div>')
+            f'<p class="bo-stale" id="boStale" hidden>{ico("info")}<span>This week’s movies may have changed. Call 16162 or message us on WhatsApp for the current titles.</span></p></div>')
 
 BO_TERMS = [('card', 'Pay at CNE branches, distributors, by credit card, or by bank transfer (AAIB · CIB).'),
             ('gift', 'Monthly free movie vouchers expire at the end of your subscription billing month.'),
@@ -179,13 +178,18 @@ def box_office():
         + f'<div class="sv-terms" style="margin-top:0">{t}</div>')
 
 BO_JS = """<script>
-(function(){ /* flag the list once this week's movies are over (Cairo date) */
+(function(){ /* set each movie's badge from its dates, and flag the list once every movie is over (Cairo date) */
   var d = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo'}).format(new Date());
-  var c = document.querySelectorAll('.bo-movie'), old = c.length && [].every.call(c, function(m){ return d > m.dataset.end; });
+  var c = [].slice.call(document.querySelectorAll('.bo-movie')), old = c.length && c.every(function(m){ return d > m.dataset.end; });
+  c.forEach(function(m){
+    var n = m.querySelector('.bo-now'), on = d >= m.dataset.start && d <= m.dataset.end;
+    n.textContent = on ? 'Showing now' : d < m.dataset.start ? 'Coming soon' : 'Last shown';
+    n.classList.toggle('off', !on);
+  });
   var f = [].slice.call(document.querySelectorAll('.bo-film')), sc = document.getElementById('schedule');
   f.forEach(function(u){ if(d > u.dataset.end) u.classList.add('past'); else if(d >= u.dataset.start) u.classList.add('on'); });
   if(sc && f.every(function(u){ return d > u.dataset.end; })) sc.hidden = true;
-  if(old){ document.getElementById('boStale').hidden = false; c.forEach(function(m){ var n = m.querySelector('.bo-now'); if(n){ n.textContent = 'Last shown'; n.classList.add('off'); } }); }
+  if(old) document.getElementById('boStale').hidden = false;
 })();
 </script>"""
 

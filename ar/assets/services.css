@@ -140,7 +140,7 @@
 .bo-meta{margin-top:6px;font-size:.8rem;font-weight:700;color:var(--red)}
 .bo-about{margin-top:10px;font-size:.92rem;line-height:1.55;color:var(--mute)}
 .bo-credits{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem;color:var(--text)}
-.bo-credits span{display:inline-block;min-width:74px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.bo-credits span{display:inline-block;min-width:66px;margin-inline-end:8px;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .bo-dates{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;font-size:.84rem;font-weight:700}
 .bo-dates svg{width:16px;height:16px;color:var(--red)}
 .bo-info .op-cta{margin-top:14px}
@@ -161,14 +161,6 @@
   .bo-info .op-cta{flex-direction:column;align-items:stretch;gap:10px}
   .bo-info .op-btn{justify-content:center}
 }
-/* more titles on beIN's own channels */
-.bo-more{margin-top:38px}
-.bo-more-note{margin-top:8px;font-size:.92rem;line-height:1.5;color:var(--mute)}
-.bo-more ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.bo-more img{display:block;width:100%;height:auto;aspect-ratio:436/624;object-fit:cover;border-radius:20px;box-shadow:0 18px 36px -20px rgba(0,0,0,.55)}
-.bo-more b{display:block;margin-top:12px;font-family:var(--font-head);font-size:1.1rem;font-weight:900;line-height:1.2}
-@media (max-width:640px){ .bo-more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px} }
-
 /* BOX OFFICE: beIN's monthly line-up, a timeline with one lane per channel (stacks into lists on small screens) */
 .bo-sched{margin-top:38px}
 .bo-sched[hidden]{display:none}
