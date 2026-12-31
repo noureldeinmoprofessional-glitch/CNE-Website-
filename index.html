@@ -122,13 +122,17 @@
         <span class="eyebrow rv">Current offers</span>
         <h2 class="h2 rv" style="margin-top:14px"><span class="ln" data-split>Deals worth</span><span class="ln" data-split data-red>switching on.</span></h2>
       </div>
+      <div class="offers-nav" id="offersNav" role="group" aria-label="Browse offers">
+        <span class="offers-count" dir="ltr" aria-hidden="true"><b id="offNow">1</b> / <span id="offAll">10</span></span>
+        <button class="tm-arrow" id="offPrev" type="button" aria-label="Previous offers" aria-controls="offersTrack" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="tm-arrow" id="offNext" type="button" aria-label="Next offers" aria-controls="offersTrack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
   <div class="offers-hold" id="offersHold">
-    <div class="offers-track" id="offersTrack" aria-live="polite"><!-- offer cards injected from the OFFERS config --></div>
+    <div class="offers-track" id="offersTrack"><!-- offer cards injected from the OFFERS config --></div>
   </div>
   <div class="swipe-cue" aria-hidden="true">Swipe for more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-  <div class="wrap"><div class="ev-hint"><span>Scroll to explore</span><span class="bar"><i id="offBar"></i></span></div></div>
 </section>
 
 <!-- ============ TODAY'S MATCHES ============ -->
@@ -740,8 +744,8 @@ marq.innerHTML = MARQ.map(marqItem).join('');
 })();
 
 /* =====================================================
-   2a · OFFERS  (rendered here; the horizontal scroll-pin
-   is wired alongside the events strip in section 10)
+   2a · OFFERS  (rendered here; the previous/next buttons
+   are wired in section 10a)
    ===================================================== */
 (function(){
   /* the 10 clickable hero slides from cne-eg.com; each links to its inner page there */
@@ -1218,26 +1222,53 @@ if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
 }
 
 /* =====================================================
-   10a · HORIZONTAL OFFERS  (same scroll-pin as the events strip)
+   10a · OFFERS ROW  (native scroll + previous/next buttons; the page scroll is never held)
    ===================================================== */
-if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
-  var offTrack = document.getElementById('offersTrack'), offHold = document.getElementById('offersHold');
-  var offBar = document.getElementById('offBar');
-  if(offTrack && offHold){
-    ScrollTrigger.create({
-      trigger: offHold, pin: true, refreshPriority: 1,
-      scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-      start: 'center center',
-      end: function(){ return '+=' + (offTrack.scrollWidth - window.innerWidth + 120); },
-      animation: gsap.to(offTrack, {x: function(){ return HDIR * (offTrack.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
-      onUpdate: function(self){ if(offBar) gsap.set(offBar, {scaleX: self.progress}); }
-    });
+(function(){
+  var hold = document.getElementById('offersHold'), prev = document.getElementById('offPrev'), next = document.getElementById('offNext');
+  if(!hold || !prev || !next) return;
+  var cards = [].slice.call(hold.querySelectorAll('.offer-card')), now = document.getElementById('offNow');
+  var rtl = HDIR > 0, seen = null, tick = false;
+  document.getElementById('offAll').textContent = cards.length;
+  /* distance of a card from the row's starting edge, in reading direction */
+  function gap(c){
+    var r = c.getBoundingClientRect(), h = hold.getBoundingClientRect(), pad = parseFloat(getComputedStyle(hold).scrollPaddingInlineStart) || 0;
+    return (rtl ? h.right - r.right : r.left - h.left) - pad;
   }
-} else {
-  var offHoldEl = document.getElementById('offersHold');
-  if(offHoldEl){ offHoldEl.style.overflowX = 'auto'; offHoldEl.style.paddingBottom = '14px'; }
-}
-/* both horizontal pins are in place — re-sync their spacer positions in page order */
+  function visible(){
+    var h = hold.getBoundingClientRect();
+    return cards.map(function(c, i){ var r = c.getBoundingClientRect(); return r.left >= h.left - 4 && r.right <= h.right + 4 ? i : -1; }).filter(function(i){ return i > -1; });
+  }
+  function sync(){
+    tick = false;
+    var pos = Math.abs(hold.scrollLeft), max = hold.scrollWidth - hold.clientWidth, v = visible();
+    prev.disabled = pos < 4; next.disabled = pos > max - 4 || v.indexOf(cards.length - 1) > -1;
+    if(v.length) seen = v;
+    if(seen) now.textContent = seen.length > 1 ? (seen[0] + 1) + '–' + (seen[seen.length - 1] + 1) : seen[0] + 1;
+  }
+  /* how many whole cards fit beside each other */
+  function fit(){
+    var pitch = cards.length > 1 ? Math.abs(cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left) : 1;
+    var pad = parseFloat(getComputedStyle(hold).scrollPaddingInlineStart) || 0;
+    return Math.max(1, Math.floor((hold.clientWidth - pad + pitch - cards[0].offsetWidth) / pitch));
+  }
+  /* aim = the card a slide is heading for, so quick repeat clicks add up instead of restarting mid-way */
+  var aim = null, rest = 0;
+  function settle(){ clearTimeout(rest); rest = setTimeout(function(){ aim = null; }, 180); }
+  function go(dir){
+    var g = cards.map(gap), at = 0, n = fit();
+    if(aim === null) g.forEach(function(x, i){ if(Math.abs(x) < Math.abs(g[at])) at = i; }); else at = aim;
+    aim = Math.max(0, Math.min(cards.length - n, at + dir * n));
+    hold.scrollTo({left: hold.scrollLeft + (rtl ? -1 : 1) * g[aim], behavior: REDUCED ? 'auto' : 'smooth'});
+    settle();
+  }
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  hold.addEventListener('scroll', function(){ if(aim !== null) settle(); if(!tick){ tick = true; requestAnimationFrame(sync); } }, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+/* the events pin is in place — re-sync spacer positions in page order */
 if(HAS_GSAP) ScrollTrigger.refresh();
 
 /* =====================================================

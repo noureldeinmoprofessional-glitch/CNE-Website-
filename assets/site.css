@@ -389,10 +389,19 @@ body.menu-on #drawer{clip-path:circle(150% at 100% 0)}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
 }
 
-/* ---------- offers (scroll-pinned horizontal, like the events strip) ---------- */
+/* ---------- offers (sliding row with previous/next buttons) ---------- */
 .offers-sec{overflow:hidden}
 .offers-head{margin-bottom:clamp(28px,3.4vw,42px)}
-.offers-hold{position:relative}
+.offers-head{display:flex;justify-content:space-between;align-items:flex-end;gap:26px}
+.offers-nav{display:flex;align-items:center;gap:10px;flex:none}
+.offers-count{margin-inline-end:10px;font-size:.92rem;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.offers-count b{color:var(--text)}
+@media (max-width:760px){ .offers-nav{display:none} }   /* phones swipe */
+.offers-hold{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding-block:6px 34px;margin-block:-6px -34px;
+  scroll-padding-inline:max(28px,calc((100vw - var(--maxw))/2 + 28px))}
+.offers-hold::-webkit-scrollbar{display:none}
+.offers-hold .offer-card{scroll-snap-align:start}
 .offers-track{display:flex;gap:clamp(18px,1.8vw,30px);width:max-content;
   padding-left:max(28px,calc((100vw - var(--maxw))/2 + 28px));
   padding-right:max(28px,calc((100vw - var(--maxw))/2 + 28px))}
