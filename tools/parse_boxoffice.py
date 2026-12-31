@@ -17,13 +17,13 @@ def text(x): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x)
 def iso(d): return datetime.datetime.strptime(d.strip(), '%d-%m-%Y').date().isoformat()
 
 def poster(url, name):
-    """Download a poster and save it as a 600px-wide WebP (falls back to the original file without Pillow)."""
+    """Download a poster and save it as a WebP up to 900px wide (falls back to the original file without Pillow)."""
     raw = get(url)
     try:
         import io
         from PIL import Image
         im = Image.open(io.BytesIO(raw)).convert('RGB')
-        im.thumbnail((600, 900))
+        im.thumbnail((900, 1350))
         out = ROOT / 'services' / 'boxoffice' / (name + '.webp'); im.save(out, 'WEBP', quality=80)
     except ImportError:
         out = ROOT / 'services' / 'boxoffice' / (name + (pathlib.Path(url).suffix or '.jpg')); out.write_bytes(raw)
@@ -33,7 +33,7 @@ def main():
     s = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8', errors='ignore') if len(sys.argv) > 1 else get(URL).decode('utf-8', 'ignore')
     s = s[:s.find('id="showLink"')] if 'id="showLink"' in s else s
     panels = re.split(r'<img src="uploads/BO_(\d)-2\.png"', s)[1:]
-    for old in (ROOT / 'services' / 'boxoffice').glob('*'): old.unlink()
+    for old in (ROOT / 'services' / 'boxoffice').glob('bo[0-9]*'): old.unlink()
     out = []
     for ch, body in zip(panels[::2], panels[1::2]):
         main_ = re.search(r"(?s)main-movie-header\" style=\"background: url\('([^']+)'\).*?class=\"movie-title\">(.*?)</h3>(.*?)(?=ComingSoonBox|$)", body)

@@ -126,6 +126,15 @@ def schedule(rows=None):
             f'<span class="bo-upd">{_d(first.isoformat())} – {_d(last.isoformat())}</span></div>'
             f'<div class="bo-board"><div class="bo-weeks" aria-hidden="true">{weeks}</div>{"".join(lanes)}</div></div><!--/bo-sched-->')
 
+# Other titles beIN advertises (posters cut from the banner on cne-eg.com/partners/bein). They are on beIN's regular
+# channels, NOT pay-per-view, so they carry no BOX OFFICE channel, date, price or order button.
+MORE = [('Nobody 2', 'more-nobody-2'), ('Resident Evil', 'more-resident-evil'), ('Ponies', 'more-ponies'), ('Phineas and Ferb', 'more-phineas-and-ferb')]
+
+def more():
+    items = ''.join(f'<li><img src="services/boxoffice/{f}.webp" alt="{e(t)} poster" width="436" height="624" loading="lazy" decoding="async"><b translate="no" lang="en">{e(t)}</b></li>' for t, f in MORE)
+    return (f'<div class="bo-more"><h3 class="op-h3"><i>{ico("film")}</i>More to watch on beIN</h3>'
+            f'<p class="bo-more-note">On beIN’s entertainment channels. These titles are not BOX OFFICE orders.</p><ul>{items}</ul></div>')
+
 def movies():
     now = [m for m in BO['movies'] if m['status'] == 'now']
     if not now: return ''
@@ -151,7 +160,7 @@ def movies():
     return (f'<div class="bo-list" id="movies"><div class="bo-head"><h3 class="op-h3" style="margin:0"><i>{ico("film")}</i>Showing now on BOX OFFICE</h3>'
             f'<span class="bo-upd">Movie list as of {upd.day} {upd:%B %Y}</span></div>'
             f'<div class="bo-grid">{"".join(cards)}</div>{nxt}'
-            f'<p class="bo-stale" id="boStale" hidden>{ico("info")}<span>This week’s movies may have changed. Call 16162 or message us on WhatsApp for the current titles.</span></p></div>')
+            f'<p class="bo-stale" id="boStale" hidden>{ico("info")}<span>This week’s movies may have changed. Call 16162 or message us on WhatsApp for the current titles.</span></p>{more()}</div>')
 
 BO_TERMS = [('card', 'Pay at CNE branches, distributors, by credit card, or by bank transfer (AAIB · CIB).'),
             ('gift', 'Monthly free movie vouchers expire at the end of your subscription billing month.'),
