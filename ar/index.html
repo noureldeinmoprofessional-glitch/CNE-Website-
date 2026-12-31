@@ -319,11 +319,18 @@
 <!-- ============ EVENTS ============ -->
 <section class="sec ev-sec" id="events">
 <div class="wrap">
-<div class="sec-head" style="margin-bottom:44px">
+<div class="offers-head ev-head">
+<div class="sec-head" style="margin-bottom:0">
 <span class="eyebrow rv">الباقات والعروض</span>
 <h2 class="h2"><span class="ln" data-split="">ماذا يُعرض</span><span class="ln" data-red="" data-split="">الآن.</span></h2>
 <a class="art-all ev-all rv" href="offers.html">كل العروض
         <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div aria-label="تصفّح الباقات والعروض" class="offers-nav" id="evNav" role="group">
+<span aria-hidden="true" class="offers-count" dir="ltr"><b id="evNow">1</b> / <span id="evAll">5</span></span>
+<button aria-controls="evTrack" aria-label="الباقات والعروض السابقة" class="tm-arrow" disabled="" id="evPrev" type="button"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button aria-controls="evTrack" aria-label="الباقات والعروض التالية" class="tm-arrow" id="evNext" type="button"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
 </div>
 </div>
 <div class="ev-track-hold" id="evHold">
@@ -366,7 +373,6 @@
 </div>
 </div>
 <div aria-hidden="true" class="swipe-cue">اسحب للمزيد <svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
-<div class="wrap"><div class="ev-hint"><span>اسحب أو مرر</span><span class="bar"><i id="evBar"></i></span></div></div>
 </section>
 <!-- ============ ARTICLES ============ -->
 <!-- NEWS:START -->
@@ -718,7 +724,7 @@ marq.innerHTML = MARQ.map(marqItem).join('');
 
 /* =====================================================
    2a · OFFERS  (rendered here; the previous/next buttons
-   are wired in section 10a)
+   are wired in section 10)
    ===================================================== */
 (function(){
   /* the 10 clickable hero slides from cne-eg.com; each links to its inner page there */
@@ -1176,33 +1182,15 @@ if(HAS_GSAP && !REDUCED){
 }
 
 /* =====================================================
-   10 · HORIZONTAL EVENTS
+   10 · SLIDING ROWS: current offers, packages and offers
+   (native scroll + previous/next buttons; the page scroll is never held)
    ===================================================== */
-if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
-  var track = document.getElementById('evTrack'), hold = document.getElementById('evHold');
-  var bar = document.getElementById('evBar');
-  ScrollTrigger.create({
-    trigger: hold, pin: true, refreshPriority: 0,
-    scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-    start: 'center center',
-    end: function(){ return '+=' + (track.scrollWidth - window.innerWidth + 120); },
-    animation: gsap.to(track, {x: function(){ return HDIR * (track.scrollWidth - window.innerWidth + 60); }, ease:'none'}),
-    onUpdate: function(self){ gsap.set(bar, {scaleX: self.progress}); }
-  });
-} else {
-  var holdEl = document.getElementById('evHold');
-  if(holdEl){ holdEl.style.overflowX = 'auto'; holdEl.style.paddingBottom = '14px'; }
-}
-
-/* =====================================================
-   10a · OFFERS ROW  (native scroll + previous/next buttons; the page scroll is never held)
-   ===================================================== */
-(function(){
-  var hold = document.getElementById('offersHold'), prev = document.getElementById('offPrev'), next = document.getElementById('offNext');
+function slideRow(holdId, cardSel, navId){
+  var hold = document.getElementById(holdId), nav = document.getElementById(navId), btns = nav ? nav.querySelectorAll('button') : [], prev = btns[0], next = btns[1];
   if(!hold || !prev || !next) return;
-  var cards = [].slice.call(hold.querySelectorAll('.offer-card')), now = document.getElementById('offNow');
+  var cards = [].slice.call(hold.querySelectorAll(cardSel)), now = nav.querySelector('b');
   var rtl = HDIR > 0, seen = null, tick = false;
-  document.getElementById('offAll').textContent = cards.length;
+  nav.querySelector('.offers-count span').textContent = cards.length;
   /* distance of a card from the row's starting edge, in reading direction */
   function gap(c){
     var r = c.getBoundingClientRect(), h = hold.getBoundingClientRect(), pad = parseFloat(getComputedStyle(hold).scrollPaddingInlineStart) || 0;
@@ -1240,8 +1228,10 @@ if(HAS_GSAP && !REDUCED && window.innerWidth > 760){
   hold.addEventListener('scroll', function(){ if(aim !== null) settle(); if(!tick){ tick = true; requestAnimationFrame(sync); } }, {passive:true});
   window.addEventListener('resize', sync);
   sync();
-})();
-/* the events pin is in place — re-sync spacer positions in page order */
+}
+slideRow('offersHold', '.offer-card', 'offersNav');
+slideRow('evHold', '.ev', 'evNav');
+/* re-sync scroll positions now the rows are laid out */
 if(HAS_GSAP) ScrollTrigger.refresh();
 
 /* =====================================================

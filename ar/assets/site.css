@@ -398,11 +398,11 @@ body.menu-on #drawer{clip-path:circle(150% at 100% 0)}
 .offers-count{margin-inline-end:10px;font-size:.92rem;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .offers-count b{color:var(--text)}
 @media (max-width:760px){ .offers-nav{display:none} }   /* phones swipe */
-.offers-hold{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+.offers-hold,.ev-track-hold{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
   padding-block:6px 34px;margin-block:-6px -34px;
   scroll-padding-inline:max(28px,calc((100vw - var(--maxw))/2 + 28px))}
-.offers-hold::-webkit-scrollbar{display:none}
-.offers-hold .offer-card{scroll-snap-align:start}
+.offers-hold::-webkit-scrollbar,.ev-track-hold::-webkit-scrollbar{display:none}
+.offers-hold .offer-card,.ev-track-hold .ev{scroll-snap-align:start}
 .offers-track{display:flex;gap:clamp(18px,1.8vw,30px);width:max-content;
   padding-right:max(28px,calc((100vw - var(--maxw))/2 + 28px));
   padding-left:max(28px,calc((100vw - var(--maxw))/2 + 28px))}
@@ -833,8 +833,9 @@ body.menu-on #drawer{clip-path:circle(150% at 100% 0)}
 
 /* ---------- events / offers horizontal ---------- */
 .ev-sec{background:var(--ink2);border-top:1px solid var(--line);overflow:hidden}
-.ev-track-hold{position:relative}
-.ev-track{display:flex;gap:22px;width:max-content;padding-right:max(28px,calc((100vw - var(--maxw))/2 + 28px));padding-left:28px}
+.ev-head{margin-bottom:44px}
+@media (min-width:1200px){ .ev-track-hold .ev{width:calc((min(100vw,var(--maxw)) - 100px)/3)} }   /* three cards fill the page width */
+.ev-track{display:flex;gap:22px;width:max-content;padding-right:max(28px,calc((100vw - var(--maxw))/2 + 28px));padding-left:max(28px,calc((100vw - var(--maxw))/2 + 28px))}
 .ev{
   width:min(400px,78vw);flex:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;
   background:var(--ink);display:flex;flex-direction:column;transition:border-color .45s,transform .45s var(--ease);
@@ -865,16 +866,12 @@ body.menu-on #drawer{clip-path:circle(150% at 100% 0)}
 .ev-body a{margin-top:20px;font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text);display:inline-flex;gap:9px;align-items:center}
 .ev-body a svg{width:14px;height:14px;color:var(--red);transition:transform .4s var(--ease)}
 .ev-body a:hover svg{transform:translateX(-5px)}
-.ev-hint{margin-top:34px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
-.ev-hint .bar{width:110px;height:2px;background:var(--line2);position:relative;overflow:hidden}
-.ev-hint .bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right}
 /* mobile: stack the offers vertically — no horizontal drag strip */
 @media (max-width:760px){
   .ev-track-hold{overflow:visible!important}
   .ev-track{flex-direction:column;width:auto;transform:none!important;
     padding-right:20px;padding-left:20px;gap:18px}
   .ev{width:100%}
-  .ev-hint{display:none}
 }
 
 /* ---------- self-service band ---------- */
