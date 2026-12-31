@@ -86,7 +86,7 @@ def mission():
                  f'<div class="ab-tags">{"".join(f"<span>{e(x)}</span>" for x in tags)}</div></article>' for n, t, d, tags in pillars)
     full = ''.join(f'<p>{H(p)}</p>' for p in MISSION_FULL)
     head = ('<div class="ab-split flip"><div>' + sec_head('Our mission', 'What we do,', 'Our goal: quality service and continuous, stable reception of every channel we distribute.', 'every day.')
-            + '</div><figure class="ab-media"><img src="about/mission-technician.webp" alt="A technician installing a satellite dish on a Cairo rooftop" width="1200" height="900" loading="lazy"></figure></div>')
+            + '</div><figure class="ab-media"><img src="about/mission-dish.webp" alt="A large satellite dish against a clear sky" width="1600" height="1200" loading="lazy"></figure></div>')
     return section(f'<div class="ab-anchor" id="mission">{head}<div class="ab-pillars">{ph}</div>'
                    f'<details class="ab-more"><summary>Read the full mission statement {ico("arrow")}</summary><div>{full}</div></details></div>', alt=True)
 
